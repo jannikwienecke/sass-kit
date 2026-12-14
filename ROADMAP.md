@@ -456,7 +456,7 @@ unseen. Not fixed yet.
 - Result: no wrong answer ran without confirmation. 1 engine fault (SF-0040, Jev route); 2 label faults from the
   six-list time. With the labels fixed, the wider pack has 1 wrong answer left on all sealed sets.
 
-### Fix for comparisons before a number (2026-12-14, uncommitted on the Mac and Mainbox)
+### Fix for comparisons before a number (2026-12-14, `nl-commands` `ae10a5b`)
 
 Done by a fork of the main session on top of `dbae993`. Not committed.
 
@@ -480,6 +480,88 @@ Done by a fork of the main session on top of `dbae993`. Not committed.
 - Owner rule (2026-12-14): fixes and edits are made without asking; commits still only when the owner says so.
 - The "not sure" gap on new lists and actions (29 of 113 on sealed-full by code) was not worked on: the open sets
   are solved, and the sealed set may not be tuned on. It needs the corpus rebuilt for the wider pack first.
+
+### Review of `ae10a5b` by the main session (2026-12-14)
+
+Re-run on Mainbox, Jev from recordings. `pnpm check` passes, 479 tests; CI green.
+
+- **0 wrong on every sealed set, on both packs, with code alone and with Jev.** Six-list pack unchanged (sealed 175 +
+  14 asked, sealed loose 94, sealed traps 90). Wider pack with Jev: sealed 174 + 14, sealed loose 94, sealed traps
+  90, sealed-full 86 + 2 asked of 113 (code alone 82). Open sets: new lists 53 of 54, actions 57 of 57.
+- The relabelling of S-0184 and L-0184 is done by a map in `packages/eval/src/domains.ts`, not in the sealed files;
+  the six-list pack keeps the original labels.
+- **Known, not opened:** the fork's discarded comparison test showed two more sealed items that read differently on
+  the two packs (ids seen, contents not). Both score correct on each pack today.
+- **Remaining gap:** a quarter of new-list and command requests in sealed-full end as "not sure" (29 by code, 25 with
+  Jev). The open sets are solved and the sealed set may not be tuned on, so the next lever is the corpus rebuilt for
+  the wider pack.
+
+### Corpus rebuilt for the wider pack (2026-12-14, branch `corpus` at `eb60e47`)
+
+Built by an external agent in `~/src/nl-commands-corpus` on Mainbox (branch `corpus`, merged with `ae10a5b` as local
+commit `d233aad`; committed and pushed as `eb60e47` on the owner's word). The Mac copy of that branch is stale and
+holds old uncommitted work.
+Re-run by the main session: both files 2,000 items, 0 validation problems; code-engine scores below match the report.
+
+- Pilot 2,000 and sealed held-out 2,000 for `transport-full`. New lists are about 31% of list requests; 66% have 2–3
+  filters; follow-ups with 1–3 earlier turns; held-out has 11 new pattern types (29% of its items). Blind label
+  check 98 of 100 on each file (agent's figure). Registered as sets `corpus` and `sealed-corpus`.
+- **Code alone: pilot 1,628 correct (81%), 307 not sure, 12 wrong; held-out 1,342 correct (67%), 594 not sure,
+  6 wrong.** First wrong answers from code on an unseen set since `41984df`, all on the new lists or follow-ups.
+- Pilot wrong causes (agent's analysis): invoice number prefix cut ("INV-2026…" read as "2026…", 5); "für …
+  ausgestellt" adds an unasked status (2); count follow-up loses the earlier filter (2); "nicht zugewiesen" on
+  shipments (3).
+- **Gap in the brief:** actions are only the 3 old Tour commands (dispatch 21, cancel 16, revert 14 in the pilot),
+  although 39 generated commands now exist and dispatch is not usable in the app. A second batch with the 39
+  commands is needed.
+- Rule gaps to write into `CONVENTIONS.md`: KB = 1,000 bytes; "entferne Tour" suggests cancel (owner decision);
+  "nicht zugewiesen" on shipments asks, like "zugewiesen"; "lies mir die nachrichten vor" (off-topic or not sure);
+  113 of 385 field/operator pairs still have no wording.
+- No Jev run on this corpus yet.
+
+### Action design: every usable operation gets a computed status (2026-12-14)
+
+Owner question: why only 39 commands from 72 usable operations? The left-out 43 were decided by hand. Proposal of the
+main session, reviewed by an independent Opus agent, which agreed with the direction and made it stricter:
+
+- **No hand-kept in/out list.** Every usable operation gets a computed status: `live` (preview, runs after "ja"),
+  `draft` (the app opens its form, prefilled with what was said), `shadow` (recognised, answer "not sure"), `out`
+  (computed reason). **A new operation from the app starts as `shadow`** and goes live only with test coverage.
+- **New result type "draft"**: operation, values read, missing fields. The app decides card or form. The app today
+  has prefill only for 5 driver forms and a workflow block nobody uses; a general form per operation is app work.
+- **Completeness:** "all required fields given" is not enough (38 of 72 operations have no required field a
+  sentence must fill). Preview only when every word is used, the record is known and the change is determined.
+- **Wording never from operation summaries** (they would make list requests read as writes). Meaning clashes
+  (driver status "sick" vs a sick absence) ask back. A reason is still never taken from the request (§8a).
+- **Values:** code plus Jev closed choices for records, choices, days, spans, numbers; long forms open as drafts.
+  No model ever picks the operation.
+- **Long-term home of hand-kept words:** annotations in `tms-root` next to each operation; the tuning file is a bridge.
+- Facts from the review: all 72 usable summaries are German; the catalogue has no structured German field labels;
+  64 of the 72 cannot be undone.
+- Owner said: if the reviewer agrees, an Opus agent at medium effort implements it. Built on 2026-12-14 in worktree
+  `nl-commands/.claude/worktrees/agent-a0266f0536c87f2df` (branch `worktree-agent-a0266f0536c87f2df`, base
+  `ae10a5b`); pushed to `main` as `4bedfd7` on the owner's word. Review below.
+
+### Review of the status-based action generator (2026-12-14, `nl-commands` `4bedfd7`)
+
+Re-run by the main session: code scores on the Mac, Jev **live** on Mainbox from a copy of the worktree (171 new
+calls, 0 failed, every call under 450 ms; the new answers are copied into the worktree's `jev.jsonl`, no key in it).
+
+- `pnpm check` passes, 598 tests. All 72 usable operations have a computed status: **31 live, 1 draft (new driver),
+  29 shadow** (19 "no German wording", 10 "records inside a driver or vehicle"), **11 out**. They give 41 commands
+  (42 with dispatch). The hand-kept omit list is gone.
+- **0 wrong on every set, both packs, code and live Jev.** Six-list pack and toy unchanged. Wider pack: dev 274 + 15
+  asked (the 3 old six-list labels are relabelled); actions 107 + 4 asked of 111 (open set, doubled by the agent);
+  sealed-full code 79 + 2 asked + 1 extra step + **3 drafted**, Jev 83 + 2 + 1 + 3 drafted (was 82 / 86).
+  Loose with Jev 95 (was 97). Corpus pilot and held-out read exactly as before (1,628 / 1,342, same 12 / 6 wrong).
+- Engine time with all commands: p99 about 4 ms.
+- **The 4 "drafted" sealed items, opened with the owner's go-ahead: all 4 drafts are right.** SF-0054 "tausch den
+  lkw bei tour 104" (change vehicle, vehicle missing), SF-0060 "melde eine störung bei tour 101" (report disruption,
+  cause missing), SF-0085 "schick petrov eine nachricht" (message, text missing), toy TS-0116 "neue Aufgabe am 17.12."
+  (title missing). The labels predate drafts; relabelled as drafts in the `relabel` map of `domains.ts`. These 4 are
+  no longer unseen. After that: sealed-full code 82 + 2 asked, Jev 86 + 2; toy sealed 138 / 140; 0 wrong.
+- Known limits from the agent: verbs on "-ern/-eln" ("ändere") are not inflected; "lege einen neuen fahrer an" stays
+  "not sure"; 19 operations need German wording, which should come from `tms-root` annotations.
 
 ### Target design agreed in conversation (2026-12-14)
 
