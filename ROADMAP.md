@@ -617,6 +617,49 @@ calls, 0 failed, every call under 450 ms; the new answers are copied into the wo
 - Known limits from the agent: verbs on "-ern/-eln" ("ändere") are not inflected; "lege einen neuen fahrer an" stays
   "not sure"; 19 operations need German wording, which should come from `tms-root` annotations.
 
+### Step 1: the wrong corpus answers fixed (2026-12-14, main session, uncommitted on `nl-commands` main) — done
+
+Done by the main session after the second compaction. Code scores on the Mac, Jev **live** on Mainbox from a copy of
+the working tree (all sets plus the pilot; 0 failed, no call over 450 ms). 354 new Jev answers are in
+`packages/eval/recordings/jev.jsonl` (1,369 lines, checked: no key in it). Not committed yet.
+
+- **Causes fixed in the engine (computed rules, no word lists per item):**
+  - A text as typed starts at the field word furthest from the verb whose text has no space. "INV" is a word
+    `tms-root` gives the invoice number, so "Rechnungsnummer mit INV-2026 beginnt" used to cut the prefix.
+  - A word for the record's own date (`defaultDateField`: "ausgestellt" for invoices) right after "für/an" and a
+    record says for whom it was made, not its status. Without a date, "die ausgestellt wurden" is "not sure"
+    (a paid invoice was issued too). Later events keep their status ("an Südwerk zugestellt" → delivered).
+  - "sind es / sind das / ist das" point at the list just shown, even with the entity word ("Wie viele Fahrzeuge
+    sind es?"). The count of a limited list is the count of what it was cut from (this changes one old dev test:
+    "wie viele sind das" after "die ersten 5 Aufträge" now counts all orders; with a new condition still "not sure").
+  - "nicht zugewiesen" is now a word for `assignmentState unassigned` too, so shipments ask back like "zugewiesen".
+  - Off topic: a value word alone ("Frankreich", a customer's country) no longer makes a request one for the app;
+    an exact entity word does, whatever its length ("LKW"). "hauptstadt von frankreich" is refused again on both packs.
+  - One shared function for command forms of a verb: "-ern/-eln" now give "ändere", "änder", "ändre", "wechsle",
+    "wechsel". "entfernen" is a wording of `transport.cancel` (a Tour is never deleted).
+- `CONVENTIONS.md` has the new rules: invoices and documents table (INV prefix, "ausgestellt", KB = 1,000 bytes),
+  "nicht zugewiesene Sendungen" asks back, count follow-ups, "entferne Tour" = cancel, "-ern/-eln" verbs, off topic.
+- `pnpm check` passes, 626 tests (24 new in `packages/engine/src/wording.test.ts`). Engine p99 about 8 ms on the pilot.
+- **Corpus, code:** pilot 1,647 correct + 54 asked, **0 wrong** (was 1,628 / 12 wrong); held-out 1,356 + 57 asked,
+  **2 wrong** (was 1,342 / 6; totals only, never opened). **Pilot with live Jev: 1,690 + 65 asked, 0 wrong.**
+- **Every other set: 0 wrong, code and Jev, same or better**, except sealed-full: 3 items whose label is "not sure"
+  now open a draft (code 79 + 3 drafted, Jev 83 + 3 drafted, were 82 / 86). Nothing runs for them; they are most
+  likely "ändere …" commands without a value, written before drafts and "-ern" verbs existed, like the 4 opened
+  before. Wider pack dev 275 (was 274); loose with Jev 97 (was 95); six-list sealed-loose Jev 95 (was 94).
+- **Then opened with the owner's go-ahead (no longer unseen):** the 2 wrong held-out items and the 3 sealed-full
+  drafts.
+  - C-0289 "rechnungen mit fälligkeit, die ab dem 17.12. ausgestellt wurden": engine fault. "Fälligkeit" after "mit"
+    only asks for a due date, but was counted as the date's word, so "ausgestellt" became a status. Fixed: a date
+    field word after "mit/ohne/kein" is no date word, and with "wurde/wurden" and a date the word is the date's.
+  - C-0370 "storniere auftrag fünfundvierzig": label out of date. The corpus was written when only the three Tour
+    commands existed; `order.cancel` is a live command of the wider pack. Relabelled as that plan (a write, shown
+    and confirmed). Relabels can now name the file (`heldout.jsonl#C-0370`), because pilot and held-out reuse ids.
+  - SF-0052 "wechsel mal den fahrer bei tour 107", SF-0073 "ändere die priorität von auftrag 46", SF-0090 "ändere
+    den status von PM-X 450": all 3 drafts are right; relabelled as drafts.
+- **After that, step 1 is done:** pilot code 1,659 + 54 asked, **0 wrong**; held-out code 1,368 + 57 asked,
+  **0 wrong**; sealed-full code 82, Jev 86 (as before); full set 54 of 54. 0 wrong on every set, code and Jev
+  replay; `pnpm check` 627 tests. The pilot was last run with live Jev before this last fix (1,690, 0 wrong).
+
 ### Target design agreed in conversation (2026-12-14)
 
 - One interpreter, one executor (see the recommendation above). The owner asked for a short summary and then
