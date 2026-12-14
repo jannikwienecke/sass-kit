@@ -1,0 +1,395 @@
+# Seed data summary (today Monday 2026-12-14)
+
+## Drivers
+- D-101 Anna Becker · available · CE · ADR yes · base Hamburg
+- D-102 Thomas Maier · vacation · CE · ADR no · base Bremen
+- D-103 Stefan Meier · available · C · ADR no · base Hannover
+- D-104 Jürgen Mayer · available · C · ADR yes · base Dortmund
+- D-105 Klaus Müller · available · CE · ADR no · base Leipzig
+- D-106 Sabine Müller · available · CE · ADR no · base Hamburg
+- D-107 Peter Schmidt · on_tour · C · ADR yes · base Bremen
+- D-108 Frank Schmitt · on_tour · B · ADR no · base Hannover
+- D-109 Markus Schneider · available · C1E · ADR no · base Dortmund
+- D-110 Andreas Fischer · available · CE · ADR yes · base Leipzig
+- D-111 Michael Weber · off · C · ADR no · base Hamburg
+- D-112 Tobias Wagner · available · CE · ADR no · base Bremen
+- D-113 Daniel Hoffmann · on_tour · C · ADR yes · base Hannover
+- D-114 Sven Schäfer · available · CE · ADR no · base Dortmund
+- D-115 Uwe Koch · off · CE · ADR no · base Leipzig
+- D-116 Dirk Bauer · available · CE · ADR yes · base Hamburg
+- D-117 Ralf Richter · on_tour · CE · ADR no · base Bremen
+- D-118 Holger Klein · on_tour · CE · ADR no · base Hannover
+- D-119 Jens Wolf · on_tour · CE · ADR yes · base Dortmund
+- D-120 Oliver Schröder · on_tour · B · ADR no · base Leipzig
+- D-121 Kai Neumann · available · CE · ADR no · base Hamburg
+- D-122 Mehmet Yılmaz · sick · CE · ADR yes · base Bremen
+- D-123 Ali Kaya · available · CE · ADR no · base Hannover
+- D-124 Piotr Nowak · on_tour · CE · ADR no · base Dortmund
+- D-125 Tomasz Kowalski · vacation · CE · ADR yes · base Leipzig
+- D-126 Ivan Petrov · available · CE · ADR no · base Hamburg
+- D-127 Dragan Jovanović · available · CE · ADR no · base Bremen
+- D-128 Lukas Zimmermann · available · CE · ADR yes · base Hannover
+- D-129 Marco Braun · sick · CE · ADR no · base Dortmund
+- D-130 Heike Krüger · available · C · ADR no · base Leipzig
+- D-131 Rene Hartmann · on_tour · CE · ADR yes · base Hamburg
+- D-132 Patrick Lange · vacation · CE · ADR no · base Bremen
+- D-133 Sandra Schmitz · on_tour · CE · ADR no · base Hannover
+- D-134 Nico Krause · available · B · ADR yes · base Dortmund
+- D-135 Bernd Lehmann · sick · CE · ADR no · base Leipzig
+- D-136 Erik Köhler · available · CE · ADR no · base Hamburg
+- D-137 Timo Herrmann · available · C1E · ADR yes · base Bremen
+- D-138 Florian König · on_tour · CE · ADR no · base Hannover
+- D-139 Dennis Walter · available · CE · ADR no · base Dortmund
+- D-140 Mario Franke · on_tour · C1E · ADR yes · base Leipzig
+
+## Customers
+- K-2001 REWE Group (Hamburg)
+- K-2002 EDEKA Zentrale (Dortmund)
+- K-2003 ALDI Nord (Duisburg)
+- K-2004 Lidl Logistik (Karlsruhe)
+- K-2005 Müller Logistik GmbH (Kiel)
+- K-2006 Hansa Baustoffe GmbH (Lübeck)
+- K-2007 Robert Bosch GmbH (München)
+- K-2008 BASF SE (Leipzig)
+- K-2009 Henkel AG (Wuppertal)
+- K-2010 Otto Group (Wiesbaden)
+- K-2011 Hermes Germany (Halle (Saale))
+- K-2012 Würth Handelsgesellschaft (Oberhausen)
+- K-2013 Hornbach Baumarkt (Frankfurt am Main)
+- K-2014 OBI Logistik (Dresden)
+- K-2015 Dachser Kontraktlogistik (Bonn)
+- K-2016 Krombacher Brauerei (Gelsenkirchen)
+- K-2017 Haribo GmbH (Freiburg im Breisgau)
+- K-2018 Bahlsen GmbH (Kassel)
+- K-2019 Miele & Cie. (Düsseldorf)
+- K-2020 Stihl AG (Nürnberg)
+- K-2021 Nordsee Fisch GmbH (Mannheim)
+- K-2022 Schmidt Möbelhandel (Braunschweig)
+- K-2023 Meyer Werft (Mainz)
+- K-2024 Becker Getränke (Berlin)
+- K-2025 Fischer Elektro (Essen)
+- K-2026 Bauer Agrar (Bochum)
+- K-2027 Kühne Feinkost (Augsburg)
+- K-2028 Wagner Stahlbau (Chemnitz)
+- K-2029 Neumann Papier (Erfurt)
+- K-2030 Zimmermann Holz (Köln)
+
+## Vehicles
+- V-301 HH-AB 100 · tractor · available · ADR yes
+- V-302 HB-BE 137 · tractor · available · ADR no
+- V-303 H-CH 174 · tractor · available · ADR no
+- V-304 DO-DK 211 · tractor · available · ADR no
+- V-305 L-EN 248 · tractor · available · ADR yes
+- V-306 HH-FQ 285 · tractor · available · ADR no
+- V-307 HB-GT 322 · tractor · in_use · ADR no
+- V-308 H-HW 359 · tractor · maintenance · ADR no
+- V-309 DO-IB 396 · tractor · in_use · ADR yes
+- V-310 L-JE 433 · tractor · available · ADR no
+- V-311 HH-KH 470 · tractor · maintenance · ADR no
+- V-312 HB-LK 507 · tractor · in_use · ADR no
+- V-313 H-MN 544 · tractor · in_use · ADR yes
+- V-314 DO-NQ 581 · tractor · available · ADR no
+- V-315 L-OT 618 · rigid · maintenance · ADR no
+- V-316 HH-PW 655 · rigid · in_use · ADR no
+- V-317 HB-QB 692 · rigid · in_use · ADR yes
+- V-318 H-RE 729 · rigid · in_use · ADR no
+- V-319 DO-SH 766 · rigid · maintenance · ADR no
+- V-320 L-TK 803 · rigid · available · ADR no
+- V-321 HH-UN 840 · van · in_use · ADR yes
+- V-322 HB-VQ 877 · van · available · ADR no
+- V-323 H-WT 914 · van · in_use · ADR no
+- V-324 DO-XW 951 · van · in_use · ADR no
+- V-325 L-YB 988 · reefer · available · ADR yes
+- V-326 HH-ZE 1025 · reefer · in_use · ADR no
+- V-327 HB-AH 1062 · reefer · available · ADR no
+- V-328 H-BK 1099 · reefer · available · ADR no
+- V-329 DO-CN 1136 · reefer · in_use · ADR yes
+- V-330 L-DQ 1173 · tanker · available · ADR no
+
+## Transports (stops: seq type place)
+- T-10001 2026-12-04 cancelled · driver None · vehicle None · delayed False · shipments S-500001 · stops: 1 pickup Hamburg, 2 delivery Dortmund
+- T-10002 2026-12-05 completed · driver D-104 · vehicle V-306 · delayed False · shipments S-500002 S-500003 · stops: 1 pickup Köln, 2 delivery Hannover, 3 pickup Frankfurt am Main, 4 delivery Duisburg
+- T-10003 2026-12-06 completed · driver D-107 · vehicle V-311 · delayed False · shipments S-500004 S-500005 S-500006 · stops: 1 pickup Düsseldorf, 2 delivery Bielefeld, 3 pickup Dortmund, 4 delivery Münster, 5 pickup Essen, 6 delivery Karlsruhe
+- T-10004 2026-12-07 completed · driver D-110 · vehicle V-316 · delayed False · shipments S-500007 · stops: 1 pickup Leipzig, 2 delivery Augsburg
+- T-10005 2026-12-08 completed · driver D-113 · vehicle V-321 · delayed False · shipments S-500008 S-500009 · stops: 1 pickup Hannover, 2 delivery Braunschweig, 3 pickup Nürnberg, 4 delivery Chemnitz
+- T-10006 2026-12-09 completed · driver D-116 · vehicle V-326 · delayed False · shipments S-500010 S-500011 S-500012 · stops: 1 pickup Bochum, 2 delivery Freiburg im Breisgau, 3 pickup Wuppertal, 4 delivery Mainz, 5 pickup Bielefeld, 6 delivery Erfurt
+- T-10007 2026-12-10 completed · driver D-119 · vehicle V-301 · delayed False · shipments S-500013 · stops: 1 pickup Bonn, 2 delivery Oberhausen
+- T-10008 2026-12-11 completed · driver D-122 · vehicle V-306 · delayed False · shipments S-500014 S-500015 · stops: 1 pickup Karlsruhe, 2 delivery Saarbrücken, 3 pickup Augsburg, 4 delivery Ludwigshafen am Rhein
+- T-10009 2026-12-12 completed · driver D-125 · vehicle V-311 · delayed False · shipments S-500016 S-500017 S-500018 · stops: 1 pickup Mönchengladbach, 2 delivery Leverkusen, 3 pickup Gelsenkirchen, 4 delivery Darmstadt, 5 pickup Aachen, 6 delivery Ingolstadt
+- T-10010 2026-12-13 completed · driver D-128 · vehicle V-316 · delayed False · shipments S-500019 · stops: 1 pickup Braunschweig, 2 delivery Würzburg
+- T-10011 2026-12-14 running · driver D-131 · vehicle V-321 · delayed False · shipments S-500020 S-500021 · stops: 1 pickup Halle (Saale), 2 delivery Koblenz, 3 pickup Magdeburg, 4 delivery Jena
+- T-10012 2026-12-15 draft · driver None · vehicle None · delayed False · shipments S-500022 S-500023 S-500024 · stops: 1 pickup Krefeld, 2 delivery Frankfurt (Oder), 3 pickup Mainz, 4 delivery Fulda, 5 pickup Lübeck, 6 delivery Paderborn
+- T-10013 2026-12-16 planned · driver D-137 · vehicle V-301 · delayed False · shipments S-500025 · stops: 1 pickup Erfurt, 2 delivery Hildesheim
+- T-10014 2026-12-17 planned · driver D-140 · vehicle V-306 · delayed False · shipments S-500026 S-500027 · stops: 1 pickup Kassel, 2 delivery Neuss, 3 pickup Hagen, 4 delivery Lingen
+- T-10015 2026-12-18 planned · driver D-103 · vehicle V-311 · delayed False · shipments S-500028 S-500029 S-500030 · stops: 1 pickup Saarbrücken, 2 delivery München, 3 pickup Potsdam, 4 delivery Frankfurt am Main, 5 pickup Ludwigshafen am Rhein, 6 delivery Düsseldorf
+- T-10016 2026-12-19 planned · driver D-106 · vehicle V-316 · delayed False · shipments S-500031 · stops: 1 pickup Oldenburg, 2 delivery Dortmund
+- T-10017 2026-12-20 planned · driver D-109 · vehicle V-321 · delayed False · shipments S-500032 S-500033 · stops: 1 pickup Heidelberg, 2 delivery Hannover, 3 pickup Darmstadt, 4 delivery Duisburg
+- T-10018 2026-12-21 cancelled · driver D-112 · vehicle V-326 · delayed False · shipments S-500034 S-500035 S-500036 · stops: 1 pickup Ingolstadt, 2 delivery Bielefeld, 3 pickup Würzburg, 4 delivery Münster, 5 pickup Ulm, 6 delivery Karlsruhe
+- T-10019 2026-12-22 draft · driver None · vehicle None · delayed False · shipments S-500037 · stops: 1 pickup Wolfsburg, 2 delivery Augsburg
+- T-10020 2026-12-23 planned · driver D-118 · vehicle V-306 · delayed False · shipments S-500038 S-500039 · stops: 1 pickup Koblenz, 2 delivery Braunschweig, 3 pickup Trier, 4 delivery Chemnitz
+- T-10021 2026-12-24 planned · driver D-121 · vehicle V-311 · delayed False · shipments S-500040 S-500041 S-500042 · stops: 1 pickup Neustadt an der Weinstraße, 2 delivery Freiburg im Breisgau, 3 pickup Neustadt bei Coburg, 4 delivery Mainz, 5 pickup Frankfurt (Oder), 6 delivery Erfurt
+- T-10022 2026-12-04 completed · driver D-124 · vehicle V-316 · delayed False · shipments S-500043 · stops: 1 pickup Offenbach am Main, 2 delivery Oberhausen
+- T-10023 2026-12-05 completed · driver None · vehicle None · delayed False · shipments S-500044 S-500045 · stops: 1 pickup Paderborn, 2 delivery Saarbrücken, 3 pickup Hildesheim, 4 delivery Ludwigshafen am Rhein
+- T-10024 2026-12-06 completed · driver D-130 · vehicle V-326 · delayed False · shipments S-500046 S-500047 S-500048 · stops: 1 pickup Cottbus, 2 delivery Leverkusen, 3 pickup Schwerin, 4 delivery Darmstadt, 5 pickup Flensburg, 6 delivery Ingolstadt
+- T-10025 2026-12-07 completed · driver D-133 · vehicle V-301 · delayed False · shipments S-500049 · stops: 1 pickup Neuss, 2 delivery Würzburg
+- T-10026 2026-12-08 completed · driver D-136 · vehicle V-306 · delayed False · shipments S-500050 S-500051 · stops: 1 pickup Hamburg, 2 delivery Koblenz, 3 pickup Berlin, 4 delivery Jena
+- T-10027 2026-12-09 completed · driver D-139 · vehicle V-311 · delayed False · shipments S-500052 S-500053 S-500054 · stops: 1 pickup Köln, 2 delivery Frankfurt (Oder), 3 pickup Frankfurt am Main, 4 delivery Fulda, 5 pickup Stuttgart, 6 delivery Paderborn
+- T-10028 2026-12-10 completed · driver D-102 · vehicle V-316 · delayed False · shipments S-500055 · stops: 1 pickup Düsseldorf, 2 delivery Hildesheim
+- T-10029 2026-12-11 completed · driver D-105 · vehicle V-321 · delayed False · shipments S-500056 S-500057 · stops: 1 pickup Leipzig, 2 delivery Neuss, 3 pickup Bremen, 4 delivery Lingen
+- T-10030 2026-12-12 completed · driver D-108 · vehicle V-326 · delayed False · shipments S-500058 S-500059 S-500060 · stops: 1 pickup Hannover, 2 delivery München, 3 pickup Nürnberg, 4 delivery Frankfurt am Main, 5 pickup Duisburg, 6 delivery Düsseldorf
+- T-10031 2026-12-13 completed · driver D-111 · vehicle V-301 · delayed False · shipments S-500061 · stops: 1 pickup Bochum, 2 delivery Dortmund
+- T-10032 2026-12-14 planned · driver D-114 · vehicle V-306 · delayed False · shipments S-500062 S-500063 · stops: 1 pickup Bonn, 2 delivery Hannover, 3 pickup Münster, 4 delivery Duisburg
+- T-10033 2026-12-15 planned · driver D-117 · vehicle V-311 · delayed False · shipments S-500064 S-500065 S-500066 · stops: 1 pickup Karlsruhe, 2 delivery Bielefeld, 3 pickup Augsburg, 4 delivery Münster, 5 pickup Wiesbaden, 6 delivery Karlsruhe
+- T-10034 2026-12-16 draft · driver None · vehicle None · delayed False · shipments S-500067 · stops: 1 pickup Mönchengladbach, 2 delivery Augsburg
+- T-10035 2026-12-17 cancelled · driver D-123 · vehicle V-321 · delayed False · shipments S-500068 S-500069 · stops: 1 pickup Braunschweig, 2 delivery Kiel, 3 pickup Kiel, 4 delivery Chemnitz
+- T-10036 2026-12-18 planned · driver D-126 · vehicle V-326 · delayed False · shipments S-500070 S-500071 S-500072 · stops: 1 pickup Halle (Saale), 2 delivery Freiburg im Breisgau, 3 pickup Magdeburg, 4 delivery Mainz, 5 pickup Freiburg im Breisgau, 6 delivery Erfurt
+- T-10037 2026-12-19 draft · driver None · vehicle None · delayed False · shipments S-500073 · stops: 1 pickup Krefeld, 2 delivery Oberhausen
+- T-10038 2026-12-20 planned · driver D-132 · vehicle V-306 · delayed False · shipments S-500074 S-500075 · stops: 1 pickup Erfurt, 2 delivery Saarbrücken, 3 pickup Oberhausen, 4 delivery Ludwigshafen am Rhein
+- T-10039 2026-12-21 planned · driver D-135 · vehicle V-311 · delayed False · shipments S-500076 S-500077 S-500078 · stops: 1 pickup Kassel, 2 delivery Leverkusen, 3 pickup Hagen, 4 delivery Darmstadt, 5 pickup Hamm, 6 delivery Ingolstadt
+- T-10040 2026-12-22 planned · driver D-138 · vehicle V-316 · delayed False · shipments S-500079 · stops: 1 pickup Saarbrücken, 2 delivery Würzburg
+- T-10041 2026-12-23 planned · driver D-101 · vehicle V-321 · delayed False · shipments S-500080 S-500081 · stops: 1 pickup Oldenburg, 2 delivery Koblenz, 3 pickup Osnabrück, 4 delivery Jena
+- T-10042 2026-12-24 planned · driver D-104 · vehicle V-326 · delayed False · shipments S-500082 S-500083 S-500084 · stops: 1 pickup Heidelberg, 2 delivery Frankfurt (Oder), 3 pickup Darmstadt, 4 delivery Fulda, 5 pickup Regensburg, 6 delivery Paderborn
+- T-10043 2026-12-04 completed · driver D-107 · vehicle V-301 · delayed False · shipments S-500085 · stops: 1 pickup Ingolstadt, 2 delivery Hildesheim
+- T-10044 2026-12-05 completed · driver D-110 · vehicle V-306 · delayed False · shipments S-500086 S-500087 · stops: 1 pickup Wolfsburg, 2 delivery Neuss, 3 pickup Göttingen, 4 delivery Lingen
+- T-10045 2026-12-06 completed · driver None · vehicle None · delayed False · shipments S-500088 S-500089 S-500090 · stops: 1 pickup Koblenz, 2 delivery München, 3 pickup Trier, 4 delivery Frankfurt am Main, 5 pickup Jena, 6 delivery Düsseldorf
+- T-10046 2026-12-07 completed · driver D-116 · vehicle V-316 · delayed False · shipments S-500091 · stops: 1 pickup Neustadt an der Weinstraße, 2 delivery Dortmund
+- T-10047 2026-12-08 completed · driver D-119 · vehicle V-321 · delayed False · shipments S-500092 S-500093 · stops: 1 pickup Offenbach am Main, 2 delivery Hannover, 3 pickup Fulda, 4 delivery Duisburg
+- T-10048 2026-12-09 completed · driver D-122 · vehicle V-326 · delayed False · shipments S-500094 S-500095 S-500096 · stops: 1 pickup Paderborn, 2 delivery Bielefeld, 3 pickup Hildesheim, 4 delivery Münster, 5 pickup Salzgitter, 6 delivery Karlsruhe
+- T-10049 2026-12-10 completed · driver D-125 · vehicle V-301 · delayed False · shipments S-500097 · stops: 1 pickup Cottbus, 2 delivery Augsburg
+- T-10050 2026-12-11 completed · driver D-128 · vehicle V-306 · delayed False · shipments S-500098 S-500099 · stops: 1 pickup Neuss, 2 delivery Braunschweig, 3 pickup Rheine, 4 delivery Chemnitz
+- T-10051 2026-12-12 completed · driver D-131 · vehicle V-311 · delayed False · shipments S-500100 S-500101 S-500102 · stops: 1 pickup Hamburg, 2 delivery Freiburg im Breisgau, 3 pickup Berlin, 4 delivery Mainz, 5 pickup München, 6 delivery Erfurt
+- T-10052 2026-12-13 cancelled · driver D-134 · vehicle V-316 · delayed False · shipments S-500103 · stops: 1 pickup Köln, 2 delivery Oberhausen
+- T-10053 2026-12-14 running · driver D-137 · vehicle V-321 · delayed True · shipments S-500104 S-500105 · stops: 1 pickup Düsseldorf, 2 delivery Saarbrücken, 3 pickup Dortmund, 4 delivery Ludwigshafen am Rhein
+- T-10054 2026-12-15 planned · driver D-140 · vehicle V-326 · delayed False · shipments S-500106 S-500107 S-500108 · stops: 1 pickup Leipzig, 2 delivery Leverkusen, 3 pickup Bremen, 4 delivery Darmstadt, 5 pickup Dresden, 6 delivery Ingolstadt
+- T-10055 2026-12-16 draft · driver None · vehicle None · delayed False · shipments S-500109 · stops: 1 pickup Hannover, 2 delivery Würzburg
+- T-10056 2026-12-17 draft · driver None · vehicle None · delayed False · shipments S-500110 S-500111 · stops: 1 pickup Bochum, 2 delivery Koblenz, 3 pickup Wuppertal, 4 delivery Jena
+- T-10057 2026-12-18 planned · driver D-109 · vehicle V-311 · delayed False · shipments S-500112 S-500113 S-500114 · stops: 1 pickup Bonn, 2 delivery Frankfurt (Oder), 3 pickup Münster, 4 delivery Fulda, 5 pickup Mannheim, 6 delivery Paderborn
+- T-10058 2026-12-19 planned · driver D-112 · vehicle V-316 · delayed False · shipments S-500115 · stops: 1 pickup Karlsruhe, 2 delivery Hildesheim
+- T-10059 2026-12-20 planned · driver D-115 · vehicle V-321 · delayed False · shipments S-500116 S-500117 · stops: 1 pickup Mönchengladbach, 2 delivery Neuss, 3 pickup Gelsenkirchen, 4 delivery Lingen
+- T-10060 2026-12-21 planned · driver D-118 · vehicle V-326 · delayed False · shipments S-500118 S-500119 S-500120 · stops: 1 pickup Braunschweig, 2 delivery München, 3 pickup Kiel, 4 delivery Frankfurt am Main, 5 pickup Chemnitz, 6 delivery Düsseldorf
+- T-10061 2026-12-22 planned · driver D-121 · vehicle V-301 · delayed False · shipments S-500121 · stops: 1 pickup Halle (Saale), 2 delivery Dortmund
+- T-10062 2026-12-23 planned · driver D-124 · vehicle V-306 · delayed False · shipments S-500122 S-500123 · stops: 1 pickup Krefeld, 2 delivery Hannover, 3 pickup Mainz, 4 delivery Duisburg
+- T-10063 2026-12-24 planned · driver D-127 · vehicle V-311 · delayed False · shipments S-500124 S-500125 S-500126 · stops: 1 pickup Erfurt, 2 delivery Bielefeld, 3 pickup Oberhausen, 4 delivery Münster, 5 pickup Rostock, 6 delivery Karlsruhe
+- T-10064 2026-12-04 completed · driver D-130 · vehicle V-316 · delayed False · shipments S-500127 · stops: 1 pickup Kassel, 2 delivery Augsburg
+- T-10065 2026-12-05 completed · driver D-133 · vehicle V-321 · delayed False · shipments S-500128 S-500129 · stops: 1 pickup Saarbrücken, 2 delivery Braunschweig, 3 pickup Potsdam, 4 delivery Chemnitz
+- T-10066 2026-12-06 completed · driver D-136 · vehicle V-326 · delayed False · shipments S-500130 S-500131 S-500132 · stops: 1 pickup Oldenburg, 2 delivery Freiburg im Breisgau, 3 pickup Osnabrück, 4 delivery Mainz, 5 pickup Leverkusen, 6 delivery Erfurt
+- T-10067 2026-12-07 completed · driver None · vehicle None · delayed False · shipments S-500133 · stops: 1 pickup Heidelberg, 2 delivery Oberhausen
+- T-10068 2026-12-08 completed · driver D-102 · vehicle V-306 · delayed False · shipments S-500134 S-500135 · stops: 1 pickup Ingolstadt, 2 delivery Saarbrücken, 3 pickup Würzburg, 4 delivery Ludwigshafen am Rhein
+- T-10069 2026-12-09 cancelled · driver D-105 · vehicle V-311 · delayed False · shipments S-500136 S-500137 S-500138 · stops: 1 pickup Wolfsburg, 2 delivery Leverkusen, 3 pickup Göttingen, 4 delivery Darmstadt, 5 pickup Bremerhaven, 6 delivery Ingolstadt
+- T-10070 2026-12-10 completed · driver D-108 · vehicle V-316 · delayed False · shipments S-500139 · stops: 1 pickup Koblenz, 2 delivery Würzburg
+- T-10071 2026-12-11 completed · driver D-111 · vehicle V-321 · delayed False · shipments S-500140 S-500141 · stops: 1 pickup Neustadt an der Weinstraße, 2 delivery Koblenz, 3 pickup Neustadt bei Coburg, 4 delivery Jena
+- T-10072 2026-12-12 completed · driver D-114 · vehicle V-326 · delayed False · shipments S-500142 S-500143 S-500144 · stops: 1 pickup Offenbach am Main, 2 delivery Frankfurt (Oder), 3 pickup Fulda, 4 delivery Siegen, 5 pickup Siegen, 6 delivery Paderborn
+- T-10073 2026-12-13 completed · driver D-117 · vehicle V-301 · delayed False · shipments S-500145 · stops: 1 pickup Paderborn, 2 delivery Hildesheim
+- T-10074 2026-12-14 planned · driver D-120 · vehicle V-306 · delayed False · shipments S-500146 S-500147 · stops: 1 pickup Cottbus, 2 delivery Neuss, 3 pickup Schwerin, 4 delivery Lingen
+- T-10075 2026-12-15 planned · driver D-123 · vehicle V-311 · delayed False · shipments S-500148 S-500149 S-500150 · stops: 1 pickup Neuss, 2 delivery München, 3 pickup Rheine, 4 delivery Frankfurt am Main, 5 pickup Lingen, 6 delivery Düsseldorf
+- T-10076 2026-12-16 planned · driver D-126 · vehicle V-316 · delayed False · shipments S-500151 · stops: 1 pickup Hamburg, 2 delivery Dortmund
+- T-10077 2026-12-17 planned · driver D-129 · vehicle V-321 · delayed False · shipments S-500152 S-500153 · stops: 1 pickup Köln, 2 delivery Hannover, 3 pickup Frankfurt am Main, 4 delivery Duisburg
+- T-10078 2026-12-18 draft · driver None · vehicle None · delayed False · shipments S-500154 S-500155 S-500156 · stops: 1 pickup Düsseldorf, 2 delivery Bielefeld, 3 pickup Dortmund, 4 delivery Münster, 5 pickup Essen, 6 delivery Karlsruhe
+- T-10079 2026-12-19 planned · driver D-135 · vehicle V-301 · delayed False · shipments S-500157 · stops: 1 pickup Leipzig, 2 delivery Augsburg
+- T-10080 2026-12-20 planned · driver D-138 · vehicle V-306 · delayed False · shipments S-500158 S-500159 · stops: 1 pickup Hannover, 2 delivery Braunschweig, 3 pickup Nürnberg, 4 delivery Chemnitz
+
+## Shipments
+- S-500001 on T-10001 · K-2001 · Hamburg → Dortmund · pickup 2026-12-04 · delivery 2026-12-04 · 500 kg · 1 pal · ADR True · reefer True · cancelled
+- S-500002 on T-10002 · K-2002 · Köln → Hannover · pickup 2026-12-05 · delivery 2026-12-05 · 13500 kg · 2 pal · ADR False · reefer False · delivered
+- S-500003 on T-10002 · K-2007 · Frankfurt am Main → Duisburg · pickup 2026-12-05 · delivery 2026-12-06 · 500 kg · 3 pal · ADR False · reefer False · delivered
+- S-500004 on T-10003 · K-2003 · Düsseldorf → Bielefeld · pickup 2026-12-06 · delivery 2026-12-06 · 2500 kg · 3 pal · ADR False · reefer False · delivered
+- S-500005 on T-10003 · K-2008 · Dortmund → Münster · pickup 2026-12-06 · delivery 2026-12-07 · 13500 kg · 4 pal · ADR False · reefer False · delivered
+- S-500006 on T-10003 · K-2013 · Essen → Karlsruhe · pickup 2026-12-06 · delivery 2026-12-06 · 500 kg · 5 pal · ADR False · reefer False · delivered
+- S-500007 on T-10004 · K-2004 · Leipzig → Augsburg · pickup 2026-12-07 · delivery 2026-12-07 · 15500 kg · 4 pal · ADR False · reefer False · delivered
+- S-500008 on T-10005 · K-2005 · Hannover → Braunschweig · pickup 2026-12-08 · delivery 2026-12-08 · 4500 kg · 5 pal · ADR False · reefer False · delivered
+- S-500009 on T-10005 · K-2010 · Nürnberg → Chemnitz · pickup 2026-12-08 · delivery 2026-12-09 · 15500 kg · 6 pal · ADR False · reefer False · delivered
+- S-500010 on T-10006 · K-2006 · Bochum → Freiburg im Breisgau · pickup 2026-12-09 · delivery 2026-12-09 · 17500 kg · 6 pal · ADR False · reefer False · delivered
+- S-500011 on T-10006 · K-2011 · Wuppertal → Mainz · pickup 2026-12-09 · delivery 2026-12-10 · 4500 kg · 7 pal · ADR False · reefer True · delivered
+- S-500012 on T-10006 · K-2016 · Bielefeld → Erfurt · pickup 2026-12-09 · delivery 2026-12-09 · 15500 kg · 8 pal · ADR True · reefer False · delivered
+- S-500013 on T-10007 · K-2007 · Bonn → Oberhausen · pickup 2026-12-10 · delivery 2026-12-10 · 6500 kg · 7 pal · ADR False · reefer True · delivered
+- S-500014 on T-10008 · K-2008 · Karlsruhe → Saarbrücken · pickup 2026-12-11 · delivery 2026-12-11 · 19500 kg · 8 pal · ADR True · reefer False · delivered
+- S-500015 on T-10008 · K-2013 · Augsburg → Ludwigshafen am Rhein · pickup 2026-12-11 · delivery 2026-12-12 · 6500 kg · 9 pal · ADR False · reefer False · delivered
+- S-500016 on T-10009 · K-2009 · Mönchengladbach → Leverkusen · pickup 2026-12-12 · delivery 2026-12-12 · 8500 kg · 9 pal · ADR False · reefer False · delivered
+- S-500017 on T-10009 · K-2014 · Gelsenkirchen → Darmstadt · pickup 2026-12-12 · delivery 2026-12-13 · 19500 kg · 10 pal · ADR False · reefer False · delivered
+- S-500018 on T-10009 · K-2019 · Aachen → Ingolstadt · pickup 2026-12-12 · delivery 2026-12-12 · 6500 kg · 11 pal · ADR False · reefer False · delivered
+- S-500019 on T-10010 · K-2010 · Braunschweig → Würzburg · pickup 2026-12-13 · delivery 2026-12-13 · 21500 kg · 10 pal · ADR False · reefer False · delivered
+- S-500020 on T-10011 · K-2011 · Halle (Saale) → Koblenz · pickup 2026-12-14 · delivery 2026-12-14 · 10500 kg · 11 pal · ADR False · reefer False · in_transit
+- S-500021 on T-10011 · K-2016 · Magdeburg → Jena · pickup 2026-12-14 · delivery 2026-12-15 · 21500 kg · 12 pal · ADR False · reefer False · in_transit
+- S-500022 on T-10012 · K-2012 · Krefeld → Frankfurt (Oder) · pickup 2026-12-15 · delivery 2026-12-15 · 23500 kg · 12 pal · ADR False · reefer False · created
+- S-500023 on T-10012 · K-2017 · Mainz → Fulda · pickup 2026-12-15 · delivery 2026-12-16 · 10500 kg · 13 pal · ADR False · reefer True · created
+- S-500024 on T-10012 · K-2022 · Lübeck → Paderborn · pickup 2026-12-15 · delivery 2026-12-15 · 21500 kg · 14 pal · ADR False · reefer False · created
+- S-500025 on T-10013 · K-2013 · Erfurt → Hildesheim · pickup 2026-12-16 · delivery 2026-12-16 · 12500 kg · 13 pal · ADR False · reefer True · scheduled
+- S-500026 on T-10014 · K-2014 · Kassel → Neuss · pickup 2026-12-17 · delivery 2026-12-17 · 1500 kg · 14 pal · ADR False · reefer False · scheduled
+- S-500027 on T-10014 · K-2019 · Hagen → Lingen · pickup 2026-12-17 · delivery 2026-12-18 · 12500 kg · 15 pal · ADR True · reefer False · scheduled
+- S-500028 on T-10015 · K-2015 · Saarbrücken → München · pickup 2026-12-18 · delivery 2026-12-18 · 14500 kg · 15 pal · ADR True · reefer False · scheduled
+- S-500029 on T-10015 · K-2020 · Potsdam → Frankfurt am Main · pickup 2026-12-18 · delivery 2026-12-19 · 1500 kg · 16 pal · ADR False · reefer False · scheduled
+- S-500030 on T-10015 · K-2025 · Ludwigshafen am Rhein → Düsseldorf · pickup 2026-12-18 · delivery 2026-12-18 · 12500 kg · 17 pal · ADR False · reefer False · scheduled
+- S-500031 on T-10016 · K-2016 · Oldenburg → Dortmund · pickup 2026-12-19 · delivery 2026-12-19 · 3500 kg · 16 pal · ADR False · reefer False · scheduled
+- S-500032 on T-10017 · K-2017 · Heidelberg → Hannover · pickup 2026-12-20 · delivery 2026-12-20 · 16500 kg · 17 pal · ADR False · reefer False · scheduled
+- S-500033 on T-10017 · K-2022 · Darmstadt → Duisburg · pickup 2026-12-20 · delivery 2026-12-21 · 3500 kg · 18 pal · ADR False · reefer False · scheduled
+- S-500034 on T-10018 · K-2018 · Ingolstadt → Bielefeld · pickup 2026-12-21 · delivery 2026-12-21 · 5500 kg · 18 pal · ADR False · reefer False · cancelled
+- S-500035 on T-10018 · K-2023 · Würzburg → Münster · pickup 2026-12-21 · delivery 2026-12-22 · 16500 kg · 19 pal · ADR False · reefer True · cancelled
+- S-500036 on T-10018 · K-2028 · Ulm → Karlsruhe · pickup 2026-12-21 · delivery 2026-12-21 · 3500 kg · 20 pal · ADR False · reefer False · cancelled
+- S-500037 on T-10019 · K-2019 · Wolfsburg → Augsburg · pickup 2026-12-22 · delivery 2026-12-22 · 18500 kg · 19 pal · ADR False · reefer True · created
+- S-500038 on T-10020 · K-2020 · Koblenz → Braunschweig · pickup 2026-12-23 · delivery 2026-12-23 · 7500 kg · 20 pal · ADR False · reefer False · scheduled
+- S-500039 on T-10020 · K-2025 · Trier → Chemnitz · pickup 2026-12-23 · delivery 2026-12-24 · 18500 kg · 21 pal · ADR False · reefer False · scheduled
+- S-500040 on T-10021 · K-2021 · Neustadt an der Weinstraße → Freiburg im Breisgau · pickup 2026-12-24 · delivery 2026-12-24 · 20500 kg · 21 pal · ADR False · reefer False · scheduled
+- S-500041 on T-10021 · K-2026 · Neustadt bei Coburg → Mainz · pickup 2026-12-24 · delivery 2026-12-25 · 7500 kg · 22 pal · ADR True · reefer False · scheduled
+- S-500042 on T-10021 · K-2001 · Frankfurt (Oder) → Erfurt · pickup 2026-12-24 · delivery 2026-12-24 · 18500 kg · 23 pal · ADR False · reefer False · scheduled
+- S-500043 on T-10022 · K-2022 · Offenbach am Main → Oberhausen · pickup 2026-12-04 · delivery 2026-12-04 · 9500 kg · 22 pal · ADR True · reefer False · delivered
+- S-500044 on T-10023 · K-2023 · Paderborn → Saarbrücken · pickup 2026-12-05 · delivery 2026-12-05 · 22500 kg · 23 pal · ADR False · reefer False · delivered
+- S-500045 on T-10023 · K-2028 · Hildesheim → Ludwigshafen am Rhein · pickup 2026-12-05 · delivery 2026-12-06 · 9500 kg · 24 pal · ADR False · reefer False · delivered
+- S-500046 on T-10024 · K-2024 · Cottbus → Leverkusen · pickup 2026-12-06 · delivery 2026-12-06 · 11500 kg · 24 pal · ADR False · reefer False · delivered
+- S-500047 on T-10024 · K-2029 · Schwerin → Darmstadt · pickup 2026-12-06 · delivery 2026-12-07 · 22500 kg · 25 pal · ADR False · reefer True · delivered
+- S-500048 on T-10024 · K-2004 · Flensburg → Ingolstadt · pickup 2026-12-06 · delivery 2026-12-06 · 9500 kg · 26 pal · ADR False · reefer False · delivered
+- S-500049 on T-10025 · K-2025 · Neuss → Würzburg · pickup 2026-12-07 · delivery 2026-12-07 · 500 kg · 25 pal · ADR False · reefer True · delivered
+- S-500050 on T-10026 · K-2026 · Hamburg → Koblenz · pickup 2026-12-08 · delivery 2026-12-08 · 13500 kg · 26 pal · ADR False · reefer False · delivered
+- S-500051 on T-10026 · K-2001 · Berlin → Jena · pickup 2026-12-08 · delivery 2026-12-09 · 500 kg · 27 pal · ADR False · reefer False · delivered
+- S-500052 on T-10027 · K-2027 · Köln → Frankfurt (Oder) · pickup 2026-12-09 · delivery 2026-12-09 · 2500 kg · 27 pal · ADR False · reefer False · delivered
+- S-500053 on T-10027 · K-2002 · Frankfurt am Main → Fulda · pickup 2026-12-09 · delivery 2026-12-10 · 13500 kg · 28 pal · ADR False · reefer False · delivered
+- S-500054 on T-10027 · K-2007 · Stuttgart → Paderborn · pickup 2026-12-09 · delivery 2026-12-09 · 500 kg · 29 pal · ADR True · reefer False · delivered
+- S-500055 on T-10028 · K-2028 · Düsseldorf → Hildesheim · pickup 2026-12-10 · delivery 2026-12-10 · 15500 kg · 28 pal · ADR False · reefer False · delivered
+- S-500056 on T-10029 · K-2029 · Leipzig → Neuss · pickup 2026-12-11 · delivery 2026-12-11 · 4500 kg · 29 pal · ADR True · reefer False · delivered
+- S-500057 on T-10029 · K-2004 · Bremen → Lingen · pickup 2026-12-11 · delivery 2026-12-12 · 15500 kg · 30 pal · ADR False · reefer False · delivered
+- S-500058 on T-10030 · K-2030 · Hannover → München · pickup 2026-12-12 · delivery 2026-12-12 · 17500 kg · 30 pal · ADR False · reefer False · delivered
+- S-500059 on T-10030 · K-2005 · Nürnberg → Frankfurt am Main · pickup 2026-12-12 · delivery 2026-12-13 · 4500 kg · 31 pal · ADR False · reefer True · delivered
+- S-500060 on T-10030 · K-2010 · Duisburg → Düsseldorf · pickup 2026-12-12 · delivery 2026-12-12 · 15500 kg · 32 pal · ADR False · reefer False · delivered
+- S-500061 on T-10031 · K-2001 · Bochum → Dortmund · pickup 2026-12-13 · delivery 2026-12-13 · 6500 kg · 31 pal · ADR False · reefer True · delivered
+- S-500062 on T-10032 · K-2002 · Bonn → Hannover · pickup 2026-12-14 · delivery 2026-12-14 · 19500 kg · 32 pal · ADR False · reefer False · scheduled
+- S-500063 on T-10032 · K-2007 · Münster → Duisburg · pickup 2026-12-14 · delivery 2026-12-15 · 6500 kg · 33 pal · ADR False · reefer False · scheduled
+- S-500064 on T-10033 · K-2003 · Karlsruhe → Bielefeld · pickup 2026-12-15 · delivery 2026-12-15 · 8500 kg · 33 pal · ADR False · reefer False · scheduled
+- S-500065 on T-10033 · K-2008 · Augsburg → Münster · pickup 2026-12-15 · delivery 2026-12-16 · 19500 kg · 1 pal · ADR False · reefer False · scheduled
+- S-500066 on T-10033 · K-2013 · Wiesbaden → Karlsruhe · pickup 2026-12-15 · delivery 2026-12-15 · 6500 kg · 2 pal · ADR False · reefer False · scheduled
+- S-500067 on T-10034 · K-2004 · Mönchengladbach → Augsburg · pickup 2026-12-16 · delivery 2026-12-16 · 21500 kg · 1 pal · ADR False · reefer False · created
+- S-500068 on T-10035 · K-2005 · Braunschweig → Kiel · pickup 2026-12-17 · delivery 2026-12-17 · 10500 kg · 2 pal · ADR False · reefer False · cancelled
+- S-500069 on T-10035 · K-2010 · Kiel → Chemnitz · pickup 2026-12-17 · delivery 2026-12-18 · 21500 kg · 3 pal · ADR True · reefer False · cancelled
+- S-500070 on T-10036 · K-2006 · Halle (Saale) → Freiburg im Breisgau · pickup 2026-12-18 · delivery 2026-12-18 · 23500 kg · 3 pal · ADR True · reefer False · scheduled
+- S-500071 on T-10036 · K-2011 · Magdeburg → Mainz · pickup 2026-12-18 · delivery 2026-12-19 · 10500 kg · 4 pal · ADR False · reefer True · scheduled
+- S-500072 on T-10036 · K-2016 · Freiburg im Breisgau → Erfurt · pickup 2026-12-18 · delivery 2026-12-18 · 21500 kg · 5 pal · ADR False · reefer False · scheduled
+- S-500073 on T-10037 · K-2007 · Krefeld → Oberhausen · pickup 2026-12-19 · delivery 2026-12-19 · 12500 kg · 4 pal · ADR False · reefer True · created
+- S-500074 on T-10038 · K-2008 · Erfurt → Saarbrücken · pickup 2026-12-20 · delivery 2026-12-20 · 1500 kg · 5 pal · ADR False · reefer False · scheduled
+- S-500075 on T-10038 · K-2013 · Oberhausen → Ludwigshafen am Rhein · pickup 2026-12-20 · delivery 2026-12-21 · 12500 kg · 6 pal · ADR False · reefer False · scheduled
+- S-500076 on T-10039 · K-2009 · Kassel → Leverkusen · pickup 2026-12-21 · delivery 2026-12-21 · 14500 kg · 6 pal · ADR False · reefer False · scheduled
+- S-500077 on T-10039 · K-2014 · Hagen → Darmstadt · pickup 2026-12-21 · delivery 2026-12-22 · 1500 kg · 7 pal · ADR False · reefer False · scheduled
+- S-500078 on T-10039 · K-2019 · Hamm → Ingolstadt · pickup 2026-12-21 · delivery 2026-12-21 · 12500 kg · 8 pal · ADR False · reefer False · scheduled
+- S-500079 on T-10040 · K-2010 · Saarbrücken → Würzburg · pickup 2026-12-22 · delivery 2026-12-22 · 3500 kg · 7 pal · ADR False · reefer False · scheduled
+- S-500080 on T-10041 · K-2011 · Oldenburg → Koblenz · pickup 2026-12-23 · delivery 2026-12-23 · 16500 kg · 8 pal · ADR False · reefer False · scheduled
+- S-500081 on T-10041 · K-2016 · Osnabrück → Jena · pickup 2026-12-23 · delivery 2026-12-24 · 3500 kg · 9 pal · ADR False · reefer False · scheduled
+- S-500082 on T-10042 · K-2012 · Heidelberg → Frankfurt (Oder) · pickup 2026-12-24 · delivery 2026-12-24 · 5500 kg · 9 pal · ADR False · reefer False · scheduled
+- S-500083 on T-10042 · K-2017 · Darmstadt → Fulda · pickup 2026-12-24 · delivery 2026-12-25 · 16500 kg · 10 pal · ADR True · reefer True · scheduled
+- S-500084 on T-10042 · K-2022 · Regensburg → Paderborn · pickup 2026-12-24 · delivery 2026-12-24 · 3500 kg · 11 pal · ADR False · reefer False · scheduled
+- S-500085 on T-10043 · K-2013 · Ingolstadt → Hildesheim · pickup 2026-12-04 · delivery 2026-12-04 · 18500 kg · 10 pal · ADR True · reefer True · delivered
+- S-500086 on T-10044 · K-2014 · Wolfsburg → Neuss · pickup 2026-12-05 · delivery 2026-12-05 · 7500 kg · 11 pal · ADR False · reefer False · delivered
+- S-500087 on T-10044 · K-2019 · Göttingen → Lingen · pickup 2026-12-05 · delivery 2026-12-06 · 18500 kg · 12 pal · ADR False · reefer False · delivered
+- S-500088 on T-10045 · K-2015 · Koblenz → München · pickup 2026-12-06 · delivery 2026-12-06 · 20500 kg · 12 pal · ADR False · reefer False · delivered
+- S-500089 on T-10045 · K-2020 · Trier → Frankfurt am Main · pickup 2026-12-06 · delivery 2026-12-07 · 7500 kg · 13 pal · ADR False · reefer False · delivered
+- S-500090 on T-10045 · K-2025 · Jena → Düsseldorf · pickup 2026-12-06 · delivery 2026-12-06 · 18500 kg · 14 pal · ADR False · reefer False · delivered
+- S-500091 on T-10046 · K-2016 · Neustadt an der Weinstraße → Dortmund · pickup 2026-12-07 · delivery 2026-12-07 · 9500 kg · 13 pal · ADR False · reefer False · delivered
+- S-500092 on T-10047 · K-2017 · Offenbach am Main → Hannover · pickup 2026-12-08 · delivery 2026-12-08 · 22500 kg · 14 pal · ADR False · reefer False · delivered
+- S-500093 on T-10047 · K-2022 · Fulda → Duisburg · pickup 2026-12-08 · delivery 2026-12-09 · 9500 kg · 15 pal · ADR False · reefer False · delivered
+- S-500094 on T-10048 · K-2018 · Paderborn → Bielefeld · pickup 2026-12-09 · delivery 2026-12-09 · 11500 kg · 15 pal · ADR False · reefer False · delivered
+- S-500095 on T-10048 · K-2023 · Hildesheim → Münster · pickup 2026-12-09 · delivery 2026-12-10 · 22500 kg · 16 pal · ADR False · reefer True · delivered
+- S-500096 on T-10048 · K-2028 · Salzgitter → Karlsruhe · pickup 2026-12-09 · delivery 2026-12-09 · 9500 kg · 17 pal · ADR True · reefer False · delivered
+- S-500097 on T-10049 · K-2019 · Cottbus → Augsburg · pickup 2026-12-10 · delivery 2026-12-10 · 500 kg · 16 pal · ADR False · reefer True · delivered
+- S-500098 on T-10050 · K-2020 · Neuss → Braunschweig · pickup 2026-12-11 · delivery 2026-12-11 · 13500 kg · 17 pal · ADR True · reefer False · delivered
+- S-500099 on T-10050 · K-2025 · Rheine → Chemnitz · pickup 2026-12-11 · delivery 2026-12-12 · 500 kg · 18 pal · ADR False · reefer False · delivered
+- S-500100 on T-10051 · K-2021 · Hamburg → Freiburg im Breisgau · pickup 2026-12-12 · delivery 2026-12-12 · 2500 kg · 18 pal · ADR False · reefer False · delivered
+- S-500101 on T-10051 · K-2026 · Berlin → Mainz · pickup 2026-12-12 · delivery 2026-12-13 · 13500 kg · 19 pal · ADR False · reefer False · delivered
+- S-500102 on T-10051 · K-2001 · München → Erfurt · pickup 2026-12-12 · delivery 2026-12-12 · 500 kg · 20 pal · ADR False · reefer False · delivered
+- S-500103 on T-10052 · K-2022 · Köln → Oberhausen · pickup 2026-12-13 · delivery 2026-12-13 · 15500 kg · 19 pal · ADR False · reefer False · cancelled
+- S-500104 on T-10053 · K-2023 · Düsseldorf → Saarbrücken · pickup 2026-12-14 · delivery 2026-12-14 · 4500 kg · 20 pal · ADR False · reefer False · in_transit
+- S-500105 on T-10053 · K-2028 · Dortmund → Ludwigshafen am Rhein · pickup 2026-12-14 · delivery 2026-12-15 · 15500 kg · 21 pal · ADR False · reefer False · in_transit
+- S-500106 on T-10054 · K-2024 · Leipzig → Leverkusen · pickup 2026-12-15 · delivery 2026-12-15 · 17500 kg · 21 pal · ADR False · reefer False · scheduled
+- S-500107 on T-10054 · K-2029 · Bremen → Darmstadt · pickup 2026-12-15 · delivery 2026-12-16 · 4500 kg · 22 pal · ADR False · reefer True · scheduled
+- S-500108 on T-10054 · K-2004 · Dresden → Ingolstadt · pickup 2026-12-15 · delivery 2026-12-15 · 15500 kg · 23 pal · ADR False · reefer False · scheduled
+- S-500109 on T-10055 · K-2025 · Hannover → Würzburg · pickup 2026-12-16 · delivery 2026-12-16 · 6500 kg · 22 pal · ADR False · reefer True · created
+- S-500110 on T-10056 · K-2026 · Bochum → Koblenz · pickup 2026-12-17 · delivery 2026-12-17 · 19500 kg · 23 pal · ADR False · reefer False · created
+- S-500111 on T-10056 · K-2001 · Wuppertal → Jena · pickup 2026-12-17 · delivery 2026-12-18 · 6500 kg · 24 pal · ADR True · reefer False · created
+- S-500112 on T-10057 · K-2027 · Bonn → Frankfurt (Oder) · pickup 2026-12-18 · delivery 2026-12-18 · 8500 kg · 24 pal · ADR True · reefer False · scheduled
+- S-500113 on T-10057 · K-2002 · Münster → Fulda · pickup 2026-12-18 · delivery 2026-12-19 · 19500 kg · 25 pal · ADR False · reefer False · scheduled
+- S-500114 on T-10057 · K-2007 · Mannheim → Paderborn · pickup 2026-12-18 · delivery 2026-12-18 · 6500 kg · 26 pal · ADR False · reefer False · scheduled
+- S-500115 on T-10058 · K-2028 · Karlsruhe → Hildesheim · pickup 2026-12-19 · delivery 2026-12-19 · 21500 kg · 25 pal · ADR False · reefer False · scheduled
+- S-500116 on T-10059 · K-2029 · Mönchengladbach → Neuss · pickup 2026-12-20 · delivery 2026-12-20 · 10500 kg · 26 pal · ADR False · reefer False · scheduled
+- S-500117 on T-10059 · K-2004 · Gelsenkirchen → Lingen · pickup 2026-12-20 · delivery 2026-12-21 · 21500 kg · 27 pal · ADR False · reefer False · scheduled
+- S-500118 on T-10060 · K-2030 · Braunschweig → München · pickup 2026-12-21 · delivery 2026-12-21 · 23500 kg · 27 pal · ADR False · reefer False · scheduled
+- S-500119 on T-10060 · K-2005 · Kiel → Frankfurt am Main · pickup 2026-12-21 · delivery 2026-12-22 · 10500 kg · 28 pal · ADR False · reefer True · scheduled
+- S-500120 on T-10060 · K-2010 · Chemnitz → Düsseldorf · pickup 2026-12-21 · delivery 2026-12-21 · 21500 kg · 29 pal · ADR False · reefer False · scheduled
+- S-500121 on T-10061 · K-2001 · Halle (Saale) → Dortmund · pickup 2026-12-22 · delivery 2026-12-22 · 12500 kg · 28 pal · ADR False · reefer True · scheduled
+- S-500122 on T-10062 · K-2002 · Krefeld → Hannover · pickup 2026-12-23 · delivery 2026-12-23 · 1500 kg · 29 pal · ADR False · reefer False · scheduled
+- S-500123 on T-10062 · K-2007 · Mainz → Duisburg · pickup 2026-12-23 · delivery 2026-12-24 · 12500 kg · 30 pal · ADR False · reefer False · scheduled
+- S-500124 on T-10063 · K-2003 · Erfurt → Bielefeld · pickup 2026-12-24 · delivery 2026-12-24 · 14500 kg · 30 pal · ADR False · reefer False · scheduled
+- S-500125 on T-10063 · K-2008 · Oberhausen → Münster · pickup 2026-12-24 · delivery 2026-12-25 · 1500 kg · 31 pal · ADR True · reefer False · scheduled
+- S-500126 on T-10063 · K-2013 · Rostock → Karlsruhe · pickup 2026-12-24 · delivery 2026-12-24 · 12500 kg · 32 pal · ADR False · reefer False · scheduled
+- S-500127 on T-10064 · K-2004 · Kassel → Augsburg · pickup 2026-12-04 · delivery 2026-12-04 · 3500 kg · 31 pal · ADR True · reefer False · delivered
+- S-500128 on T-10065 · K-2005 · Saarbrücken → Braunschweig · pickup 2026-12-05 · delivery 2026-12-05 · 16500 kg · 32 pal · ADR False · reefer False · delivered
+- S-500129 on T-10065 · K-2010 · Potsdam → Chemnitz · pickup 2026-12-05 · delivery 2026-12-06 · 3500 kg · 33 pal · ADR False · reefer False · delivered
+- S-500130 on T-10066 · K-2006 · Oldenburg → Freiburg im Breisgau · pickup 2026-12-06 · delivery 2026-12-06 · 5500 kg · 33 pal · ADR False · reefer False · delivered
+- S-500131 on T-10066 · K-2011 · Osnabrück → Mainz · pickup 2026-12-06 · delivery 2026-12-07 · 16500 kg · 1 pal · ADR False · reefer True · delivered
+- S-500132 on T-10066 · K-2016 · Leverkusen → Erfurt · pickup 2026-12-06 · delivery 2026-12-06 · 3500 kg · 2 pal · ADR False · reefer False · delivered
+- S-500133 on T-10067 · K-2007 · Heidelberg → Oberhausen · pickup 2026-12-07 · delivery 2026-12-07 · 18500 kg · 1 pal · ADR False · reefer True · delivered
+- S-500134 on T-10068 · K-2008 · Ingolstadt → Saarbrücken · pickup 2026-12-08 · delivery 2026-12-08 · 7500 kg · 2 pal · ADR False · reefer False · delivered
+- S-500135 on T-10068 · K-2013 · Würzburg → Ludwigshafen am Rhein · pickup 2026-12-08 · delivery 2026-12-09 · 18500 kg · 3 pal · ADR False · reefer False · delivered
+- S-500136 on T-10069 · K-2009 · Wolfsburg → Leverkusen · pickup 2026-12-09 · delivery 2026-12-09 · 20500 kg · 3 pal · ADR False · reefer False · cancelled
+- S-500137 on T-10069 · K-2014 · Göttingen → Darmstadt · pickup 2026-12-09 · delivery 2026-12-10 · 7500 kg · 4 pal · ADR False · reefer False · cancelled
+- S-500138 on T-10069 · K-2019 · Bremerhaven → Ingolstadt · pickup 2026-12-09 · delivery 2026-12-09 · 18500 kg · 5 pal · ADR True · reefer False · cancelled
+- S-500139 on T-10070 · K-2010 · Koblenz → Würzburg · pickup 2026-12-10 · delivery 2026-12-10 · 9500 kg · 4 pal · ADR False · reefer False · delivered
+- S-500140 on T-10071 · K-2011 · Neustadt an der Weinstraße → Koblenz · pickup 2026-12-11 · delivery 2026-12-11 · 22500 kg · 5 pal · ADR True · reefer False · delivered
+- S-500141 on T-10071 · K-2016 · Neustadt bei Coburg → Jena · pickup 2026-12-11 · delivery 2026-12-12 · 9500 kg · 6 pal · ADR False · reefer False · delivered
+- S-500142 on T-10072 · K-2012 · Offenbach am Main → Frankfurt (Oder) · pickup 2026-12-12 · delivery 2026-12-12 · 11500 kg · 6 pal · ADR False · reefer False · delivered
+- S-500143 on T-10072 · K-2017 · Fulda → Siegen · pickup 2026-12-12 · delivery 2026-12-13 · 22500 kg · 7 pal · ADR False · reefer True · delivered
+- S-500144 on T-10072 · K-2022 · Siegen → Paderborn · pickup 2026-12-12 · delivery 2026-12-12 · 9500 kg · 8 pal · ADR False · reefer False · delivered
+- S-500145 on T-10073 · K-2013 · Paderborn → Hildesheim · pickup 2026-12-13 · delivery 2026-12-13 · 500 kg · 7 pal · ADR False · reefer True · delivered
+- S-500146 on T-10074 · K-2014 · Cottbus → Neuss · pickup 2026-12-14 · delivery 2026-12-14 · 13500 kg · 8 pal · ADR False · reefer False · scheduled
+- S-500147 on T-10074 · K-2019 · Schwerin → Lingen · pickup 2026-12-14 · delivery 2026-12-15 · 500 kg · 9 pal · ADR False · reefer False · scheduled
+- S-500148 on T-10075 · K-2015 · Neuss → München · pickup 2026-12-15 · delivery 2026-12-15 · 2500 kg · 9 pal · ADR False · reefer False · scheduled
+- S-500149 on T-10075 · K-2020 · Rheine → Frankfurt am Main · pickup 2026-12-15 · delivery 2026-12-16 · 13500 kg · 10 pal · ADR False · reefer False · scheduled
+- S-500150 on T-10075 · K-2025 · Lingen → Düsseldorf · pickup 2026-12-15 · delivery 2026-12-15 · 500 kg · 11 pal · ADR False · reefer False · scheduled
+- S-500151 on T-10076 · K-2016 · Hamburg → Dortmund · pickup 2026-12-16 · delivery 2026-12-16 · 15500 kg · 10 pal · ADR False · reefer False · scheduled
+- S-500152 on T-10077 · K-2017 · Köln → Hannover · pickup 2026-12-17 · delivery 2026-12-17 · 4500 kg · 11 pal · ADR False · reefer False · scheduled
+- S-500153 on T-10077 · K-2022 · Frankfurt am Main → Duisburg · pickup 2026-12-17 · delivery 2026-12-18 · 15500 kg · 12 pal · ADR True · reefer False · scheduled
+- S-500154 on T-10078 · K-2018 · Düsseldorf → Bielefeld · pickup 2026-12-18 · delivery 2026-12-18 · 17500 kg · 12 pal · ADR True · reefer False · created
+- S-500155 on T-10078 · K-2023 · Dortmund → Münster · pickup 2026-12-18 · delivery 2026-12-19 · 4500 kg · 13 pal · ADR False · reefer True · created
+- S-500156 on T-10078 · K-2028 · Essen → Karlsruhe · pickup 2026-12-18 · delivery 2026-12-18 · 15500 kg · 14 pal · ADR False · reefer False · created
+- S-500157 on T-10079 · K-2019 · Leipzig → Augsburg · pickup 2026-12-19 · delivery 2026-12-19 · 6500 kg · 13 pal · ADR False · reefer True · scheduled
+- S-500158 on T-10080 · K-2020 · Hannover → Braunschweig · pickup 2026-12-20 · delivery 2026-12-20 · 19500 kg · 14 pal · ADR False · reefer False · scheduled
+- S-500159 on T-10080 · K-2025 · Nürnberg → Chemnitz · pickup 2026-12-20 · delivery 2026-12-21 · 6500 kg · 15 pal · ADR False · reefer False · scheduled
+
+## Orders
+- A-2026-40001 · K-2001 · cancelled · 2026-12-14 · 800 EUR · transports T-10001 T-10002
+- A-2026-40002 · K-2002 · done · 2026-12-13 · 1113 EUR · transports T-10003
+- A-2026-40003 · K-2003 · done · 2026-12-12 · 1426 EUR · transports T-10005
+- A-2026-40004 · K-2004 · done · 2026-12-11 · 1739 EUR · transports T-10007 T-10008
+- A-2026-40005 · K-2005 · done · 2026-12-10 · 2052 EUR · transports T-10009
+- A-2026-40006 · K-2006 · in_progress · 2026-12-09 · 2365 EUR · transports T-10011
+- A-2026-40007 · K-2007 · confirmed · 2026-12-08 · 2678 EUR · transports T-10013 T-10014
+- A-2026-40008 · K-2008 · confirmed · 2026-12-07 · 2991 EUR · transports T-10015
+- A-2026-40009 · K-2009 · confirmed · 2026-12-06 · 3304 EUR · transports T-10017
+- A-2026-40010 · K-2010 · new · 2026-12-05 · 3617 EUR · transports T-10019 T-10020
+- A-2026-40011 · K-2011 · confirmed · 2026-12-04 · 3930 EUR · transports T-10021
+- A-2026-40012 · K-2012 · done · 2026-12-03 · 4243 EUR · transports T-10023
+- A-2026-40013 · K-2013 · done · 2026-12-02 · 4556 EUR · transports T-10025 T-10026
+- A-2026-40014 · K-2014 · done · 2026-12-01 · 4869 EUR · transports T-10027
+- A-2026-40015 · K-2015 · done · 2026-11-30 · 5182 EUR · transports T-10029
+- A-2026-40016 · K-2016 · done · 2026-11-29 · 5495 EUR · transports T-10031 T-10032
+- A-2026-40017 · K-2017 · confirmed · 2026-11-28 · 5808 EUR · transports T-10033
+- A-2026-40018 · K-2018 · cancelled · 2026-11-27 · 6121 EUR · transports T-10035
+- A-2026-40019 · K-2019 · new · 2026-11-26 · 6434 EUR · transports T-10037 T-10038
+- A-2026-40020 · K-2020 · confirmed · 2026-11-25 · 6747 EUR · transports T-10039
+- A-2026-40021 · K-2021 · confirmed · 2026-12-14 · 7060 EUR · transports T-10041
+- A-2026-40022 · K-2022 · done · 2026-12-13 · 7373 EUR · transports T-10043 T-10044
+- A-2026-40023 · K-2023 · done · 2026-12-12 · 7686 EUR · transports T-10045
+- A-2026-40024 · K-2024 · done · 2026-12-11 · 7999 EUR · transports T-10047
+- A-2026-40025 · K-2025 · done · 2026-12-10 · 8312 EUR · transports T-10049 T-10050
+- A-2026-40026 · K-2026 · done · 2026-12-09 · 8625 EUR · transports T-10051
+- A-2026-40027 · K-2027 · in_progress · 2026-12-08 · 8938 EUR · transports T-10053
+- A-2026-40028 · K-2028 · new · 2026-12-07 · 9251 EUR · transports T-10055 T-10056
+- A-2026-40029 · K-2029 · confirmed · 2026-12-06 · 9564 EUR · transports T-10057
+- A-2026-40030 · K-2030 · confirmed · 2026-12-05 · 877 EUR · transports T-10059
+- A-2026-40031 · K-2001 · confirmed · 2026-12-04 · 1190 EUR · transports T-10061 T-10062
+- A-2026-40032 · K-2002 · confirmed · 2026-12-03 · 1503 EUR · transports T-10063
+- A-2026-40033 · K-2003 · done · 2026-12-02 · 1816 EUR · transports T-10065
+- A-2026-40034 · K-2004 · done · 2026-12-01 · 2129 EUR · transports T-10067 T-10068
+- A-2026-40035 · K-2005 · cancelled · 2026-11-30 · 2442 EUR · transports T-10069
+- A-2026-40036 · K-2006 · done · 2026-11-29 · 2755 EUR · transports T-10071
+- A-2026-40037 · K-2007 · done · 2026-11-28 · 3068 EUR · transports T-10073 T-10074
+- A-2026-40038 · K-2008 · confirmed · 2026-11-27 · 3381 EUR · transports T-10075
+- A-2026-40039 · K-2009 · confirmed · 2026-11-26 · 3694 EUR · transports T-10077
+- A-2026-40040 · K-2010 · confirmed · 2026-11-25 · 4007 EUR · transports T-10079 T-10080
+
+## Places
+Hamburg, Berlin, München, Köln, Frankfurt am Main, Stuttgart, Düsseldorf, Dortmund, Essen, Leipzig, Bremen, Dresden, Hannover, Nürnberg, Duisburg, Bochum, Wuppertal, Bielefeld, Bonn, Münster, Mannheim, Karlsruhe, Augsburg, Wiesbaden, Mönchengladbach, Gelsenkirchen, Aachen, Braunschweig, Kiel, Chemnitz, Halle (Saale), Magdeburg, Freiburg im Breisgau, Krefeld, Mainz, Lübeck, Erfurt, Oberhausen, Rostock, Kassel, Hagen, Hamm, Saarbrücken, Potsdam, Ludwigshafen am Rhein, Oldenburg, Osnabrück, Leverkusen, Heidelberg, Darmstadt, Regensburg, Ingolstadt, Würzburg, Ulm, Wolfsburg, Göttingen, Bremerhaven, Koblenz, Trier, Jena, Neustadt an der Weinstraße, Neustadt bei Coburg, Frankfurt (Oder), Offenbach am Main, Fulda, Siegen, Paderborn, Hildesheim, Salzgitter, Cottbus, Schwerin, Flensburg, Neuss, Rheine, Lingen

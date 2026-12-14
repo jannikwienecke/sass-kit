@@ -1,0 +1,9785 @@
+{
+ "today": "2026-12-14",
+ "drivers": [
+  {
+   "id": "D-101",
+   "first_name": "Anna",
+   "last_name": "Becker",
+   "status": "available",
+   "license_class": "CE",
+   "adr_cert": true,
+   "home_base": "Hamburg",
+   "license_expiry": "2027-01-15",
+   "code95_expiry": "2027-10-01",
+   "phone": "+49 151 1000000"
+  },
+  {
+   "id": "D-102",
+   "first_name": "Thomas",
+   "last_name": "Maier",
+   "status": "vacation",
+   "license_class": "CE",
+   "adr_cert": false,
+   "home_base": "Bremen",
+   "license_expiry": "2028-02-15",
+   "code95_expiry": "2028-11-01",
+   "phone": "+49 151 1007919"
+  },
+  {
+   "id": "D-103",
+   "first_name": "Stefan",
+   "last_name": "Meier",
+   "status": "available",
+   "license_class": "C",
+   "adr_cert": false,
+   "home_base": "Hannover",
+   "license_expiry": "2029-03-15",
+   "code95_expiry": "2029-12-01",
+   "phone": "+49 151 1015838"
+  },
+  {
+   "id": "D-104",
+   "first_name": "Jürgen",
+   "last_name": "Mayer",
+   "status": "available",
+   "license_class": "C",
+   "adr_cert": true,
+   "home_base": "Dortmund",
+   "license_expiry": "2027-04-15",
+   "code95_expiry": "20210-10-01",
+   "phone": "+49 151 1023757"
+  },
+  {
+   "id": "D-105",
+   "first_name": "Klaus",
+   "last_name": "Müller",
+   "status": "available",
+   "license_class": "CE",
+   "adr_cert": false,
+   "home_base": "Leipzig",
+   "license_expiry": "2028-05-15",
+   "code95_expiry": "2027-11-01",
+   "phone": "+49 151 1031676"
+  },
+  {
+   "id": "D-106",
+   "first_name": "Sabine",
+   "last_name": "Müller",
+   "status": "available",
+   "license_class": "CE",
+   "adr_cert": false,
+   "home_base": "Hamburg",
+   "license_expiry": "2029-06-15",
+   "code95_expiry": "2028-12-01",
+   "phone": "+49 151 1039595"
+  },
+  {
+   "id": "D-107",
+   "first_name": "Peter",
+   "last_name": "Schmidt",
+   "status": "on_tour",
+   "license_class": "C",
+   "adr_cert": true,
+   "home_base": "Bremen",
+   "license_expiry": "2027-07-15",
+   "code95_expiry": "2029-10-01",
+   "phone": "+49 151 1047514"
+  },
+  {
+   "id": "D-108",
+   "first_name": "Frank",
+   "last_name": "Schmitt",
+   "status": "on_tour",
+   "license_class": "B",
+   "adr_cert": false,
+   "home_base": "Hannover",
+   "license_expiry": "2028-08-15",
+   "code95_expiry": "20210-11-01",
+   "phone": "+49 151 1055433"
+  },
+  {
+   "id": "D-109",
+   "first_name": "Markus",
+   "last_name": "Schneider",
+   "status": "available",
+   "license_class": "C1E",
+   "adr_cert": false,
+   "home_base": "Dortmund",
+   "license_expiry": "2029-09-15",
+   "code95_expiry": "2027-12-01",
+   "phone": "+49 151 1063352"
+  },
+  {
+   "id": "D-110",
+   "first_name": "Andreas",
+   "last_name": "Fischer",
+   "status": "available",
+   "license_class": "CE",
+   "adr_cert": true,
+   "home_base": "Leipzig",
+   "license_expiry": "2027-01-15",
+   "code95_expiry": "2028-10-01",
+   "phone": "+49 151 1071271"
+  },
+  {
+   "id": "D-111",
+   "first_name": "Michael",
+   "last_name": "Weber",
+   "status": "off",
+   "license_class": "C",
+   "adr_cert": false,
+   "home_base": "Hamburg",
+   "license_expiry": "2028-02-15",
+   "code95_expiry": "2029-11-01",
+   "phone": "+49 151 1079190"
+  },
+  {
+   "id": "D-112",
+   "first_name": "Tobias",
+   "last_name": "Wagner",
+   "status": "available",
+   "license_class": "CE",
+   "adr_cert": false,
+   "home_base": "Bremen",
+   "license_expiry": "2029-03-15",
+   "code95_expiry": "20210-12-01",
+   "phone": "+49 151 1087109"
+  },
+  {
+   "id": "D-113",
+   "first_name": "Daniel",
+   "last_name": "Hoffmann",
+   "status": "on_tour",
+   "license_class": "C",
+   "adr_cert": true,
+   "home_base": "Hannover",
+   "license_expiry": "2027-04-15",
+   "code95_expiry": "2027-10-01",
+   "phone": "+49 151 1095028"
+  },
+  {
+   "id": "D-114",
+   "first_name": "Sven",
+   "last_name": "Schäfer",
+   "status": "available",
+   "license_class": "CE",
+   "adr_cert": false,
+   "home_base": "Dortmund",
+   "license_expiry": "2028-05-15",
+   "code95_expiry": "2028-11-01",
+   "phone": "+49 151 1102947"
+  },
+  {
+   "id": "D-115",
+   "first_name": "Uwe",
+   "last_name": "Koch",
+   "status": "off",
+   "license_class": "CE",
+   "adr_cert": false,
+   "home_base": "Leipzig",
+   "license_expiry": "2029-06-15",
+   "code95_expiry": "2029-12-01",
+   "phone": "+49 151 1110866"
+  },
+  {
+   "id": "D-116",
+   "first_name": "Dirk",
+   "last_name": "Bauer",
+   "status": "available",
+   "license_class": "CE",
+   "adr_cert": true,
+   "home_base": "Hamburg",
+   "license_expiry": "2027-07-15",
+   "code95_expiry": "20210-10-01",
+   "phone": "+49 151 1118785"
+  },
+  {
+   "id": "D-117",
+   "first_name": "Ralf",
+   "last_name": "Richter",
+   "status": "on_tour",
+   "license_class": "CE",
+   "adr_cert": false,
+   "home_base": "Bremen",
+   "license_expiry": "2028-08-15",
+   "code95_expiry": "2027-11-01",
+   "phone": "+49 151 1126704"
+  },
+  {
+   "id": "D-118",
+   "first_name": "Holger",
+   "last_name": "Klein",
+   "status": "on_tour",
+   "license_class": "CE",
+   "adr_cert": false,
+   "home_base": "Hannover",
+   "license_expiry": "2029-09-15",
+   "code95_expiry": "2028-12-01",
+   "phone": "+49 151 1134623"
+  },
+  {
+   "id": "D-119",
+   "first_name": "Jens",
+   "last_name": "Wolf",
+   "status": "on_tour",
+   "license_class": "CE",
+   "adr_cert": true,
+   "home_base": "Dortmund",
+   "license_expiry": "2027-01-15",
+   "code95_expiry": "2029-10-01",
+   "phone": "+49 151 1142542"
+  },
+  {
+   "id": "D-120",
+   "first_name": "Oliver",
+   "last_name": "Schröder",
+   "status": "on_tour",
+   "license_class": "B",
+   "adr_cert": false,
+   "home_base": "Leipzig",
+   "license_expiry": "2028-02-15",
+   "code95_expiry": "20210-11-01",
+   "phone": "+49 151 1150461"
+  },
+  {
+   "id": "D-121",
+   "first_name": "Kai",
+   "last_name": "Neumann",
+   "status": "available",
+   "license_class": "CE",
+   "adr_cert": false,
+   "home_base": "Hamburg",
+   "license_expiry": "2029-03-15",
+   "code95_expiry": "2027-12-01",
+   "phone": "+49 151 1158380"
+  },
+  {
+   "id": "D-122",
+   "first_name": "Mehmet",
+   "last_name": "Yılmaz",
+   "status": "sick",
+   "license_class": "CE",
+   "adr_cert": true,
+   "home_base": "Bremen",
+   "license_expiry": "2027-04-15",
+   "code95_expiry": "2028-10-01",
+   "phone": "+49 151 1166299"
+  },
+  {
+   "id": "D-123",
+   "first_name": "Ali",
+   "last_name": "Kaya",
+   "status": "available",
+   "license_class": "CE",
+   "adr_cert": false,
+   "home_base": "Hannover",
+   "license_expiry": "2028-05-15",
+   "code95_expiry": "2029-11-01",
+   "phone": "+49 151 1174218"
+  },
+  {
+   "id": "D-124",
+   "first_name": "Piotr",
+   "last_name": "Nowak",
+   "status": "on_tour",
+   "license_class": "CE",
+   "adr_cert": false,
+   "home_base": "Dortmund",
+   "license_expiry": "2029-06-15",
+   "code95_expiry": "20210-12-01",
+   "phone": "+49 151 1182137"
+  },
+  {
+   "id": "D-125",
+   "first_name": "Tomasz",
+   "last_name": "Kowalski",
+   "status": "vacation",
+   "license_class": "CE",
+   "adr_cert": true,
+   "home_base": "Leipzig",
+   "license_expiry": "2027-07-15",
+   "code95_expiry": "2027-10-01",
+   "phone": "+49 151 1190056"
+  },
+  {
+   "id": "D-126",
+   "first_name": "Ivan",
+   "last_name": "Petrov",
+   "status": "available",
+   "license_class": "CE",
+   "adr_cert": false,
+   "home_base": "Hamburg",
+   "license_expiry": "2028-08-15",
+   "code95_expiry": "2028-11-01",
+   "phone": "+49 151 1197975"
+  },
+  {
+   "id": "D-127",
+   "first_name": "Dragan",
+   "last_name": "Jovanović",
+   "status": "available",
+   "license_class": "CE",
+   "adr_cert": false,
+   "home_base": "Bremen",
+   "license_expiry": "2029-09-15",
+   "code95_expiry": "2029-12-01",
+   "phone": "+49 151 1205894"
+  },
+  {
+   "id": "D-128",
+   "first_name": "Lukas",
+   "last_name": "Zimmermann",
+   "status": "available",
+   "license_class": "CE",
+   "adr_cert": true,
+   "home_base": "Hannover",
+   "license_expiry": "2027-01-15",
+   "code95_expiry": "20210-10-01",
+   "phone": "+49 151 1213813"
+  },
+  {
+   "id": "D-129",
+   "first_name": "Marco",
+   "last_name": "Braun",
+   "status": "sick",
+   "license_class": "CE",
+   "adr_cert": false,
+   "home_base": "Dortmund",
+   "license_expiry": "2028-02-15",
+   "code95_expiry": "2027-11-01",
+   "phone": "+49 151 1221732"
+  },
+  {
+   "id": "D-130",
+   "first_name": "Heike",
+   "last_name": "Krüger",
+   "status": "available",
+   "license_class": "C",
+   "adr_cert": false,
+   "home_base": "Leipzig",
+   "license_expiry": "2029-03-15",
+   "code95_expiry": "2028-12-01",
+   "phone": "+49 151 1229651"
+  },
+  {
+   "id": "D-131",
+   "first_name": "Rene",
+   "last_name": "Hartmann",
+   "status": "on_tour",
+   "license_class": "CE",
+   "adr_cert": true,
+   "home_base": "Hamburg",
+   "license_expiry": "2027-04-15",
+   "code95_expiry": "2029-10-01",
+   "phone": "+49 151 1237570"
+  },
+  {
+   "id": "D-132",
+   "first_name": "Patrick",
+   "last_name": "Lange",
+   "status": "vacation",
+   "license_class": "CE",
+   "adr_cert": false,
+   "home_base": "Bremen",
+   "license_expiry": "2028-05-15",
+   "code95_expiry": "20210-11-01",
+   "phone": "+49 151 1245489"
+  },
+  {
+   "id": "D-133",
+   "first_name": "Sandra",
+   "last_name": "Schmitz",
+   "status": "on_tour",
+   "license_class": "CE",
+   "adr_cert": false,
+   "home_base": "Hannover",
+   "license_expiry": "2029-06-15",
+   "code95_expiry": "2027-12-01",
+   "phone": "+49 151 1253408"
+  },
+  {
+   "id": "D-134",
+   "first_name": "Nico",
+   "last_name": "Krause",
+   "status": "available",
+   "license_class": "B",
+   "adr_cert": true,
+   "home_base": "Dortmund",
+   "license_expiry": "2027-07-15",
+   "code95_expiry": "2028-10-01",
+   "phone": "+49 151 1261327"
+  },
+  {
+   "id": "D-135",
+   "first_name": "Bernd",
+   "last_name": "Lehmann",
+   "status": "sick",
+   "license_class": "CE",
+   "adr_cert": false,
+   "home_base": "Leipzig",
+   "license_expiry": "2028-08-15",
+   "code95_expiry": "2029-11-01",
+   "phone": "+49 151 1269246"
+  },
+  {
+   "id": "D-136",
+   "first_name": "Erik",
+   "last_name": "Köhler",
+   "status": "available",
+   "license_class": "CE",
+   "adr_cert": false,
+   "home_base": "Hamburg",
+   "license_expiry": "2029-09-15",
+   "code95_expiry": "20210-12-01",
+   "phone": "+49 151 1277165"
+  },
+  {
+   "id": "D-137",
+   "first_name": "Timo",
+   "last_name": "Herrmann",
+   "status": "available",
+   "license_class": "C1E",
+   "adr_cert": true,
+   "home_base": "Bremen",
+   "license_expiry": "2027-01-15",
+   "code95_expiry": "2027-10-01",
+   "phone": "+49 151 1285084"
+  },
+  {
+   "id": "D-138",
+   "first_name": "Florian",
+   "last_name": "König",
+   "status": "on_tour",
+   "license_class": "CE",
+   "adr_cert": false,
+   "home_base": "Hannover",
+   "license_expiry": "2028-02-15",
+   "code95_expiry": "2028-11-01",
+   "phone": "+49 151 1293003"
+  },
+  {
+   "id": "D-139",
+   "first_name": "Dennis",
+   "last_name": "Walter",
+   "status": "available",
+   "license_class": "CE",
+   "adr_cert": false,
+   "home_base": "Dortmund",
+   "license_expiry": "2029-03-15",
+   "code95_expiry": "2029-12-01",
+   "phone": "+49 151 1300922"
+  },
+  {
+   "id": "D-140",
+   "first_name": "Mario",
+   "last_name": "Franke",
+   "status": "on_tour",
+   "license_class": "C1E",
+   "adr_cert": true,
+   "home_base": "Leipzig",
+   "license_expiry": "2027-04-15",
+   "code95_expiry": "20210-10-01",
+   "phone": "+49 151 1308841"
+  }
+ ],
+ "customers": [
+  {
+   "id": "K-2001",
+   "name": "REWE Group",
+   "city": "Hamburg"
+  },
+  {
+   "id": "K-2002",
+   "name": "EDEKA Zentrale",
+   "city": "Dortmund"
+  },
+  {
+   "id": "K-2003",
+   "name": "ALDI Nord",
+   "city": "Duisburg"
+  },
+  {
+   "id": "K-2004",
+   "name": "Lidl Logistik",
+   "city": "Karlsruhe"
+  },
+  {
+   "id": "K-2005",
+   "name": "Müller Logistik GmbH",
+   "city": "Kiel"
+  },
+  {
+   "id": "K-2006",
+   "name": "Hansa Baustoffe GmbH",
+   "city": "Lübeck"
+  },
+  {
+   "id": "K-2007",
+   "name": "Robert Bosch GmbH",
+   "city": "München"
+  },
+  {
+   "id": "K-2008",
+   "name": "BASF SE",
+   "city": "Leipzig"
+  },
+  {
+   "id": "K-2009",
+   "name": "Henkel AG",
+   "city": "Wuppertal"
+  },
+  {
+   "id": "K-2010",
+   "name": "Otto Group",
+   "city": "Wiesbaden"
+  },
+  {
+   "id": "K-2011",
+   "name": "Hermes Germany",
+   "city": "Halle (Saale)"
+  },
+  {
+   "id": "K-2012",
+   "name": "Würth Handelsgesellschaft",
+   "city": "Oberhausen"
+  },
+  {
+   "id": "K-2013",
+   "name": "Hornbach Baumarkt",
+   "city": "Frankfurt am Main"
+  },
+  {
+   "id": "K-2014",
+   "name": "OBI Logistik",
+   "city": "Dresden"
+  },
+  {
+   "id": "K-2015",
+   "name": "Dachser Kontraktlogistik",
+   "city": "Bonn"
+  },
+  {
+   "id": "K-2016",
+   "name": "Krombacher Brauerei",
+   "city": "Gelsenkirchen"
+  },
+  {
+   "id": "K-2017",
+   "name": "Haribo GmbH",
+   "city": "Freiburg im Breisgau"
+  },
+  {
+   "id": "K-2018",
+   "name": "Bahlsen GmbH",
+   "city": "Kassel"
+  },
+  {
+   "id": "K-2019",
+   "name": "Miele & Cie.",
+   "city": "Düsseldorf"
+  },
+  {
+   "id": "K-2020",
+   "name": "Stihl AG",
+   "city": "Nürnberg"
+  },
+  {
+   "id": "K-2021",
+   "name": "Nordsee Fisch GmbH",
+   "city": "Mannheim"
+  },
+  {
+   "id": "K-2022",
+   "name": "Schmidt Möbelhandel",
+   "city": "Braunschweig"
+  },
+  {
+   "id": "K-2023",
+   "name": "Meyer Werft",
+   "city": "Mainz"
+  },
+  {
+   "id": "K-2024",
+   "name": "Becker Getränke",
+   "city": "Berlin"
+  },
+  {
+   "id": "K-2025",
+   "name": "Fischer Elektro",
+   "city": "Essen"
+  },
+  {
+   "id": "K-2026",
+   "name": "Bauer Agrar",
+   "city": "Bochum"
+  },
+  {
+   "id": "K-2027",
+   "name": "Kühne Feinkost",
+   "city": "Augsburg"
+  },
+  {
+   "id": "K-2028",
+   "name": "Wagner Stahlbau",
+   "city": "Chemnitz"
+  },
+  {
+   "id": "K-2029",
+   "name": "Neumann Papier",
+   "city": "Erfurt"
+  },
+  {
+   "id": "K-2030",
+   "name": "Zimmermann Holz",
+   "city": "Köln"
+  }
+ ],
+ "vehicles": [
+  {
+   "id": "V-301",
+   "plate": "HH-AB 100",
+   "vehicle_type": "tractor",
+   "status": "available",
+   "adr_approved": true,
+   "next_service": "2027-01-10"
+  },
+  {
+   "id": "V-302",
+   "plate": "HB-BE 137",
+   "vehicle_type": "tractor",
+   "status": "available",
+   "adr_approved": false,
+   "next_service": "2027-02-10"
+  },
+  {
+   "id": "V-303",
+   "plate": "H-CH 174",
+   "vehicle_type": "tractor",
+   "status": "available",
+   "adr_approved": false,
+   "next_service": "2027-03-10"
+  },
+  {
+   "id": "V-304",
+   "plate": "DO-DK 211",
+   "vehicle_type": "tractor",
+   "status": "available",
+   "adr_approved": false,
+   "next_service": "2027-04-10"
+  },
+  {
+   "id": "V-305",
+   "plate": "L-EN 248",
+   "vehicle_type": "tractor",
+   "status": "available",
+   "adr_approved": true,
+   "next_service": "2027-05-10"
+  },
+  {
+   "id": "V-306",
+   "plate": "HH-FQ 285",
+   "vehicle_type": "tractor",
+   "status": "available",
+   "adr_approved": false,
+   "next_service": "2027-06-10"
+  },
+  {
+   "id": "V-307",
+   "plate": "HB-GT 322",
+   "vehicle_type": "tractor",
+   "status": "in_use",
+   "adr_approved": false,
+   "next_service": "2027-07-10"
+  },
+  {
+   "id": "V-308",
+   "plate": "H-HW 359",
+   "vehicle_type": "tractor",
+   "status": "maintenance",
+   "adr_approved": false,
+   "next_service": "2027-08-10"
+  },
+  {
+   "id": "V-309",
+   "plate": "DO-IB 396",
+   "vehicle_type": "tractor",
+   "status": "in_use",
+   "adr_approved": true,
+   "next_service": "2027-09-10"
+  },
+  {
+   "id": "V-310",
+   "plate": "L-JE 433",
+   "vehicle_type": "tractor",
+   "status": "available",
+   "adr_approved": false,
+   "next_service": "2027-01-10"
+  },
+  {
+   "id": "V-311",
+   "plate": "HH-KH 470",
+   "vehicle_type": "tractor",
+   "status": "maintenance",
+   "adr_approved": false,
+   "next_service": "2027-02-10"
+  },
+  {
+   "id": "V-312",
+   "plate": "HB-LK 507",
+   "vehicle_type": "tractor",
+   "status": "in_use",
+   "adr_approved": false,
+   "next_service": "2027-03-10"
+  },
+  {
+   "id": "V-313",
+   "plate": "H-MN 544",
+   "vehicle_type": "tractor",
+   "status": "in_use",
+   "adr_approved": true,
+   "next_service": "2027-04-10"
+  },
+  {
+   "id": "V-314",
+   "plate": "DO-NQ 581",
+   "vehicle_type": "tractor",
+   "status": "available",
+   "adr_approved": false,
+   "next_service": "2027-05-10"
+  },
+  {
+   "id": "V-315",
+   "plate": "L-OT 618",
+   "vehicle_type": "rigid",
+   "status": "maintenance",
+   "adr_approved": false,
+   "next_service": "2027-06-10"
+  },
+  {
+   "id": "V-316",
+   "plate": "HH-PW 655",
+   "vehicle_type": "rigid",
+   "status": "in_use",
+   "adr_approved": false,
+   "next_service": "2027-07-10"
+  },
+  {
+   "id": "V-317",
+   "plate": "HB-QB 692",
+   "vehicle_type": "rigid",
+   "status": "in_use",
+   "adr_approved": true,
+   "next_service": "2027-08-10"
+  },
+  {
+   "id": "V-318",
+   "plate": "H-RE 729",
+   "vehicle_type": "rigid",
+   "status": "in_use",
+   "adr_approved": false,
+   "next_service": "2027-09-10"
+  },
+  {
+   "id": "V-319",
+   "plate": "DO-SH 766",
+   "vehicle_type": "rigid",
+   "status": "maintenance",
+   "adr_approved": false,
+   "next_service": "2027-01-10"
+  },
+  {
+   "id": "V-320",
+   "plate": "L-TK 803",
+   "vehicle_type": "rigid",
+   "status": "available",
+   "adr_approved": false,
+   "next_service": "2027-02-10"
+  },
+  {
+   "id": "V-321",
+   "plate": "HH-UN 840",
+   "vehicle_type": "van",
+   "status": "in_use",
+   "adr_approved": true,
+   "next_service": "2027-03-10"
+  },
+  {
+   "id": "V-322",
+   "plate": "HB-VQ 877",
+   "vehicle_type": "van",
+   "status": "available",
+   "adr_approved": false,
+   "next_service": "2027-04-10"
+  },
+  {
+   "id": "V-323",
+   "plate": "H-WT 914",
+   "vehicle_type": "van",
+   "status": "in_use",
+   "adr_approved": false,
+   "next_service": "2027-05-10"
+  },
+  {
+   "id": "V-324",
+   "plate": "DO-XW 951",
+   "vehicle_type": "van",
+   "status": "in_use",
+   "adr_approved": false,
+   "next_service": "2027-06-10"
+  },
+  {
+   "id": "V-325",
+   "plate": "L-YB 988",
+   "vehicle_type": "reefer",
+   "status": "available",
+   "adr_approved": true,
+   "next_service": "2027-07-10"
+  },
+  {
+   "id": "V-326",
+   "plate": "HH-ZE 1025",
+   "vehicle_type": "reefer",
+   "status": "in_use",
+   "adr_approved": false,
+   "next_service": "2027-08-10"
+  },
+  {
+   "id": "V-327",
+   "plate": "HB-AH 1062",
+   "vehicle_type": "reefer",
+   "status": "available",
+   "adr_approved": false,
+   "next_service": "2027-09-10"
+  },
+  {
+   "id": "V-328",
+   "plate": "H-BK 1099",
+   "vehicle_type": "reefer",
+   "status": "available",
+   "adr_approved": false,
+   "next_service": "2027-01-10"
+  },
+  {
+   "id": "V-329",
+   "plate": "DO-CN 1136",
+   "vehicle_type": "reefer",
+   "status": "in_use",
+   "adr_approved": true,
+   "next_service": "2027-02-10"
+  },
+  {
+   "id": "V-330",
+   "plate": "L-DQ 1173",
+   "vehicle_type": "tanker",
+   "status": "available",
+   "adr_approved": false,
+   "next_service": "2027-03-10"
+  }
+ ],
+ "transports": [
+  {
+   "id": "T-10001",
+   "date": "2026-12-04",
+   "status": "cancelled",
+   "driver": null,
+   "vehicle": null,
+   "shipments": [
+    "S-500001"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Hamburg",
+     "shipment": "S-500001",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo",
+      "temperature_check"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Dortmund",
+     "shipment": "S-500001",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature",
+      "temperature_check"
+     ]
+    }
+   ],
+   "origin": "Hamburg",
+   "destination": "Dortmund",
+   "delayed": false,
+   "distance_km": 120
+  },
+  {
+   "id": "T-10002",
+   "date": "2026-12-05",
+   "status": "completed",
+   "driver": "D-104",
+   "vehicle": "V-306",
+   "shipments": [
+    "S-500002",
+    "S-500003"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Köln",
+     "shipment": "S-500002",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Hannover",
+     "shipment": "S-500002",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    },
+    {
+     "seq": 3,
+     "type": "pickup",
+     "place": "Frankfurt am Main",
+     "shipment": "S-500003",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 4,
+     "type": "delivery",
+     "place": "Duisburg",
+     "shipment": "S-500003",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    }
+   ],
+   "origin": "Köln",
+   "destination": "Duisburg",
+   "delayed": false,
+   "distance_km": 173
+  },
+  {
+   "id": "T-10003",
+   "date": "2026-12-06",
+   "status": "completed",
+   "driver": "D-107",
+   "vehicle": "V-311",
+   "shipments": [
+    "S-500004",
+    "S-500005",
+    "S-500006"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Düsseldorf",
+     "shipment": "S-500004",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Bielefeld",
+     "shipment": "S-500004",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    },
+    {
+     "seq": 3,
+     "type": "pickup",
+     "place": "Dortmund",
+     "shipment": "S-500005",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 4,
+     "type": "delivery",
+     "place": "Münster",
+     "shipment": "S-500005",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    },
+    {
+     "seq": 5,
+     "type": "pickup",
+     "place": "Essen",
+     "shipment": "S-500006",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 6,
+     "type": "delivery",
+     "place": "Karlsruhe",
+     "shipment": "S-500006",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    }
+   ],
+   "origin": "Düsseldorf",
+   "destination": "Karlsruhe",
+   "delayed": false,
+   "distance_km": 226
+  },
+  {
+   "id": "T-10004",
+   "date": "2026-12-07",
+   "status": "completed",
+   "driver": "D-110",
+   "vehicle": "V-316",
+   "shipments": [
+    "S-500007"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Leipzig",
+     "shipment": "S-500007",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Augsburg",
+     "shipment": "S-500007",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    }
+   ],
+   "origin": "Leipzig",
+   "destination": "Augsburg",
+   "delayed": false,
+   "distance_km": 279
+  },
+  {
+   "id": "T-10005",
+   "date": "2026-12-08",
+   "status": "completed",
+   "driver": "D-113",
+   "vehicle": "V-321",
+   "shipments": [
+    "S-500008",
+    "S-500009"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Hannover",
+     "shipment": "S-500008",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Braunschweig",
+     "shipment": "S-500008",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    },
+    {
+     "seq": 3,
+     "type": "pickup",
+     "place": "Nürnberg",
+     "shipment": "S-500009",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 4,
+     "type": "delivery",
+     "place": "Chemnitz",
+     "shipment": "S-500009",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    }
+   ],
+   "origin": "Hannover",
+   "destination": "Chemnitz",
+   "delayed": false,
+   "distance_km": 332
+  },
+  {
+   "id": "T-10006",
+   "date": "2026-12-09",
+   "status": "completed",
+   "driver": "D-116",
+   "vehicle": "V-326",
+   "shipments": [
+    "S-500010",
+    "S-500011",
+    "S-500012"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Bochum",
+     "shipment": "S-500010",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Freiburg im Breisgau",
+     "shipment": "S-500010",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    },
+    {
+     "seq": 3,
+     "type": "pickup",
+     "place": "Wuppertal",
+     "shipment": "S-500011",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo",
+      "temperature_check"
+     ]
+    },
+    {
+     "seq": 4,
+     "type": "delivery",
+     "place": "Mainz",
+     "shipment": "S-500011",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature",
+      "temperature_check"
+     ]
+    },
+    {
+     "seq": 5,
+     "type": "pickup",
+     "place": "Bielefeld",
+     "shipment": "S-500012",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 6,
+     "type": "delivery",
+     "place": "Erfurt",
+     "shipment": "S-500012",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    }
+   ],
+   "origin": "Bochum",
+   "destination": "Erfurt",
+   "delayed": false,
+   "distance_km": 385
+  },
+  {
+   "id": "T-10007",
+   "date": "2026-12-10",
+   "status": "completed",
+   "driver": "D-119",
+   "vehicle": "V-301",
+   "shipments": [
+    "S-500013"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Bonn",
+     "shipment": "S-500013",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo",
+      "temperature_check"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Oberhausen",
+     "shipment": "S-500013",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature",
+      "temperature_check"
+     ]
+    }
+   ],
+   "origin": "Bonn",
+   "destination": "Oberhausen",
+   "delayed": false,
+   "distance_km": 438
+  },
+  {
+   "id": "T-10008",
+   "date": "2026-12-11",
+   "status": "completed",
+   "driver": "D-122",
+   "vehicle": "V-306",
+   "shipments": [
+    "S-500014",
+    "S-500015"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Karlsruhe",
+     "shipment": "S-500014",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Saarbrücken",
+     "shipment": "S-500014",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    },
+    {
+     "seq": 3,
+     "type": "pickup",
+     "place": "Augsburg",
+     "shipment": "S-500015",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 4,
+     "type": "delivery",
+     "place": "Ludwigshafen am Rhein",
+     "shipment": "S-500015",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    }
+   ],
+   "origin": "Karlsruhe",
+   "destination": "Ludwigshafen am Rhein",
+   "delayed": false,
+   "distance_km": 491
+  },
+  {
+   "id": "T-10009",
+   "date": "2026-12-12",
+   "status": "completed",
+   "driver": "D-125",
+   "vehicle": "V-311",
+   "shipments": [
+    "S-500016",
+    "S-500017",
+    "S-500018"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Mönchengladbach",
+     "shipment": "S-500016",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Leverkusen",
+     "shipment": "S-500016",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    },
+    {
+     "seq": 3,
+     "type": "pickup",
+     "place": "Gelsenkirchen",
+     "shipment": "S-500017",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 4,
+     "type": "delivery",
+     "place": "Darmstadt",
+     "shipment": "S-500017",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    },
+    {
+     "seq": 5,
+     "type": "pickup",
+     "place": "Aachen",
+     "shipment": "S-500018",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 6,
+     "type": "delivery",
+     "place": "Ingolstadt",
+     "shipment": "S-500018",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    }
+   ],
+   "origin": "Mönchengladbach",
+   "destination": "Ingolstadt",
+   "delayed": false,
+   "distance_km": 544
+  },
+  {
+   "id": "T-10010",
+   "date": "2026-12-13",
+   "status": "completed",
+   "driver": "D-128",
+   "vehicle": "V-316",
+   "shipments": [
+    "S-500019"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Braunschweig",
+     "shipment": "S-500019",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Würzburg",
+     "shipment": "S-500019",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    }
+   ],
+   "origin": "Braunschweig",
+   "destination": "Würzburg",
+   "delayed": false,
+   "distance_km": 597
+  },
+  {
+   "id": "T-10011",
+   "date": "2026-12-14",
+   "status": "running",
+   "driver": "D-131",
+   "vehicle": "V-321",
+   "shipments": [
+    "S-500020",
+    "S-500021"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Halle (Saale)",
+     "shipment": "S-500020",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Koblenz",
+     "shipment": "S-500020",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    },
+    {
+     "seq": 3,
+     "type": "pickup",
+     "place": "Magdeburg",
+     "shipment": "S-500021",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 4,
+     "type": "delivery",
+     "place": "Jena",
+     "shipment": "S-500021",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    }
+   ],
+   "origin": "Halle (Saale)",
+   "destination": "Jena",
+   "delayed": false,
+   "distance_km": 650
+  },
+  {
+   "id": "T-10012",
+   "date": "2026-12-15",
+   "status": "draft",
+   "driver": null,
+   "vehicle": null,
+   "shipments": [
+    "S-500022",
+    "S-500023",
+    "S-500024"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Krefeld",
+     "shipment": "S-500022",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Frankfurt (Oder)",
+     "shipment": "S-500022",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    },
+    {
+     "seq": 3,
+     "type": "pickup",
+     "place": "Mainz",
+     "shipment": "S-500023",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo",
+      "temperature_check"
+     ]
+    },
+    {
+     "seq": 4,
+     "type": "delivery",
+     "place": "Fulda",
+     "shipment": "S-500023",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature",
+      "temperature_check"
+     ]
+    },
+    {
+     "seq": 5,
+     "type": "pickup",
+     "place": "Lübeck",
+     "shipment": "S-500024",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 6,
+     "type": "delivery",
+     "place": "Paderborn",
+     "shipment": "S-500024",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    }
+   ],
+   "origin": "Krefeld",
+   "destination": "Paderborn",
+   "delayed": false,
+   "distance_km": 703
+  },
+  {
+   "id": "T-10013",
+   "date": "2026-12-16",
+   "status": "planned",
+   "driver": "D-137",
+   "vehicle": "V-301",
+   "shipments": [
+    "S-500025"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Erfurt",
+     "shipment": "S-500025",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo",
+      "temperature_check"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Hildesheim",
+     "shipment": "S-500025",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature",
+      "temperature_check"
+     ]
+    }
+   ],
+   "origin": "Erfurt",
+   "destination": "Hildesheim",
+   "delayed": false,
+   "distance_km": 756
+  },
+  {
+   "id": "T-10014",
+   "date": "2026-12-17",
+   "status": "planned",
+   "driver": "D-140",
+   "vehicle": "V-306",
+   "shipments": [
+    "S-500026",
+    "S-500027"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Kassel",
+     "shipment": "S-500026",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Neuss",
+     "shipment": "S-500026",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    },
+    {
+     "seq": 3,
+     "type": "pickup",
+     "place": "Hagen",
+     "shipment": "S-500027",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 4,
+     "type": "delivery",
+     "place": "Lingen",
+     "shipment": "S-500027",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    }
+   ],
+   "origin": "Kassel",
+   "destination": "Lingen",
+   "delayed": false,
+   "distance_km": 809
+  },
+  {
+   "id": "T-10015",
+   "date": "2026-12-18",
+   "status": "planned",
+   "driver": "D-103",
+   "vehicle": "V-311",
+   "shipments": [
+    "S-500028",
+    "S-500029",
+    "S-500030"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Saarbrücken",
+     "shipment": "S-500028",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "München",
+     "shipment": "S-500028",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    },
+    {
+     "seq": 3,
+     "type": "pickup",
+     "place": "Potsdam",
+     "shipment": "S-500029",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 4,
+     "type": "delivery",
+     "place": "Frankfurt am Main",
+     "shipment": "S-500029",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    },
+    {
+     "seq": 5,
+     "type": "pickup",
+     "place": "Ludwigshafen am Rhein",
+     "shipment": "S-500030",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 6,
+     "type": "delivery",
+     "place": "Düsseldorf",
+     "shipment": "S-500030",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    }
+   ],
+   "origin": "Saarbrücken",
+   "destination": "Düsseldorf",
+   "delayed": false,
+   "distance_km": 862
+  },
+  {
+   "id": "T-10016",
+   "date": "2026-12-19",
+   "status": "planned",
+   "driver": "D-106",
+   "vehicle": "V-316",
+   "shipments": [
+    "S-500031"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Oldenburg",
+     "shipment": "S-500031",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Dortmund",
+     "shipment": "S-500031",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    }
+   ],
+   "origin": "Oldenburg",
+   "destination": "Dortmund",
+   "delayed": false,
+   "distance_km": 135
+  },
+  {
+   "id": "T-10017",
+   "date": "2026-12-20",
+   "status": "planned",
+   "driver": "D-109",
+   "vehicle": "V-321",
+   "shipments": [
+    "S-500032",
+    "S-500033"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Heidelberg",
+     "shipment": "S-500032",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Hannover",
+     "shipment": "S-500032",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    },
+    {
+     "seq": 3,
+     "type": "pickup",
+     "place": "Darmstadt",
+     "shipment": "S-500033",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 4,
+     "type": "delivery",
+     "place": "Duisburg",
+     "shipment": "S-500033",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    }
+   ],
+   "origin": "Heidelberg",
+   "destination": "Duisburg",
+   "delayed": false,
+   "distance_km": 188
+  },
+  {
+   "id": "T-10018",
+   "date": "2026-12-21",
+   "status": "cancelled",
+   "driver": "D-112",
+   "vehicle": "V-326",
+   "shipments": [
+    "S-500034",
+    "S-500035",
+    "S-500036"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Ingolstadt",
+     "shipment": "S-500034",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Bielefeld",
+     "shipment": "S-500034",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    },
+    {
+     "seq": 3,
+     "type": "pickup",
+     "place": "Würzburg",
+     "shipment": "S-500035",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo",
+      "temperature_check"
+     ]
+    },
+    {
+     "seq": 4,
+     "type": "delivery",
+     "place": "Münster",
+     "shipment": "S-500035",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature",
+      "temperature_check"
+     ]
+    },
+    {
+     "seq": 5,
+     "type": "pickup",
+     "place": "Ulm",
+     "shipment": "S-500036",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 6,
+     "type": "delivery",
+     "place": "Karlsruhe",
+     "shipment": "S-500036",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    }
+   ],
+   "origin": "Ingolstadt",
+   "destination": "Karlsruhe",
+   "delayed": false,
+   "distance_km": 241
+  },
+  {
+   "id": "T-10019",
+   "date": "2026-12-22",
+   "status": "draft",
+   "driver": null,
+   "vehicle": null,
+   "shipments": [
+    "S-500037"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Wolfsburg",
+     "shipment": "S-500037",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo",
+      "temperature_check"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Augsburg",
+     "shipment": "S-500037",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature",
+      "temperature_check"
+     ]
+    }
+   ],
+   "origin": "Wolfsburg",
+   "destination": "Augsburg",
+   "delayed": false,
+   "distance_km": 294
+  },
+  {
+   "id": "T-10020",
+   "date": "2026-12-23",
+   "status": "planned",
+   "driver": "D-118",
+   "vehicle": "V-306",
+   "shipments": [
+    "S-500038",
+    "S-500039"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Koblenz",
+     "shipment": "S-500038",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Braunschweig",
+     "shipment": "S-500038",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    },
+    {
+     "seq": 3,
+     "type": "pickup",
+     "place": "Trier",
+     "shipment": "S-500039",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 4,
+     "type": "delivery",
+     "place": "Chemnitz",
+     "shipment": "S-500039",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    }
+   ],
+   "origin": "Koblenz",
+   "destination": "Chemnitz",
+   "delayed": false,
+   "distance_km": 347
+  },
+  {
+   "id": "T-10021",
+   "date": "2026-12-24",
+   "status": "planned",
+   "driver": "D-121",
+   "vehicle": "V-311",
+   "shipments": [
+    "S-500040",
+    "S-500041",
+    "S-500042"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Neustadt an der Weinstraße",
+     "shipment": "S-500040",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Freiburg im Breisgau",
+     "shipment": "S-500040",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    },
+    {
+     "seq": 3,
+     "type": "pickup",
+     "place": "Neustadt bei Coburg",
+     "shipment": "S-500041",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 4,
+     "type": "delivery",
+     "place": "Mainz",
+     "shipment": "S-500041",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    },
+    {
+     "seq": 5,
+     "type": "pickup",
+     "place": "Frankfurt (Oder)",
+     "shipment": "S-500042",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 6,
+     "type": "delivery",
+     "place": "Erfurt",
+     "shipment": "S-500042",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    }
+   ],
+   "origin": "Neustadt an der Weinstraße",
+   "destination": "Erfurt",
+   "delayed": false,
+   "distance_km": 400
+  },
+  {
+   "id": "T-10022",
+   "date": "2026-12-04",
+   "status": "completed",
+   "driver": "D-124",
+   "vehicle": "V-316",
+   "shipments": [
+    "S-500043"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Offenbach am Main",
+     "shipment": "S-500043",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Oberhausen",
+     "shipment": "S-500043",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    }
+   ],
+   "origin": "Offenbach am Main",
+   "destination": "Oberhausen",
+   "delayed": false,
+   "distance_km": 453
+  },
+  {
+   "id": "T-10023",
+   "date": "2026-12-05",
+   "status": "completed",
+   "driver": null,
+   "vehicle": null,
+   "shipments": [
+    "S-500044",
+    "S-500045"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Paderborn",
+     "shipment": "S-500044",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Saarbrücken",
+     "shipment": "S-500044",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    },
+    {
+     "seq": 3,
+     "type": "pickup",
+     "place": "Hildesheim",
+     "shipment": "S-500045",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 4,
+     "type": "delivery",
+     "place": "Ludwigshafen am Rhein",
+     "shipment": "S-500045",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    }
+   ],
+   "origin": "Paderborn",
+   "destination": "Ludwigshafen am Rhein",
+   "delayed": false,
+   "distance_km": 506
+  },
+  {
+   "id": "T-10024",
+   "date": "2026-12-06",
+   "status": "completed",
+   "driver": "D-130",
+   "vehicle": "V-326",
+   "shipments": [
+    "S-500046",
+    "S-500047",
+    "S-500048"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Cottbus",
+     "shipment": "S-500046",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Leverkusen",
+     "shipment": "S-500046",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    },
+    {
+     "seq": 3,
+     "type": "pickup",
+     "place": "Schwerin",
+     "shipment": "S-500047",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo",
+      "temperature_check"
+     ]
+    },
+    {
+     "seq": 4,
+     "type": "delivery",
+     "place": "Darmstadt",
+     "shipment": "S-500047",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature",
+      "temperature_check"
+     ]
+    },
+    {
+     "seq": 5,
+     "type": "pickup",
+     "place": "Flensburg",
+     "shipment": "S-500048",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 6,
+     "type": "delivery",
+     "place": "Ingolstadt",
+     "shipment": "S-500048",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    }
+   ],
+   "origin": "Cottbus",
+   "destination": "Ingolstadt",
+   "delayed": false,
+   "distance_km": 559
+  },
+  {
+   "id": "T-10025",
+   "date": "2026-12-07",
+   "status": "completed",
+   "driver": "D-133",
+   "vehicle": "V-301",
+   "shipments": [
+    "S-500049"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Neuss",
+     "shipment": "S-500049",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo",
+      "temperature_check"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Würzburg",
+     "shipment": "S-500049",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature",
+      "temperature_check"
+     ]
+    }
+   ],
+   "origin": "Neuss",
+   "destination": "Würzburg",
+   "delayed": false,
+   "distance_km": 612
+  },
+  {
+   "id": "T-10026",
+   "date": "2026-12-08",
+   "status": "completed",
+   "driver": "D-136",
+   "vehicle": "V-306",
+   "shipments": [
+    "S-500050",
+    "S-500051"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Hamburg",
+     "shipment": "S-500050",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Koblenz",
+     "shipment": "S-500050",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    },
+    {
+     "seq": 3,
+     "type": "pickup",
+     "place": "Berlin",
+     "shipment": "S-500051",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 4,
+     "type": "delivery",
+     "place": "Jena",
+     "shipment": "S-500051",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    }
+   ],
+   "origin": "Hamburg",
+   "destination": "Jena",
+   "delayed": false,
+   "distance_km": 665
+  },
+  {
+   "id": "T-10027",
+   "date": "2026-12-09",
+   "status": "completed",
+   "driver": "D-139",
+   "vehicle": "V-311",
+   "shipments": [
+    "S-500052",
+    "S-500053",
+    "S-500054"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Köln",
+     "shipment": "S-500052",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Frankfurt (Oder)",
+     "shipment": "S-500052",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    },
+    {
+     "seq": 3,
+     "type": "pickup",
+     "place": "Frankfurt am Main",
+     "shipment": "S-500053",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 4,
+     "type": "delivery",
+     "place": "Fulda",
+     "shipment": "S-500053",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    },
+    {
+     "seq": 5,
+     "type": "pickup",
+     "place": "Stuttgart",
+     "shipment": "S-500054",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 6,
+     "type": "delivery",
+     "place": "Paderborn",
+     "shipment": "S-500054",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    }
+   ],
+   "origin": "Köln",
+   "destination": "Paderborn",
+   "delayed": false,
+   "distance_km": 718
+  },
+  {
+   "id": "T-10028",
+   "date": "2026-12-10",
+   "status": "completed",
+   "driver": "D-102",
+   "vehicle": "V-316",
+   "shipments": [
+    "S-500055"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Düsseldorf",
+     "shipment": "S-500055",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Hildesheim",
+     "shipment": "S-500055",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    }
+   ],
+   "origin": "Düsseldorf",
+   "destination": "Hildesheim",
+   "delayed": false,
+   "distance_km": 771
+  },
+  {
+   "id": "T-10029",
+   "date": "2026-12-11",
+   "status": "completed",
+   "driver": "D-105",
+   "vehicle": "V-321",
+   "shipments": [
+    "S-500056",
+    "S-500057"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Leipzig",
+     "shipment": "S-500056",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Neuss",
+     "shipment": "S-500056",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    },
+    {
+     "seq": 3,
+     "type": "pickup",
+     "place": "Bremen",
+     "shipment": "S-500057",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 4,
+     "type": "delivery",
+     "place": "Lingen",
+     "shipment": "S-500057",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    }
+   ],
+   "origin": "Leipzig",
+   "destination": "Lingen",
+   "delayed": false,
+   "distance_km": 824
+  },
+  {
+   "id": "T-10030",
+   "date": "2026-12-12",
+   "status": "completed",
+   "driver": "D-108",
+   "vehicle": "V-326",
+   "shipments": [
+    "S-500058",
+    "S-500059",
+    "S-500060"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Hannover",
+     "shipment": "S-500058",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "München",
+     "shipment": "S-500058",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    },
+    {
+     "seq": 3,
+     "type": "pickup",
+     "place": "Nürnberg",
+     "shipment": "S-500059",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo",
+      "temperature_check"
+     ]
+    },
+    {
+     "seq": 4,
+     "type": "delivery",
+     "place": "Frankfurt am Main",
+     "shipment": "S-500059",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature",
+      "temperature_check"
+     ]
+    },
+    {
+     "seq": 5,
+     "type": "pickup",
+     "place": "Duisburg",
+     "shipment": "S-500060",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 6,
+     "type": "delivery",
+     "place": "Düsseldorf",
+     "shipment": "S-500060",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    }
+   ],
+   "origin": "Hannover",
+   "destination": "Düsseldorf",
+   "delayed": false,
+   "distance_km": 877
+  },
+  {
+   "id": "T-10031",
+   "date": "2026-12-13",
+   "status": "completed",
+   "driver": "D-111",
+   "vehicle": "V-301",
+   "shipments": [
+    "S-500061"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Bochum",
+     "shipment": "S-500061",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo",
+      "temperature_check"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Dortmund",
+     "shipment": "S-500061",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature",
+      "temperature_check"
+     ]
+    }
+   ],
+   "origin": "Bochum",
+   "destination": "Dortmund",
+   "delayed": false,
+   "distance_km": 150
+  },
+  {
+   "id": "T-10032",
+   "date": "2026-12-14",
+   "status": "planned",
+   "driver": "D-114",
+   "vehicle": "V-306",
+   "shipments": [
+    "S-500062",
+    "S-500063"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Bonn",
+     "shipment": "S-500062",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Hannover",
+     "shipment": "S-500062",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    },
+    {
+     "seq": 3,
+     "type": "pickup",
+     "place": "Münster",
+     "shipment": "S-500063",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 4,
+     "type": "delivery",
+     "place": "Duisburg",
+     "shipment": "S-500063",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    }
+   ],
+   "origin": "Bonn",
+   "destination": "Duisburg",
+   "delayed": false,
+   "distance_km": 203
+  },
+  {
+   "id": "T-10033",
+   "date": "2026-12-15",
+   "status": "planned",
+   "driver": "D-117",
+   "vehicle": "V-311",
+   "shipments": [
+    "S-500064",
+    "S-500065",
+    "S-500066"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Karlsruhe",
+     "shipment": "S-500064",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Bielefeld",
+     "shipment": "S-500064",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    },
+    {
+     "seq": 3,
+     "type": "pickup",
+     "place": "Augsburg",
+     "shipment": "S-500065",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 4,
+     "type": "delivery",
+     "place": "Münster",
+     "shipment": "S-500065",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    },
+    {
+     "seq": 5,
+     "type": "pickup",
+     "place": "Wiesbaden",
+     "shipment": "S-500066",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 6,
+     "type": "delivery",
+     "place": "Karlsruhe",
+     "shipment": "S-500066",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    }
+   ],
+   "origin": "Karlsruhe",
+   "destination": "Karlsruhe",
+   "delayed": false,
+   "distance_km": 256
+  },
+  {
+   "id": "T-10034",
+   "date": "2026-12-16",
+   "status": "draft",
+   "driver": null,
+   "vehicle": null,
+   "shipments": [
+    "S-500067"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Mönchengladbach",
+     "shipment": "S-500067",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Augsburg",
+     "shipment": "S-500067",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    }
+   ],
+   "origin": "Mönchengladbach",
+   "destination": "Augsburg",
+   "delayed": false,
+   "distance_km": 309
+  },
+  {
+   "id": "T-10035",
+   "date": "2026-12-17",
+   "status": "cancelled",
+   "driver": "D-123",
+   "vehicle": "V-321",
+   "shipments": [
+    "S-500068",
+    "S-500069"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Braunschweig",
+     "shipment": "S-500068",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Kiel",
+     "shipment": "S-500068",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    },
+    {
+     "seq": 3,
+     "type": "pickup",
+     "place": "Kiel",
+     "shipment": "S-500069",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 4,
+     "type": "delivery",
+     "place": "Chemnitz",
+     "shipment": "S-500069",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    }
+   ],
+   "origin": "Braunschweig",
+   "destination": "Chemnitz",
+   "delayed": false,
+   "distance_km": 362
+  },
+  {
+   "id": "T-10036",
+   "date": "2026-12-18",
+   "status": "planned",
+   "driver": "D-126",
+   "vehicle": "V-326",
+   "shipments": [
+    "S-500070",
+    "S-500071",
+    "S-500072"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Halle (Saale)",
+     "shipment": "S-500070",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Freiburg im Breisgau",
+     "shipment": "S-500070",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    },
+    {
+     "seq": 3,
+     "type": "pickup",
+     "place": "Magdeburg",
+     "shipment": "S-500071",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo",
+      "temperature_check"
+     ]
+    },
+    {
+     "seq": 4,
+     "type": "delivery",
+     "place": "Mainz",
+     "shipment": "S-500071",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature",
+      "temperature_check"
+     ]
+    },
+    {
+     "seq": 5,
+     "type": "pickup",
+     "place": "Freiburg im Breisgau",
+     "shipment": "S-500072",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 6,
+     "type": "delivery",
+     "place": "Erfurt",
+     "shipment": "S-500072",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    }
+   ],
+   "origin": "Halle (Saale)",
+   "destination": "Erfurt",
+   "delayed": false,
+   "distance_km": 415
+  },
+  {
+   "id": "T-10037",
+   "date": "2026-12-19",
+   "status": "draft",
+   "driver": null,
+   "vehicle": null,
+   "shipments": [
+    "S-500073"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Krefeld",
+     "shipment": "S-500073",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo",
+      "temperature_check"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Oberhausen",
+     "shipment": "S-500073",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature",
+      "temperature_check"
+     ]
+    }
+   ],
+   "origin": "Krefeld",
+   "destination": "Oberhausen",
+   "delayed": false,
+   "distance_km": 468
+  },
+  {
+   "id": "T-10038",
+   "date": "2026-12-20",
+   "status": "planned",
+   "driver": "D-132",
+   "vehicle": "V-306",
+   "shipments": [
+    "S-500074",
+    "S-500075"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Erfurt",
+     "shipment": "S-500074",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Saarbrücken",
+     "shipment": "S-500074",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    },
+    {
+     "seq": 3,
+     "type": "pickup",
+     "place": "Oberhausen",
+     "shipment": "S-500075",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 4,
+     "type": "delivery",
+     "place": "Ludwigshafen am Rhein",
+     "shipment": "S-500075",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    }
+   ],
+   "origin": "Erfurt",
+   "destination": "Ludwigshafen am Rhein",
+   "delayed": false,
+   "distance_km": 521
+  },
+  {
+   "id": "T-10039",
+   "date": "2026-12-21",
+   "status": "planned",
+   "driver": "D-135",
+   "vehicle": "V-311",
+   "shipments": [
+    "S-500076",
+    "S-500077",
+    "S-500078"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Kassel",
+     "shipment": "S-500076",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Leverkusen",
+     "shipment": "S-500076",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    },
+    {
+     "seq": 3,
+     "type": "pickup",
+     "place": "Hagen",
+     "shipment": "S-500077",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 4,
+     "type": "delivery",
+     "place": "Darmstadt",
+     "shipment": "S-500077",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    },
+    {
+     "seq": 5,
+     "type": "pickup",
+     "place": "Hamm",
+     "shipment": "S-500078",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 6,
+     "type": "delivery",
+     "place": "Ingolstadt",
+     "shipment": "S-500078",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    }
+   ],
+   "origin": "Kassel",
+   "destination": "Ingolstadt",
+   "delayed": false,
+   "distance_km": 574
+  },
+  {
+   "id": "T-10040",
+   "date": "2026-12-22",
+   "status": "planned",
+   "driver": "D-138",
+   "vehicle": "V-316",
+   "shipments": [
+    "S-500079"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Saarbrücken",
+     "shipment": "S-500079",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Würzburg",
+     "shipment": "S-500079",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    }
+   ],
+   "origin": "Saarbrücken",
+   "destination": "Würzburg",
+   "delayed": false,
+   "distance_km": 627
+  },
+  {
+   "id": "T-10041",
+   "date": "2026-12-23",
+   "status": "planned",
+   "driver": "D-101",
+   "vehicle": "V-321",
+   "shipments": [
+    "S-500080",
+    "S-500081"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Oldenburg",
+     "shipment": "S-500080",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Koblenz",
+     "shipment": "S-500080",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    },
+    {
+     "seq": 3,
+     "type": "pickup",
+     "place": "Osnabrück",
+     "shipment": "S-500081",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 4,
+     "type": "delivery",
+     "place": "Jena",
+     "shipment": "S-500081",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    }
+   ],
+   "origin": "Oldenburg",
+   "destination": "Jena",
+   "delayed": false,
+   "distance_km": 680
+  },
+  {
+   "id": "T-10042",
+   "date": "2026-12-24",
+   "status": "planned",
+   "driver": "D-104",
+   "vehicle": "V-326",
+   "shipments": [
+    "S-500082",
+    "S-500083",
+    "S-500084"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Heidelberg",
+     "shipment": "S-500082",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Frankfurt (Oder)",
+     "shipment": "S-500082",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    },
+    {
+     "seq": 3,
+     "type": "pickup",
+     "place": "Darmstadt",
+     "shipment": "S-500083",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo",
+      "temperature_check"
+     ]
+    },
+    {
+     "seq": 4,
+     "type": "delivery",
+     "place": "Fulda",
+     "shipment": "S-500083",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature",
+      "temperature_check"
+     ]
+    },
+    {
+     "seq": 5,
+     "type": "pickup",
+     "place": "Regensburg",
+     "shipment": "S-500084",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 6,
+     "type": "delivery",
+     "place": "Paderborn",
+     "shipment": "S-500084",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    }
+   ],
+   "origin": "Heidelberg",
+   "destination": "Paderborn",
+   "delayed": false,
+   "distance_km": 733
+  },
+  {
+   "id": "T-10043",
+   "date": "2026-12-04",
+   "status": "completed",
+   "driver": "D-107",
+   "vehicle": "V-301",
+   "shipments": [
+    "S-500085"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Ingolstadt",
+     "shipment": "S-500085",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo",
+      "temperature_check"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Hildesheim",
+     "shipment": "S-500085",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature",
+      "temperature_check"
+     ]
+    }
+   ],
+   "origin": "Ingolstadt",
+   "destination": "Hildesheim",
+   "delayed": false,
+   "distance_km": 786
+  },
+  {
+   "id": "T-10044",
+   "date": "2026-12-05",
+   "status": "completed",
+   "driver": "D-110",
+   "vehicle": "V-306",
+   "shipments": [
+    "S-500086",
+    "S-500087"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Wolfsburg",
+     "shipment": "S-500086",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Neuss",
+     "shipment": "S-500086",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    },
+    {
+     "seq": 3,
+     "type": "pickup",
+     "place": "Göttingen",
+     "shipment": "S-500087",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 4,
+     "type": "delivery",
+     "place": "Lingen",
+     "shipment": "S-500087",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    }
+   ],
+   "origin": "Wolfsburg",
+   "destination": "Lingen",
+   "delayed": false,
+   "distance_km": 839
+  },
+  {
+   "id": "T-10045",
+   "date": "2026-12-06",
+   "status": "completed",
+   "driver": null,
+   "vehicle": null,
+   "shipments": [
+    "S-500088",
+    "S-500089",
+    "S-500090"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Koblenz",
+     "shipment": "S-500088",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "München",
+     "shipment": "S-500088",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    },
+    {
+     "seq": 3,
+     "type": "pickup",
+     "place": "Trier",
+     "shipment": "S-500089",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 4,
+     "type": "delivery",
+     "place": "Frankfurt am Main",
+     "shipment": "S-500089",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    },
+    {
+     "seq": 5,
+     "type": "pickup",
+     "place": "Jena",
+     "shipment": "S-500090",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 6,
+     "type": "delivery",
+     "place": "Düsseldorf",
+     "shipment": "S-500090",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    }
+   ],
+   "origin": "Koblenz",
+   "destination": "Düsseldorf",
+   "delayed": false,
+   "distance_km": 892
+  },
+  {
+   "id": "T-10046",
+   "date": "2026-12-07",
+   "status": "completed",
+   "driver": "D-116",
+   "vehicle": "V-316",
+   "shipments": [
+    "S-500091"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Neustadt an der Weinstraße",
+     "shipment": "S-500091",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Dortmund",
+     "shipment": "S-500091",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    }
+   ],
+   "origin": "Neustadt an der Weinstraße",
+   "destination": "Dortmund",
+   "delayed": false,
+   "distance_km": 165
+  },
+  {
+   "id": "T-10047",
+   "date": "2026-12-08",
+   "status": "completed",
+   "driver": "D-119",
+   "vehicle": "V-321",
+   "shipments": [
+    "S-500092",
+    "S-500093"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Offenbach am Main",
+     "shipment": "S-500092",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Hannover",
+     "shipment": "S-500092",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    },
+    {
+     "seq": 3,
+     "type": "pickup",
+     "place": "Fulda",
+     "shipment": "S-500093",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 4,
+     "type": "delivery",
+     "place": "Duisburg",
+     "shipment": "S-500093",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    }
+   ],
+   "origin": "Offenbach am Main",
+   "destination": "Duisburg",
+   "delayed": false,
+   "distance_km": 218
+  },
+  {
+   "id": "T-10048",
+   "date": "2026-12-09",
+   "status": "completed",
+   "driver": "D-122",
+   "vehicle": "V-326",
+   "shipments": [
+    "S-500094",
+    "S-500095",
+    "S-500096"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Paderborn",
+     "shipment": "S-500094",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Bielefeld",
+     "shipment": "S-500094",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    },
+    {
+     "seq": 3,
+     "type": "pickup",
+     "place": "Hildesheim",
+     "shipment": "S-500095",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo",
+      "temperature_check"
+     ]
+    },
+    {
+     "seq": 4,
+     "type": "delivery",
+     "place": "Münster",
+     "shipment": "S-500095",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature",
+      "temperature_check"
+     ]
+    },
+    {
+     "seq": 5,
+     "type": "pickup",
+     "place": "Salzgitter",
+     "shipment": "S-500096",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 6,
+     "type": "delivery",
+     "place": "Karlsruhe",
+     "shipment": "S-500096",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    }
+   ],
+   "origin": "Paderborn",
+   "destination": "Karlsruhe",
+   "delayed": false,
+   "distance_km": 271
+  },
+  {
+   "id": "T-10049",
+   "date": "2026-12-10",
+   "status": "completed",
+   "driver": "D-125",
+   "vehicle": "V-301",
+   "shipments": [
+    "S-500097"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Cottbus",
+     "shipment": "S-500097",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo",
+      "temperature_check"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Augsburg",
+     "shipment": "S-500097",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature",
+      "temperature_check"
+     ]
+    }
+   ],
+   "origin": "Cottbus",
+   "destination": "Augsburg",
+   "delayed": false,
+   "distance_km": 324
+  },
+  {
+   "id": "T-10050",
+   "date": "2026-12-11",
+   "status": "completed",
+   "driver": "D-128",
+   "vehicle": "V-306",
+   "shipments": [
+    "S-500098",
+    "S-500099"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Neuss",
+     "shipment": "S-500098",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Braunschweig",
+     "shipment": "S-500098",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    },
+    {
+     "seq": 3,
+     "type": "pickup",
+     "place": "Rheine",
+     "shipment": "S-500099",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 4,
+     "type": "delivery",
+     "place": "Chemnitz",
+     "shipment": "S-500099",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    }
+   ],
+   "origin": "Neuss",
+   "destination": "Chemnitz",
+   "delayed": false,
+   "distance_km": 377
+  },
+  {
+   "id": "T-10051",
+   "date": "2026-12-12",
+   "status": "completed",
+   "driver": "D-131",
+   "vehicle": "V-311",
+   "shipments": [
+    "S-500100",
+    "S-500101",
+    "S-500102"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Hamburg",
+     "shipment": "S-500100",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Freiburg im Breisgau",
+     "shipment": "S-500100",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    },
+    {
+     "seq": 3,
+     "type": "pickup",
+     "place": "Berlin",
+     "shipment": "S-500101",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 4,
+     "type": "delivery",
+     "place": "Mainz",
+     "shipment": "S-500101",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    },
+    {
+     "seq": 5,
+     "type": "pickup",
+     "place": "München",
+     "shipment": "S-500102",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 6,
+     "type": "delivery",
+     "place": "Erfurt",
+     "shipment": "S-500102",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    }
+   ],
+   "origin": "Hamburg",
+   "destination": "Erfurt",
+   "delayed": false,
+   "distance_km": 430
+  },
+  {
+   "id": "T-10052",
+   "date": "2026-12-13",
+   "status": "cancelled",
+   "driver": "D-134",
+   "vehicle": "V-316",
+   "shipments": [
+    "S-500103"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Köln",
+     "shipment": "S-500103",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Oberhausen",
+     "shipment": "S-500103",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    }
+   ],
+   "origin": "Köln",
+   "destination": "Oberhausen",
+   "delayed": false,
+   "distance_km": 483
+  },
+  {
+   "id": "T-10053",
+   "date": "2026-12-14",
+   "status": "running",
+   "driver": "D-137",
+   "vehicle": "V-321",
+   "shipments": [
+    "S-500104",
+    "S-500105"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Düsseldorf",
+     "shipment": "S-500104",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Saarbrücken",
+     "shipment": "S-500104",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    },
+    {
+     "seq": 3,
+     "type": "pickup",
+     "place": "Dortmund",
+     "shipment": "S-500105",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 4,
+     "type": "delivery",
+     "place": "Ludwigshafen am Rhein",
+     "shipment": "S-500105",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    }
+   ],
+   "origin": "Düsseldorf",
+   "destination": "Ludwigshafen am Rhein",
+   "delayed": true,
+   "distance_km": 536
+  },
+  {
+   "id": "T-10054",
+   "date": "2026-12-15",
+   "status": "planned",
+   "driver": "D-140",
+   "vehicle": "V-326",
+   "shipments": [
+    "S-500106",
+    "S-500107",
+    "S-500108"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Leipzig",
+     "shipment": "S-500106",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Leverkusen",
+     "shipment": "S-500106",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    },
+    {
+     "seq": 3,
+     "type": "pickup",
+     "place": "Bremen",
+     "shipment": "S-500107",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo",
+      "temperature_check"
+     ]
+    },
+    {
+     "seq": 4,
+     "type": "delivery",
+     "place": "Darmstadt",
+     "shipment": "S-500107",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature",
+      "temperature_check"
+     ]
+    },
+    {
+     "seq": 5,
+     "type": "pickup",
+     "place": "Dresden",
+     "shipment": "S-500108",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 6,
+     "type": "delivery",
+     "place": "Ingolstadt",
+     "shipment": "S-500108",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    }
+   ],
+   "origin": "Leipzig",
+   "destination": "Ingolstadt",
+   "delayed": false,
+   "distance_km": 589
+  },
+  {
+   "id": "T-10055",
+   "date": "2026-12-16",
+   "status": "draft",
+   "driver": null,
+   "vehicle": null,
+   "shipments": [
+    "S-500109"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Hannover",
+     "shipment": "S-500109",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo",
+      "temperature_check"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Würzburg",
+     "shipment": "S-500109",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature",
+      "temperature_check"
+     ]
+    }
+   ],
+   "origin": "Hannover",
+   "destination": "Würzburg",
+   "delayed": false,
+   "distance_km": 642
+  },
+  {
+   "id": "T-10056",
+   "date": "2026-12-17",
+   "status": "draft",
+   "driver": null,
+   "vehicle": null,
+   "shipments": [
+    "S-500110",
+    "S-500111"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Bochum",
+     "shipment": "S-500110",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Koblenz",
+     "shipment": "S-500110",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    },
+    {
+     "seq": 3,
+     "type": "pickup",
+     "place": "Wuppertal",
+     "shipment": "S-500111",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 4,
+     "type": "delivery",
+     "place": "Jena",
+     "shipment": "S-500111",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    }
+   ],
+   "origin": "Bochum",
+   "destination": "Jena",
+   "delayed": false,
+   "distance_km": 695
+  },
+  {
+   "id": "T-10057",
+   "date": "2026-12-18",
+   "status": "planned",
+   "driver": "D-109",
+   "vehicle": "V-311",
+   "shipments": [
+    "S-500112",
+    "S-500113",
+    "S-500114"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Bonn",
+     "shipment": "S-500112",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Frankfurt (Oder)",
+     "shipment": "S-500112",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    },
+    {
+     "seq": 3,
+     "type": "pickup",
+     "place": "Münster",
+     "shipment": "S-500113",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 4,
+     "type": "delivery",
+     "place": "Fulda",
+     "shipment": "S-500113",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    },
+    {
+     "seq": 5,
+     "type": "pickup",
+     "place": "Mannheim",
+     "shipment": "S-500114",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 6,
+     "type": "delivery",
+     "place": "Paderborn",
+     "shipment": "S-500114",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    }
+   ],
+   "origin": "Bonn",
+   "destination": "Paderborn",
+   "delayed": false,
+   "distance_km": 748
+  },
+  {
+   "id": "T-10058",
+   "date": "2026-12-19",
+   "status": "planned",
+   "driver": "D-112",
+   "vehicle": "V-316",
+   "shipments": [
+    "S-500115"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Karlsruhe",
+     "shipment": "S-500115",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Hildesheim",
+     "shipment": "S-500115",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    }
+   ],
+   "origin": "Karlsruhe",
+   "destination": "Hildesheim",
+   "delayed": false,
+   "distance_km": 801
+  },
+  {
+   "id": "T-10059",
+   "date": "2026-12-20",
+   "status": "planned",
+   "driver": "D-115",
+   "vehicle": "V-321",
+   "shipments": [
+    "S-500116",
+    "S-500117"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Mönchengladbach",
+     "shipment": "S-500116",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Neuss",
+     "shipment": "S-500116",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    },
+    {
+     "seq": 3,
+     "type": "pickup",
+     "place": "Gelsenkirchen",
+     "shipment": "S-500117",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 4,
+     "type": "delivery",
+     "place": "Lingen",
+     "shipment": "S-500117",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    }
+   ],
+   "origin": "Mönchengladbach",
+   "destination": "Lingen",
+   "delayed": false,
+   "distance_km": 854
+  },
+  {
+   "id": "T-10060",
+   "date": "2026-12-21",
+   "status": "planned",
+   "driver": "D-118",
+   "vehicle": "V-326",
+   "shipments": [
+    "S-500118",
+    "S-500119",
+    "S-500120"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Braunschweig",
+     "shipment": "S-500118",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "München",
+     "shipment": "S-500118",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    },
+    {
+     "seq": 3,
+     "type": "pickup",
+     "place": "Kiel",
+     "shipment": "S-500119",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo",
+      "temperature_check"
+     ]
+    },
+    {
+     "seq": 4,
+     "type": "delivery",
+     "place": "Frankfurt am Main",
+     "shipment": "S-500119",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature",
+      "temperature_check"
+     ]
+    },
+    {
+     "seq": 5,
+     "type": "pickup",
+     "place": "Chemnitz",
+     "shipment": "S-500120",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 6,
+     "type": "delivery",
+     "place": "Düsseldorf",
+     "shipment": "S-500120",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    }
+   ],
+   "origin": "Braunschweig",
+   "destination": "Düsseldorf",
+   "delayed": false,
+   "distance_km": 127
+  },
+  {
+   "id": "T-10061",
+   "date": "2026-12-22",
+   "status": "planned",
+   "driver": "D-121",
+   "vehicle": "V-301",
+   "shipments": [
+    "S-500121"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Halle (Saale)",
+     "shipment": "S-500121",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo",
+      "temperature_check"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Dortmund",
+     "shipment": "S-500121",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature",
+      "temperature_check"
+     ]
+    }
+   ],
+   "origin": "Halle (Saale)",
+   "destination": "Dortmund",
+   "delayed": false,
+   "distance_km": 180
+  },
+  {
+   "id": "T-10062",
+   "date": "2026-12-23",
+   "status": "planned",
+   "driver": "D-124",
+   "vehicle": "V-306",
+   "shipments": [
+    "S-500122",
+    "S-500123"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Krefeld",
+     "shipment": "S-500122",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Hannover",
+     "shipment": "S-500122",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    },
+    {
+     "seq": 3,
+     "type": "pickup",
+     "place": "Mainz",
+     "shipment": "S-500123",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 4,
+     "type": "delivery",
+     "place": "Duisburg",
+     "shipment": "S-500123",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    }
+   ],
+   "origin": "Krefeld",
+   "destination": "Duisburg",
+   "delayed": false,
+   "distance_km": 233
+  },
+  {
+   "id": "T-10063",
+   "date": "2026-12-24",
+   "status": "planned",
+   "driver": "D-127",
+   "vehicle": "V-311",
+   "shipments": [
+    "S-500124",
+    "S-500125",
+    "S-500126"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Erfurt",
+     "shipment": "S-500124",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Bielefeld",
+     "shipment": "S-500124",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    },
+    {
+     "seq": 3,
+     "type": "pickup",
+     "place": "Oberhausen",
+     "shipment": "S-500125",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 4,
+     "type": "delivery",
+     "place": "Münster",
+     "shipment": "S-500125",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    },
+    {
+     "seq": 5,
+     "type": "pickup",
+     "place": "Rostock",
+     "shipment": "S-500126",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 6,
+     "type": "delivery",
+     "place": "Karlsruhe",
+     "shipment": "S-500126",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    }
+   ],
+   "origin": "Erfurt",
+   "destination": "Karlsruhe",
+   "delayed": false,
+   "distance_km": 286
+  },
+  {
+   "id": "T-10064",
+   "date": "2026-12-04",
+   "status": "completed",
+   "driver": "D-130",
+   "vehicle": "V-316",
+   "shipments": [
+    "S-500127"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Kassel",
+     "shipment": "S-500127",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Augsburg",
+     "shipment": "S-500127",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    }
+   ],
+   "origin": "Kassel",
+   "destination": "Augsburg",
+   "delayed": false,
+   "distance_km": 339
+  },
+  {
+   "id": "T-10065",
+   "date": "2026-12-05",
+   "status": "completed",
+   "driver": "D-133",
+   "vehicle": "V-321",
+   "shipments": [
+    "S-500128",
+    "S-500129"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Saarbrücken",
+     "shipment": "S-500128",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Braunschweig",
+     "shipment": "S-500128",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    },
+    {
+     "seq": 3,
+     "type": "pickup",
+     "place": "Potsdam",
+     "shipment": "S-500129",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 4,
+     "type": "delivery",
+     "place": "Chemnitz",
+     "shipment": "S-500129",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    }
+   ],
+   "origin": "Saarbrücken",
+   "destination": "Chemnitz",
+   "delayed": false,
+   "distance_km": 392
+  },
+  {
+   "id": "T-10066",
+   "date": "2026-12-06",
+   "status": "completed",
+   "driver": "D-136",
+   "vehicle": "V-326",
+   "shipments": [
+    "S-500130",
+    "S-500131",
+    "S-500132"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Oldenburg",
+     "shipment": "S-500130",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Freiburg im Breisgau",
+     "shipment": "S-500130",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    },
+    {
+     "seq": 3,
+     "type": "pickup",
+     "place": "Osnabrück",
+     "shipment": "S-500131",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo",
+      "temperature_check"
+     ]
+    },
+    {
+     "seq": 4,
+     "type": "delivery",
+     "place": "Mainz",
+     "shipment": "S-500131",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature",
+      "temperature_check"
+     ]
+    },
+    {
+     "seq": 5,
+     "type": "pickup",
+     "place": "Leverkusen",
+     "shipment": "S-500132",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 6,
+     "type": "delivery",
+     "place": "Erfurt",
+     "shipment": "S-500132",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    }
+   ],
+   "origin": "Oldenburg",
+   "destination": "Erfurt",
+   "delayed": false,
+   "distance_km": 445
+  },
+  {
+   "id": "T-10067",
+   "date": "2026-12-07",
+   "status": "completed",
+   "driver": null,
+   "vehicle": null,
+   "shipments": [
+    "S-500133"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Heidelberg",
+     "shipment": "S-500133",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo",
+      "temperature_check"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Oberhausen",
+     "shipment": "S-500133",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature",
+      "temperature_check"
+     ]
+    }
+   ],
+   "origin": "Heidelberg",
+   "destination": "Oberhausen",
+   "delayed": false,
+   "distance_km": 498
+  },
+  {
+   "id": "T-10068",
+   "date": "2026-12-08",
+   "status": "completed",
+   "driver": "D-102",
+   "vehicle": "V-306",
+   "shipments": [
+    "S-500134",
+    "S-500135"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Ingolstadt",
+     "shipment": "S-500134",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Saarbrücken",
+     "shipment": "S-500134",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    },
+    {
+     "seq": 3,
+     "type": "pickup",
+     "place": "Würzburg",
+     "shipment": "S-500135",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 4,
+     "type": "delivery",
+     "place": "Ludwigshafen am Rhein",
+     "shipment": "S-500135",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    }
+   ],
+   "origin": "Ingolstadt",
+   "destination": "Ludwigshafen am Rhein",
+   "delayed": false,
+   "distance_km": 551
+  },
+  {
+   "id": "T-10069",
+   "date": "2026-12-09",
+   "status": "cancelled",
+   "driver": "D-105",
+   "vehicle": "V-311",
+   "shipments": [
+    "S-500136",
+    "S-500137",
+    "S-500138"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Wolfsburg",
+     "shipment": "S-500136",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Leverkusen",
+     "shipment": "S-500136",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    },
+    {
+     "seq": 3,
+     "type": "pickup",
+     "place": "Göttingen",
+     "shipment": "S-500137",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 4,
+     "type": "delivery",
+     "place": "Darmstadt",
+     "shipment": "S-500137",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    },
+    {
+     "seq": 5,
+     "type": "pickup",
+     "place": "Bremerhaven",
+     "shipment": "S-500138",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 6,
+     "type": "delivery",
+     "place": "Ingolstadt",
+     "shipment": "S-500138",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    }
+   ],
+   "origin": "Wolfsburg",
+   "destination": "Ingolstadt",
+   "delayed": false,
+   "distance_km": 604
+  },
+  {
+   "id": "T-10070",
+   "date": "2026-12-10",
+   "status": "completed",
+   "driver": "D-108",
+   "vehicle": "V-316",
+   "shipments": [
+    "S-500139"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Koblenz",
+     "shipment": "S-500139",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Würzburg",
+     "shipment": "S-500139",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    }
+   ],
+   "origin": "Koblenz",
+   "destination": "Würzburg",
+   "delayed": false,
+   "distance_km": 657
+  },
+  {
+   "id": "T-10071",
+   "date": "2026-12-11",
+   "status": "completed",
+   "driver": "D-111",
+   "vehicle": "V-321",
+   "shipments": [
+    "S-500140",
+    "S-500141"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Neustadt an der Weinstraße",
+     "shipment": "S-500140",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Koblenz",
+     "shipment": "S-500140",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    },
+    {
+     "seq": 3,
+     "type": "pickup",
+     "place": "Neustadt bei Coburg",
+     "shipment": "S-500141",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 4,
+     "type": "delivery",
+     "place": "Jena",
+     "shipment": "S-500141",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    }
+   ],
+   "origin": "Neustadt an der Weinstraße",
+   "destination": "Jena",
+   "delayed": false,
+   "distance_km": 710
+  },
+  {
+   "id": "T-10072",
+   "date": "2026-12-12",
+   "status": "completed",
+   "driver": "D-114",
+   "vehicle": "V-326",
+   "shipments": [
+    "S-500142",
+    "S-500143",
+    "S-500144"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Offenbach am Main",
+     "shipment": "S-500142",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Frankfurt (Oder)",
+     "shipment": "S-500142",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    },
+    {
+     "seq": 3,
+     "type": "pickup",
+     "place": "Fulda",
+     "shipment": "S-500143",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo",
+      "temperature_check"
+     ]
+    },
+    {
+     "seq": 4,
+     "type": "delivery",
+     "place": "Siegen",
+     "shipment": "S-500143",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature",
+      "temperature_check"
+     ]
+    },
+    {
+     "seq": 5,
+     "type": "pickup",
+     "place": "Siegen",
+     "shipment": "S-500144",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 6,
+     "type": "delivery",
+     "place": "Paderborn",
+     "shipment": "S-500144",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    }
+   ],
+   "origin": "Offenbach am Main",
+   "destination": "Paderborn",
+   "delayed": false,
+   "distance_km": 763
+  },
+  {
+   "id": "T-10073",
+   "date": "2026-12-13",
+   "status": "completed",
+   "driver": "D-117",
+   "vehicle": "V-301",
+   "shipments": [
+    "S-500145"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Paderborn",
+     "shipment": "S-500145",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo",
+      "temperature_check"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Hildesheim",
+     "shipment": "S-500145",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature",
+      "temperature_check"
+     ]
+    }
+   ],
+   "origin": "Paderborn",
+   "destination": "Hildesheim",
+   "delayed": false,
+   "distance_km": 816
+  },
+  {
+   "id": "T-10074",
+   "date": "2026-12-14",
+   "status": "planned",
+   "driver": "D-120",
+   "vehicle": "V-306",
+   "shipments": [
+    "S-500146",
+    "S-500147"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Cottbus",
+     "shipment": "S-500146",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Neuss",
+     "shipment": "S-500146",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    },
+    {
+     "seq": 3,
+     "type": "pickup",
+     "place": "Schwerin",
+     "shipment": "S-500147",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 4,
+     "type": "delivery",
+     "place": "Lingen",
+     "shipment": "S-500147",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    }
+   ],
+   "origin": "Cottbus",
+   "destination": "Lingen",
+   "delayed": false,
+   "distance_km": 869
+  },
+  {
+   "id": "T-10075",
+   "date": "2026-12-15",
+   "status": "planned",
+   "driver": "D-123",
+   "vehicle": "V-311",
+   "shipments": [
+    "S-500148",
+    "S-500149",
+    "S-500150"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Neuss",
+     "shipment": "S-500148",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "München",
+     "shipment": "S-500148",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    },
+    {
+     "seq": 3,
+     "type": "pickup",
+     "place": "Rheine",
+     "shipment": "S-500149",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 4,
+     "type": "delivery",
+     "place": "Frankfurt am Main",
+     "shipment": "S-500149",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    },
+    {
+     "seq": 5,
+     "type": "pickup",
+     "place": "Lingen",
+     "shipment": "S-500150",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 6,
+     "type": "delivery",
+     "place": "Düsseldorf",
+     "shipment": "S-500150",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    }
+   ],
+   "origin": "Neuss",
+   "destination": "Düsseldorf",
+   "delayed": false,
+   "distance_km": 142
+  },
+  {
+   "id": "T-10076",
+   "date": "2026-12-16",
+   "status": "planned",
+   "driver": "D-126",
+   "vehicle": "V-316",
+   "shipments": [
+    "S-500151"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Hamburg",
+     "shipment": "S-500151",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Dortmund",
+     "shipment": "S-500151",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    }
+   ],
+   "origin": "Hamburg",
+   "destination": "Dortmund",
+   "delayed": false,
+   "distance_km": 195
+  },
+  {
+   "id": "T-10077",
+   "date": "2026-12-17",
+   "status": "planned",
+   "driver": "D-129",
+   "vehicle": "V-321",
+   "shipments": [
+    "S-500152",
+    "S-500153"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Köln",
+     "shipment": "S-500152",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Hannover",
+     "shipment": "S-500152",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    },
+    {
+     "seq": 3,
+     "type": "pickup",
+     "place": "Frankfurt am Main",
+     "shipment": "S-500153",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 4,
+     "type": "delivery",
+     "place": "Duisburg",
+     "shipment": "S-500153",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    }
+   ],
+   "origin": "Köln",
+   "destination": "Duisburg",
+   "delayed": false,
+   "distance_km": 248
+  },
+  {
+   "id": "T-10078",
+   "date": "2026-12-18",
+   "status": "draft",
+   "driver": null,
+   "vehicle": null,
+   "shipments": [
+    "S-500154",
+    "S-500155",
+    "S-500156"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Düsseldorf",
+     "shipment": "S-500154",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Bielefeld",
+     "shipment": "S-500154",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    },
+    {
+     "seq": 3,
+     "type": "pickup",
+     "place": "Dortmund",
+     "shipment": "S-500155",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo",
+      "temperature_check"
+     ]
+    },
+    {
+     "seq": 4,
+     "type": "delivery",
+     "place": "Münster",
+     "shipment": "S-500155",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature",
+      "temperature_check"
+     ]
+    },
+    {
+     "seq": 5,
+     "type": "pickup",
+     "place": "Essen",
+     "shipment": "S-500156",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 6,
+     "type": "delivery",
+     "place": "Karlsruhe",
+     "shipment": "S-500156",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    }
+   ],
+   "origin": "Düsseldorf",
+   "destination": "Karlsruhe",
+   "delayed": false,
+   "distance_km": 301
+  },
+  {
+   "id": "T-10079",
+   "date": "2026-12-19",
+   "status": "planned",
+   "driver": "D-135",
+   "vehicle": "V-301",
+   "shipments": [
+    "S-500157"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Leipzig",
+     "shipment": "S-500157",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo",
+      "temperature_check"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Augsburg",
+     "shipment": "S-500157",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature",
+      "temperature_check"
+     ]
+    }
+   ],
+   "origin": "Leipzig",
+   "destination": "Augsburg",
+   "delayed": false,
+   "distance_km": 354
+  },
+  {
+   "id": "T-10080",
+   "date": "2026-12-20",
+   "status": "planned",
+   "driver": "D-138",
+   "vehicle": "V-306",
+   "shipments": [
+    "S-500158",
+    "S-500159"
+   ],
+   "stops": [
+    {
+     "seq": 1,
+     "type": "pickup",
+     "place": "Hannover",
+     "shipment": "S-500158",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 2,
+     "type": "delivery",
+     "place": "Braunschweig",
+     "shipment": "S-500158",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    },
+    {
+     "seq": 3,
+     "type": "pickup",
+     "place": "Nürnberg",
+     "shipment": "S-500159",
+     "actions": [
+      "arrival",
+      "departure",
+      "loading_start",
+      "loading_end"
+     ],
+     "tasks": [
+      "photo"
+     ]
+    },
+    {
+     "seq": 4,
+     "type": "delivery",
+     "place": "Chemnitz",
+     "shipment": "S-500159",
+     "actions": [
+      "arrival",
+      "departure",
+      "unloading_start",
+      "unloading_end"
+     ],
+     "tasks": [
+      "signature"
+     ]
+    }
+   ],
+   "origin": "Hannover",
+   "destination": "Chemnitz",
+   "delayed": false,
+   "distance_km": 407
+  }
+ ],
+ "shipments": [
+  {
+   "id": "S-500001",
+   "transport": "T-10001",
+   "customer": "K-2001",
+   "origin": "Hamburg",
+   "destination": "Dortmund",
+   "pickup_date": "2026-12-04",
+   "delivery_date": "2026-12-04",
+   "weight_kg": 500,
+   "pallets": 1,
+   "adr": true,
+   "reefer": true,
+   "status": "cancelled"
+  },
+  {
+   "id": "S-500002",
+   "transport": "T-10002",
+   "customer": "K-2002",
+   "origin": "Köln",
+   "destination": "Hannover",
+   "pickup_date": "2026-12-05",
+   "delivery_date": "2026-12-05",
+   "weight_kg": 13500,
+   "pallets": 2,
+   "adr": false,
+   "reefer": false,
+   "status": "delivered"
+  },
+  {
+   "id": "S-500003",
+   "transport": "T-10002",
+   "customer": "K-2007",
+   "origin": "Frankfurt am Main",
+   "destination": "Duisburg",
+   "pickup_date": "2026-12-05",
+   "delivery_date": "2026-12-06",
+   "weight_kg": 500,
+   "pallets": 3,
+   "adr": false,
+   "reefer": false,
+   "status": "delivered"
+  },
+  {
+   "id": "S-500004",
+   "transport": "T-10003",
+   "customer": "K-2003",
+   "origin": "Düsseldorf",
+   "destination": "Bielefeld",
+   "pickup_date": "2026-12-06",
+   "delivery_date": "2026-12-06",
+   "weight_kg": 2500,
+   "pallets": 3,
+   "adr": false,
+   "reefer": false,
+   "status": "delivered"
+  },
+  {
+   "id": "S-500005",
+   "transport": "T-10003",
+   "customer": "K-2008",
+   "origin": "Dortmund",
+   "destination": "Münster",
+   "pickup_date": "2026-12-06",
+   "delivery_date": "2026-12-07",
+   "weight_kg": 13500,
+   "pallets": 4,
+   "adr": false,
+   "reefer": false,
+   "status": "delivered"
+  },
+  {
+   "id": "S-500006",
+   "transport": "T-10003",
+   "customer": "K-2013",
+   "origin": "Essen",
+   "destination": "Karlsruhe",
+   "pickup_date": "2026-12-06",
+   "delivery_date": "2026-12-06",
+   "weight_kg": 500,
+   "pallets": 5,
+   "adr": false,
+   "reefer": false,
+   "status": "delivered"
+  },
+  {
+   "id": "S-500007",
+   "transport": "T-10004",
+   "customer": "K-2004",
+   "origin": "Leipzig",
+   "destination": "Augsburg",
+   "pickup_date": "2026-12-07",
+   "delivery_date": "2026-12-07",
+   "weight_kg": 15500,
+   "pallets": 4,
+   "adr": false,
+   "reefer": false,
+   "status": "delivered"
+  },
+  {
+   "id": "S-500008",
+   "transport": "T-10005",
+   "customer": "K-2005",
+   "origin": "Hannover",
+   "destination": "Braunschweig",
+   "pickup_date": "2026-12-08",
+   "delivery_date": "2026-12-08",
+   "weight_kg": 4500,
+   "pallets": 5,
+   "adr": false,
+   "reefer": false,
+   "status": "delivered"
+  },
+  {
+   "id": "S-500009",
+   "transport": "T-10005",
+   "customer": "K-2010",
+   "origin": "Nürnberg",
+   "destination": "Chemnitz",
+   "pickup_date": "2026-12-08",
+   "delivery_date": "2026-12-09",
+   "weight_kg": 15500,
+   "pallets": 6,
+   "adr": false,
+   "reefer": false,
+   "status": "delivered"
+  },
+  {
+   "id": "S-500010",
+   "transport": "T-10006",
+   "customer": "K-2006",
+   "origin": "Bochum",
+   "destination": "Freiburg im Breisgau",
+   "pickup_date": "2026-12-09",
+   "delivery_date": "2026-12-09",
+   "weight_kg": 17500,
+   "pallets": 6,
+   "adr": false,
+   "reefer": false,
+   "status": "delivered"
+  },
+  {
+   "id": "S-500011",
+   "transport": "T-10006",
+   "customer": "K-2011",
+   "origin": "Wuppertal",
+   "destination": "Mainz",
+   "pickup_date": "2026-12-09",
+   "delivery_date": "2026-12-10",
+   "weight_kg": 4500,
+   "pallets": 7,
+   "adr": false,
+   "reefer": true,
+   "status": "delivered"
+  },
+  {
+   "id": "S-500012",
+   "transport": "T-10006",
+   "customer": "K-2016",
+   "origin": "Bielefeld",
+   "destination": "Erfurt",
+   "pickup_date": "2026-12-09",
+   "delivery_date": "2026-12-09",
+   "weight_kg": 15500,
+   "pallets": 8,
+   "adr": true,
+   "reefer": false,
+   "status": "delivered"
+  },
+  {
+   "id": "S-500013",
+   "transport": "T-10007",
+   "customer": "K-2007",
+   "origin": "Bonn",
+   "destination": "Oberhausen",
+   "pickup_date": "2026-12-10",
+   "delivery_date": "2026-12-10",
+   "weight_kg": 6500,
+   "pallets": 7,
+   "adr": false,
+   "reefer": true,
+   "status": "delivered"
+  },
+  {
+   "id": "S-500014",
+   "transport": "T-10008",
+   "customer": "K-2008",
+   "origin": "Karlsruhe",
+   "destination": "Saarbrücken",
+   "pickup_date": "2026-12-11",
+   "delivery_date": "2026-12-11",
+   "weight_kg": 19500,
+   "pallets": 8,
+   "adr": true,
+   "reefer": false,
+   "status": "delivered"
+  },
+  {
+   "id": "S-500015",
+   "transport": "T-10008",
+   "customer": "K-2013",
+   "origin": "Augsburg",
+   "destination": "Ludwigshafen am Rhein",
+   "pickup_date": "2026-12-11",
+   "delivery_date": "2026-12-12",
+   "weight_kg": 6500,
+   "pallets": 9,
+   "adr": false,
+   "reefer": false,
+   "status": "delivered"
+  },
+  {
+   "id": "S-500016",
+   "transport": "T-10009",
+   "customer": "K-2009",
+   "origin": "Mönchengladbach",
+   "destination": "Leverkusen",
+   "pickup_date": "2026-12-12",
+   "delivery_date": "2026-12-12",
+   "weight_kg": 8500,
+   "pallets": 9,
+   "adr": false,
+   "reefer": false,
+   "status": "delivered"
+  },
+  {
+   "id": "S-500017",
+   "transport": "T-10009",
+   "customer": "K-2014",
+   "origin": "Gelsenkirchen",
+   "destination": "Darmstadt",
+   "pickup_date": "2026-12-12",
+   "delivery_date": "2026-12-13",
+   "weight_kg": 19500,
+   "pallets": 10,
+   "adr": false,
+   "reefer": false,
+   "status": "delivered"
+  },
+  {
+   "id": "S-500018",
+   "transport": "T-10009",
+   "customer": "K-2019",
+   "origin": "Aachen",
+   "destination": "Ingolstadt",
+   "pickup_date": "2026-12-12",
+   "delivery_date": "2026-12-12",
+   "weight_kg": 6500,
+   "pallets": 11,
+   "adr": false,
+   "reefer": false,
+   "status": "delivered"
+  },
+  {
+   "id": "S-500019",
+   "transport": "T-10010",
+   "customer": "K-2010",
+   "origin": "Braunschweig",
+   "destination": "Würzburg",
+   "pickup_date": "2026-12-13",
+   "delivery_date": "2026-12-13",
+   "weight_kg": 21500,
+   "pallets": 10,
+   "adr": false,
+   "reefer": false,
+   "status": "delivered"
+  },
+  {
+   "id": "S-500020",
+   "transport": "T-10011",
+   "customer": "K-2011",
+   "origin": "Halle (Saale)",
+   "destination": "Koblenz",
+   "pickup_date": "2026-12-14",
+   "delivery_date": "2026-12-14",
+   "weight_kg": 10500,
+   "pallets": 11,
+   "adr": false,
+   "reefer": false,
+   "status": "in_transit"
+  },
+  {
+   "id": "S-500021",
+   "transport": "T-10011",
+   "customer": "K-2016",
+   "origin": "Magdeburg",
+   "destination": "Jena",
+   "pickup_date": "2026-12-14",
+   "delivery_date": "2026-12-15",
+   "weight_kg": 21500,
+   "pallets": 12,
+   "adr": false,
+   "reefer": false,
+   "status": "in_transit"
+  },
+  {
+   "id": "S-500022",
+   "transport": "T-10012",
+   "customer": "K-2012",
+   "origin": "Krefeld",
+   "destination": "Frankfurt (Oder)",
+   "pickup_date": "2026-12-15",
+   "delivery_date": "2026-12-15",
+   "weight_kg": 23500,
+   "pallets": 12,
+   "adr": false,
+   "reefer": false,
+   "status": "created"
+  },
+  {
+   "id": "S-500023",
+   "transport": "T-10012",
+   "customer": "K-2017",
+   "origin": "Mainz",
+   "destination": "Fulda",
+   "pickup_date": "2026-12-15",
+   "delivery_date": "2026-12-16",
+   "weight_kg": 10500,
+   "pallets": 13,
+   "adr": false,
+   "reefer": true,
+   "status": "created"
+  },
+  {
+   "id": "S-500024",
+   "transport": "T-10012",
+   "customer": "K-2022",
+   "origin": "Lübeck",
+   "destination": "Paderborn",
+   "pickup_date": "2026-12-15",
+   "delivery_date": "2026-12-15",
+   "weight_kg": 21500,
+   "pallets": 14,
+   "adr": false,
+   "reefer": false,
+   "status": "created"
+  },
+  {
+   "id": "S-500025",
+   "transport": "T-10013",
+   "customer": "K-2013",
+   "origin": "Erfurt",
+   "destination": "Hildesheim",
+   "pickup_date": "2026-12-16",
+   "delivery_date": "2026-12-16",
+   "weight_kg": 12500,
+   "pallets": 13,
+   "adr": false,
+   "reefer": true,
+   "status": "scheduled"
+  },
+  {
+   "id": "S-500026",
+   "transport": "T-10014",
+   "customer": "K-2014",
+   "origin": "Kassel",
+   "destination": "Neuss",
+   "pickup_date": "2026-12-17",
+   "delivery_date": "2026-12-17",
+   "weight_kg": 1500,
+   "pallets": 14,
+   "adr": false,
+   "reefer": false,
+   "status": "scheduled"
+  },
+  {
+   "id": "S-500027",
+   "transport": "T-10014",
+   "customer": "K-2019",
+   "origin": "Hagen",
+   "destination": "Lingen",
+   "pickup_date": "2026-12-17",
+   "delivery_date": "2026-12-18",
+   "weight_kg": 12500,
+   "pallets": 15,
+   "adr": true,
+   "reefer": false,
+   "status": "scheduled"
+  },
+  {
+   "id": "S-500028",
+   "transport": "T-10015",
+   "customer": "K-2015",
+   "origin": "Saarbrücken",
+   "destination": "München",
+   "pickup_date": "2026-12-18",
+   "delivery_date": "2026-12-18",
+   "weight_kg": 14500,
+   "pallets": 15,
+   "adr": true,
+   "reefer": false,
+   "status": "scheduled"
+  },
+  {
+   "id": "S-500029",
+   "transport": "T-10015",
+   "customer": "K-2020",
+   "origin": "Potsdam",
+   "destination": "Frankfurt am Main",
+   "pickup_date": "2026-12-18",
+   "delivery_date": "2026-12-19",
+   "weight_kg": 1500,
+   "pallets": 16,
+   "adr": false,
+   "reefer": false,
+   "status": "scheduled"
+  },
+  {
+   "id": "S-500030",
+   "transport": "T-10015",
+   "customer": "K-2025",
+   "origin": "Ludwigshafen am Rhein",
+   "destination": "Düsseldorf",
+   "pickup_date": "2026-12-18",
+   "delivery_date": "2026-12-18",
+   "weight_kg": 12500,
+   "pallets": 17,
+   "adr": false,
+   "reefer": false,
+   "status": "scheduled"
+  },
+  {
+   "id": "S-500031",
+   "transport": "T-10016",
+   "customer": "K-2016",
+   "origin": "Oldenburg",
+   "destination": "Dortmund",
+   "pickup_date": "2026-12-19",
+   "delivery_date": "2026-12-19",
+   "weight_kg": 3500,
+   "pallets": 16,
+   "adr": false,
+   "reefer": false,
+   "status": "scheduled"
+  },
+  {
+   "id": "S-500032",
+   "transport": "T-10017",
+   "customer": "K-2017",
+   "origin": "Heidelberg",
+   "destination": "Hannover",
+   "pickup_date": "2026-12-20",
+   "delivery_date": "2026-12-20",
+   "weight_kg": 16500,
+   "pallets": 17,
+   "adr": false,
+   "reefer": false,
+   "status": "scheduled"
+  },
+  {
+   "id": "S-500033",
+   "transport": "T-10017",
+   "customer": "K-2022",
+   "origin": "Darmstadt",
+   "destination": "Duisburg",
+   "pickup_date": "2026-12-20",
+   "delivery_date": "2026-12-21",
+   "weight_kg": 3500,
+   "pallets": 18,
+   "adr": false,
+   "reefer": false,
+   "status": "scheduled"
+  },
+  {
+   "id": "S-500034",
+   "transport": "T-10018",
+   "customer": "K-2018",
+   "origin": "Ingolstadt",
+   "destination": "Bielefeld",
+   "pickup_date": "2026-12-21",
+   "delivery_date": "2026-12-21",
+   "weight_kg": 5500,
+   "pallets": 18,
+   "adr": false,
+   "reefer": false,
+   "status": "cancelled"
+  },
+  {
+   "id": "S-500035",
+   "transport": "T-10018",
+   "customer": "K-2023",
+   "origin": "Würzburg",
+   "destination": "Münster",
+   "pickup_date": "2026-12-21",
+   "delivery_date": "2026-12-22",
+   "weight_kg": 16500,
+   "pallets": 19,
+   "adr": false,
+   "reefer": true,
+   "status": "cancelled"
+  },
+  {
+   "id": "S-500036",
+   "transport": "T-10018",
+   "customer": "K-2028",
+   "origin": "Ulm",
+   "destination": "Karlsruhe",
+   "pickup_date": "2026-12-21",
+   "delivery_date": "2026-12-21",
+   "weight_kg": 3500,
+   "pallets": 20,
+   "adr": false,
+   "reefer": false,
+   "status": "cancelled"
+  },
+  {
+   "id": "S-500037",
+   "transport": "T-10019",
+   "customer": "K-2019",
+   "origin": "Wolfsburg",
+   "destination": "Augsburg",
+   "pickup_date": "2026-12-22",
+   "delivery_date": "2026-12-22",
+   "weight_kg": 18500,
+   "pallets": 19,
+   "adr": false,
+   "reefer": true,
+   "status": "created"
+  },
+  {
+   "id": "S-500038",
+   "transport": "T-10020",
+   "customer": "K-2020",
+   "origin": "Koblenz",
+   "destination": "Braunschweig",
+   "pickup_date": "2026-12-23",
+   "delivery_date": "2026-12-23",
+   "weight_kg": 7500,
+   "pallets": 20,
+   "adr": false,
+   "reefer": false,
+   "status": "scheduled"
+  },
+  {
+   "id": "S-500039",
+   "transport": "T-10020",
+   "customer": "K-2025",
+   "origin": "Trier",
+   "destination": "Chemnitz",
+   "pickup_date": "2026-12-23",
+   "delivery_date": "2026-12-24",
+   "weight_kg": 18500,
+   "pallets": 21,
+   "adr": false,
+   "reefer": false,
+   "status": "scheduled"
+  },
+  {
+   "id": "S-500040",
+   "transport": "T-10021",
+   "customer": "K-2021",
+   "origin": "Neustadt an der Weinstraße",
+   "destination": "Freiburg im Breisgau",
+   "pickup_date": "2026-12-24",
+   "delivery_date": "2026-12-24",
+   "weight_kg": 20500,
+   "pallets": 21,
+   "adr": false,
+   "reefer": false,
+   "status": "scheduled"
+  },
+  {
+   "id": "S-500041",
+   "transport": "T-10021",
+   "customer": "K-2026",
+   "origin": "Neustadt bei Coburg",
+   "destination": "Mainz",
+   "pickup_date": "2026-12-24",
+   "delivery_date": "2026-12-25",
+   "weight_kg": 7500,
+   "pallets": 22,
+   "adr": true,
+   "reefer": false,
+   "status": "scheduled"
+  },
+  {
+   "id": "S-500042",
+   "transport": "T-10021",
+   "customer": "K-2001",
+   "origin": "Frankfurt (Oder)",
+   "destination": "Erfurt",
+   "pickup_date": "2026-12-24",
+   "delivery_date": "2026-12-24",
+   "weight_kg": 18500,
+   "pallets": 23,
+   "adr": false,
+   "reefer": false,
+   "status": "scheduled"
+  },
+  {
+   "id": "S-500043",
+   "transport": "T-10022",
+   "customer": "K-2022",
+   "origin": "Offenbach am Main",
+   "destination": "Oberhausen",
+   "pickup_date": "2026-12-04",
+   "delivery_date": "2026-12-04",
+   "weight_kg": 9500,
+   "pallets": 22,
+   "adr": true,
+   "reefer": false,
+   "status": "delivered"
+  },
+  {
+   "id": "S-500044",
+   "transport": "T-10023",
+   "customer": "K-2023",
+   "origin": "Paderborn",
+   "destination": "Saarbrücken",
+   "pickup_date": "2026-12-05",
+   "delivery_date": "2026-12-05",
+   "weight_kg": 22500,
+   "pallets": 23,
+   "adr": false,
+   "reefer": false,
+   "status": "delivered"
+  },
+  {
+   "id": "S-500045",
+   "transport": "T-10023",
+   "customer": "K-2028",
+   "origin": "Hildesheim",
+   "destination": "Ludwigshafen am Rhein",
+   "pickup_date": "2026-12-05",
+   "delivery_date": "2026-12-06",
+   "weight_kg": 9500,
+   "pallets": 24,
+   "adr": false,
+   "reefer": false,
+   "status": "delivered"
+  },
+  {
+   "id": "S-500046",
+   "transport": "T-10024",
+   "customer": "K-2024",
+   "origin": "Cottbus",
+   "destination": "Leverkusen",
+   "pickup_date": "2026-12-06",
+   "delivery_date": "2026-12-06",
+   "weight_kg": 11500,
+   "pallets": 24,
+   "adr": false,
+   "reefer": false,
+   "status": "delivered"
+  },
+  {
+   "id": "S-500047",
+   "transport": "T-10024",
+   "customer": "K-2029",
+   "origin": "Schwerin",
+   "destination": "Darmstadt",
+   "pickup_date": "2026-12-06",
+   "delivery_date": "2026-12-07",
+   "weight_kg": 22500,
+   "pallets": 25,
+   "adr": false,
+   "reefer": true,
+   "status": "delivered"
+  },
+  {
+   "id": "S-500048",
+   "transport": "T-10024",
+   "customer": "K-2004",
+   "origin": "Flensburg",
+   "destination": "Ingolstadt",
+   "pickup_date": "2026-12-06",
+   "delivery_date": "2026-12-06",
+   "weight_kg": 9500,
+   "pallets": 26,
+   "adr": false,
+   "reefer": false,
+   "status": "delivered"
+  },
+  {
+   "id": "S-500049",
+   "transport": "T-10025",
+   "customer": "K-2025",
+   "origin": "Neuss",
+   "destination": "Würzburg",
+   "pickup_date": "2026-12-07",
+   "delivery_date": "2026-12-07",
+   "weight_kg": 500,
+   "pallets": 25,
+   "adr": false,
+   "reefer": true,
+   "status": "delivered"
+  },
+  {
+   "id": "S-500050",
+   "transport": "T-10026",
+   "customer": "K-2026",
+   "origin": "Hamburg",
+   "destination": "Koblenz",
+   "pickup_date": "2026-12-08",
+   "delivery_date": "2026-12-08",
+   "weight_kg": 13500,
+   "pallets": 26,
+   "adr": false,
+   "reefer": false,
+   "status": "delivered"
+  },
+  {
+   "id": "S-500051",
+   "transport": "T-10026",
+   "customer": "K-2001",
+   "origin": "Berlin",
+   "destination": "Jena",
+   "pickup_date": "2026-12-08",
+   "delivery_date": "2026-12-09",
+   "weight_kg": 500,
+   "pallets": 27,
+   "adr": false,
+   "reefer": false,
+   "status": "delivered"
+  },
+  {
+   "id": "S-500052",
+   "transport": "T-10027",
+   "customer": "K-2027",
+   "origin": "Köln",
+   "destination": "Frankfurt (Oder)",
+   "pickup_date": "2026-12-09",
+   "delivery_date": "2026-12-09",
+   "weight_kg": 2500,
+   "pallets": 27,
+   "adr": false,
+   "reefer": false,
+   "status": "delivered"
+  },
+  {
+   "id": "S-500053",
+   "transport": "T-10027",
+   "customer": "K-2002",
+   "origin": "Frankfurt am Main",
+   "destination": "Fulda",
+   "pickup_date": "2026-12-09",
+   "delivery_date": "2026-12-10",
+   "weight_kg": 13500,
+   "pallets": 28,
+   "adr": false,
+   "reefer": false,
+   "status": "delivered"
+  },
+  {
+   "id": "S-500054",
+   "transport": "T-10027",
+   "customer": "K-2007",
+   "origin": "Stuttgart",
+   "destination": "Paderborn",
+   "pickup_date": "2026-12-09",
+   "delivery_date": "2026-12-09",
+   "weight_kg": 500,
+   "pallets": 29,
+   "adr": true,
+   "reefer": false,
+   "status": "delivered"
+  },
+  {
+   "id": "S-500055",
+   "transport": "T-10028",
+   "customer": "K-2028",
+   "origin": "Düsseldorf",
+   "destination": "Hildesheim",
+   "pickup_date": "2026-12-10",
+   "delivery_date": "2026-12-10",
+   "weight_kg": 15500,
+   "pallets": 28,
+   "adr": false,
+   "reefer": false,
+   "status": "delivered"
+  },
+  {
+   "id": "S-500056",
+   "transport": "T-10029",
+   "customer": "K-2029",
+   "origin": "Leipzig",
+   "destination": "Neuss",
+   "pickup_date": "2026-12-11",
+   "delivery_date": "2026-12-11",
+   "weight_kg": 4500,
+   "pallets": 29,
+   "adr": true,
+   "reefer": false,
+   "status": "delivered"
+  },
+  {
+   "id": "S-500057",
+   "transport": "T-10029",
+   "customer": "K-2004",
+   "origin": "Bremen",
+   "destination": "Lingen",
+   "pickup_date": "2026-12-11",
+   "delivery_date": "2026-12-12",
+   "weight_kg": 15500,
+   "pallets": 30,
+   "adr": false,
+   "reefer": false,
+   "status": "delivered"
+  },
+  {
+   "id": "S-500058",
+   "transport": "T-10030",
+   "customer": "K-2030",
+   "origin": "Hannover",
+   "destination": "München",
+   "pickup_date": "2026-12-12",
+   "delivery_date": "2026-12-12",
+   "weight_kg": 17500,
+   "pallets": 30,
+   "adr": false,
+   "reefer": false,
+   "status": "delivered"
+  },
+  {
+   "id": "S-500059",
+   "transport": "T-10030",
+   "customer": "K-2005",
+   "origin": "Nürnberg",
+   "destination": "Frankfurt am Main",
+   "pickup_date": "2026-12-12",
+   "delivery_date": "2026-12-13",
+   "weight_kg": 4500,
+   "pallets": 31,
+   "adr": false,
+   "reefer": true,
+   "status": "delivered"
+  },
+  {
+   "id": "S-500060",
+   "transport": "T-10030",
+   "customer": "K-2010",
+   "origin": "Duisburg",
+   "destination": "Düsseldorf",
+   "pickup_date": "2026-12-12",
+   "delivery_date": "2026-12-12",
+   "weight_kg": 15500,
+   "pallets": 32,
+   "adr": false,
+   "reefer": false,
+   "status": "delivered"
+  },
+  {
+   "id": "S-500061",
+   "transport": "T-10031",
+   "customer": "K-2001",
+   "origin": "Bochum",
+   "destination": "Dortmund",
+   "pickup_date": "2026-12-13",
+   "delivery_date": "2026-12-13",
+   "weight_kg": 6500,
+   "pallets": 31,
+   "adr": false,
+   "reefer": true,
+   "status": "delivered"
+  },
+  {
+   "id": "S-500062",
+   "transport": "T-10032",
+   "customer": "K-2002",
+   "origin": "Bonn",
+   "destination": "Hannover",
+   "pickup_date": "2026-12-14",
+   "delivery_date": "2026-12-14",
+   "weight_kg": 19500,
+   "pallets": 32,
+   "adr": false,
+   "reefer": false,
+   "status": "scheduled"
+  },
+  {
+   "id": "S-500063",
+   "transport": "T-10032",
+   "customer": "K-2007",
+   "origin": "Münster",
+   "destination": "Duisburg",
+   "pickup_date": "2026-12-14",
+   "delivery_date": "2026-12-15",
+   "weight_kg": 6500,
+   "pallets": 33,
+   "adr": false,
+   "reefer": false,
+   "status": "scheduled"
+  },
+  {
+   "id": "S-500064",
+   "transport": "T-10033",
+   "customer": "K-2003",
+   "origin": "Karlsruhe",
+   "destination": "Bielefeld",
+   "pickup_date": "2026-12-15",
+   "delivery_date": "2026-12-15",
+   "weight_kg": 8500,
+   "pallets": 33,
+   "adr": false,
+   "reefer": false,
+   "status": "scheduled"
+  },
+  {
+   "id": "S-500065",
+   "transport": "T-10033",
+   "customer": "K-2008",
+   "origin": "Augsburg",
+   "destination": "Münster",
+   "pickup_date": "2026-12-15",
+   "delivery_date": "2026-12-16",
+   "weight_kg": 19500,
+   "pallets": 1,
+   "adr": false,
+   "reefer": false,
+   "status": "scheduled"
+  },
+  {
+   "id": "S-500066",
+   "transport": "T-10033",
+   "customer": "K-2013",
+   "origin": "Wiesbaden",
+   "destination": "Karlsruhe",
+   "pickup_date": "2026-12-15",
+   "delivery_date": "2026-12-15",
+   "weight_kg": 6500,
+   "pallets": 2,
+   "adr": false,
+   "reefer": false,
+   "status": "scheduled"
+  },
+  {
+   "id": "S-500067",
+   "transport": "T-10034",
+   "customer": "K-2004",
+   "origin": "Mönchengladbach",
+   "destination": "Augsburg",
+   "pickup_date": "2026-12-16",
+   "delivery_date": "2026-12-16",
+   "weight_kg": 21500,
+   "pallets": 1,
+   "adr": false,
+   "reefer": false,
+   "status": "created"
+  },
+  {
+   "id": "S-500068",
+   "transport": "T-10035",
+   "customer": "K-2005",
+   "origin": "Braunschweig",
+   "destination": "Kiel",
+   "pickup_date": "2026-12-17",
+   "delivery_date": "2026-12-17",
+   "weight_kg": 10500,
+   "pallets": 2,
+   "adr": false,
+   "reefer": false,
+   "status": "cancelled"
+  },
+  {
+   "id": "S-500069",
+   "transport": "T-10035",
+   "customer": "K-2010",
+   "origin": "Kiel",
+   "destination": "Chemnitz",
+   "pickup_date": "2026-12-17",
+   "delivery_date": "2026-12-18",
+   "weight_kg": 21500,
+   "pallets": 3,
+   "adr": true,
+   "reefer": false,
+   "status": "cancelled"
+  },
+  {
+   "id": "S-500070",
+   "transport": "T-10036",
+   "customer": "K-2006",
+   "origin": "Halle (Saale)",
+   "destination": "Freiburg im Breisgau",
+   "pickup_date": "2026-12-18",
+   "delivery_date": "2026-12-18",
+   "weight_kg": 23500,
+   "pallets": 3,
+   "adr": true,
+   "reefer": false,
+   "status": "scheduled"
+  },
+  {
+   "id": "S-500071",
+   "transport": "T-10036",
+   "customer": "K-2011",
+   "origin": "Magdeburg",
+   "destination": "Mainz",
+   "pickup_date": "2026-12-18",
+   "delivery_date": "2026-12-19",
+   "weight_kg": 10500,
+   "pallets": 4,
+   "adr": false,
+   "reefer": true,
+   "status": "scheduled"
+  },
+  {
+   "id": "S-500072",
+   "transport": "T-10036",
+   "customer": "K-2016",
+   "origin": "Freiburg im Breisgau",
+   "destination": "Erfurt",
+   "pickup_date": "2026-12-18",
+   "delivery_date": "2026-12-18",
+   "weight_kg": 21500,
+   "pallets": 5,
+   "adr": false,
+   "reefer": false,
+   "status": "scheduled"
+  },
+  {
+   "id": "S-500073",
+   "transport": "T-10037",
+   "customer": "K-2007",
+   "origin": "Krefeld",
+   "destination": "Oberhausen",
+   "pickup_date": "2026-12-19",
+   "delivery_date": "2026-12-19",
+   "weight_kg": 12500,
+   "pallets": 4,
+   "adr": false,
+   "reefer": true,
+   "status": "created"
+  },
+  {
+   "id": "S-500074",
+   "transport": "T-10038",
+   "customer": "K-2008",
+   "origin": "Erfurt",
+   "destination": "Saarbrücken",
+   "pickup_date": "2026-12-20",
+   "delivery_date": "2026-12-20",
+   "weight_kg": 1500,
+   "pallets": 5,
+   "adr": false,
+   "reefer": false,
+   "status": "scheduled"
+  },
+  {
+   "id": "S-500075",
+   "transport": "T-10038",
+   "customer": "K-2013",
+   "origin": "Oberhausen",
+   "destination": "Ludwigshafen am Rhein",
+   "pickup_date": "2026-12-20",
+   "delivery_date": "2026-12-21",
+   "weight_kg": 12500,
+   "pallets": 6,
+   "adr": false,
+   "reefer": false,
+   "status": "scheduled"
+  },
+  {
+   "id": "S-500076",
+   "transport": "T-10039",
+   "customer": "K-2009",
+   "origin": "Kassel",
+   "destination": "Leverkusen",
+   "pickup_date": "2026-12-21",
+   "delivery_date": "2026-12-21",
+   "weight_kg": 14500,
+   "pallets": 6,
+   "adr": false,
+   "reefer": false,
+   "status": "scheduled"
+  },
+  {
+   "id": "S-500077",
+   "transport": "T-10039",
+   "customer": "K-2014",
+   "origin": "Hagen",
+   "destination": "Darmstadt",
+   "pickup_date": "2026-12-21",
+   "delivery_date": "2026-12-22",
+   "weight_kg": 1500,
+   "pallets": 7,
+   "adr": false,
+   "reefer": false,
+   "status": "scheduled"
+  },
+  {
+   "id": "S-500078",
+   "transport": "T-10039",
+   "customer": "K-2019",
+   "origin": "Hamm",
+   "destination": "Ingolstadt",
+   "pickup_date": "2026-12-21",
+   "delivery_date": "2026-12-21",
+   "weight_kg": 12500,
+   "pallets": 8,
+   "adr": false,
+   "reefer": false,
+   "status": "scheduled"
+  },
+  {
+   "id": "S-500079",
+   "transport": "T-10040",
+   "customer": "K-2010",
+   "origin": "Saarbrücken",
+   "destination": "Würzburg",
+   "pickup_date": "2026-12-22",
+   "delivery_date": "2026-12-22",
+   "weight_kg": 3500,
+   "pallets": 7,
+   "adr": false,
+   "reefer": false,
+   "status": "scheduled"
+  },
+  {
+   "id": "S-500080",
+   "transport": "T-10041",
+   "customer": "K-2011",
+   "origin": "Oldenburg",
+   "destination": "Koblenz",
+   "pickup_date": "2026-12-23",
+   "delivery_date": "2026-12-23",
+   "weight_kg": 16500,
+   "pallets": 8,
+   "adr": false,
+   "reefer": false,
+   "status": "scheduled"
+  },
+  {
+   "id": "S-500081",
+   "transport": "T-10041",
+   "customer": "K-2016",
+   "origin": "Osnabrück",
+   "destination": "Jena",
+   "pickup_date": "2026-12-23",
+   "delivery_date": "2026-12-24",
+   "weight_kg": 3500,
+   "pallets": 9,
+   "adr": false,
+   "reefer": false,
+   "status": "scheduled"
+  },
+  {
+   "id": "S-500082",
+   "transport": "T-10042",
+   "customer": "K-2012",
+   "origin": "Heidelberg",
+   "destination": "Frankfurt (Oder)",
+   "pickup_date": "2026-12-24",
+   "delivery_date": "2026-12-24",
+   "weight_kg": 5500,
+   "pallets": 9,
+   "adr": false,
+   "reefer": false,
+   "status": "scheduled"
+  },
+  {
+   "id": "S-500083",
+   "transport": "T-10042",
+   "customer": "K-2017",
+   "origin": "Darmstadt",
+   "destination": "Fulda",
+   "pickup_date": "2026-12-24",
+   "delivery_date": "2026-12-25",
+   "weight_kg": 16500,
+   "pallets": 10,
+   "adr": true,
+   "reefer": true,
+   "status": "scheduled"
+  },
+  {
+   "id": "S-500084",
+   "transport": "T-10042",
+   "customer": "K-2022",
+   "origin": "Regensburg",
+   "destination": "Paderborn",
+   "pickup_date": "2026-12-24",
+   "delivery_date": "2026-12-24",
+   "weight_kg": 3500,
+   "pallets": 11,
+   "adr": false,
+   "reefer": false,
+   "status": "scheduled"
+  },
+  {
+   "id": "S-500085",
+   "transport": "T-10043",
+   "customer": "K-2013",
+   "origin": "Ingolstadt",
+   "destination": "Hildesheim",
+   "pickup_date": "2026-12-04",
+   "delivery_date": "2026-12-04",
+   "weight_kg": 18500,
+   "pallets": 10,
+   "adr": true,
+   "reefer": true,
+   "status": "delivered"
+  },
+  {
+   "id": "S-500086",
+   "transport": "T-10044",
+   "customer": "K-2014",
+   "origin": "Wolfsburg",
+   "destination": "Neuss",
+   "pickup_date": "2026-12-05",
+   "delivery_date": "2026-12-05",
+   "weight_kg": 7500,
+   "pallets": 11,
+   "adr": false,
+   "reefer": false,
+   "status": "delivered"
+  },
+  {
+   "id": "S-500087",
+   "transport": "T-10044",
+   "customer": "K-2019",
+   "origin": "Göttingen",
+   "destination": "Lingen",
+   "pickup_date": "2026-12-05",
+   "delivery_date": "2026-12-06",
+   "weight_kg": 18500,
+   "pallets": 12,
+   "adr": false,
+   "reefer": false,
+   "status": "delivered"
+  },
+  {
+   "id": "S-500088",
+   "transport": "T-10045",
+   "customer": "K-2015",
+   "origin": "Koblenz",
+   "destination": "München",
+   "pickup_date": "2026-12-06",
+   "delivery_date": "2026-12-06",
+   "weight_kg": 20500,
+   "pallets": 12,
+   "adr": false,
+   "reefer": false,
+   "status": "delivered"
+  },
+  {
+   "id": "S-500089",
+   "transport": "T-10045",
+   "customer": "K-2020",
+   "origin": "Trier",
+   "destination": "Frankfurt am Main",
+   "pickup_date": "2026-12-06",
+   "delivery_date": "2026-12-07",
+   "weight_kg": 7500,
+   "pallets": 13,
+   "adr": false,
+   "reefer": false,
+   "status": "delivered"
+  },
+  {
+   "id": "S-500090",
+   "transport": "T-10045",
+   "customer": "K-2025",
+   "origin": "Jena",
+   "destination": "Düsseldorf",
+   "pickup_date": "2026-12-06",
+   "delivery_date": "2026-12-06",
+   "weight_kg": 18500,
+   "pallets": 14,
+   "adr": false,
+   "reefer": false,
+   "status": "delivered"
+  },
+  {
+   "id": "S-500091",
+   "transport": "T-10046",
+   "customer": "K-2016",
+   "origin": "Neustadt an der Weinstraße",
+   "destination": "Dortmund",
+   "pickup_date": "2026-12-07",
+   "delivery_date": "2026-12-07",
+   "weight_kg": 9500,
+   "pallets": 13,
+   "adr": false,
+   "reefer": false,
+   "status": "delivered"
+  },
+  {
+   "id": "S-500092",
+   "transport": "T-10047",
+   "customer": "K-2017",
+   "origin": "Offenbach am Main",
+   "destination": "Hannover",
+   "pickup_date": "2026-12-08",
+   "delivery_date": "2026-12-08",
+   "weight_kg": 22500,
+   "pallets": 14,
+   "adr": false,
+   "reefer": false,
+   "status": "delivered"
+  },
+  {
+   "id": "S-500093",
+   "transport": "T-10047",
+   "customer": "K-2022",
+   "origin": "Fulda",
+   "destination": "Duisburg",
+   "pickup_date": "2026-12-08",
+   "delivery_date": "2026-12-09",
+   "weight_kg": 9500,
+   "pallets": 15,
+   "adr": false,
+   "reefer": false,
+   "status": "delivered"
+  },
+  {
+   "id": "S-500094",
+   "transport": "T-10048",
+   "customer": "K-2018",
+   "origin": "Paderborn",
+   "destination": "Bielefeld",
+   "pickup_date": "2026-12-09",
+   "delivery_date": "2026-12-09",
+   "weight_kg": 11500,
+   "pallets": 15,
+   "adr": false,
+   "reefer": false,
+   "status": "delivered"
+  },
+  {
+   "id": "S-500095",
+   "transport": "T-10048",
+   "customer": "K-2023",
+   "origin": "Hildesheim",
+   "destination": "Münster",
+   "pickup_date": "2026-12-09",
+   "delivery_date": "2026-12-10",
+   "weight_kg": 22500,
+   "pallets": 16,
+   "adr": false,
+   "reefer": true,
+   "status": "delivered"
+  },
+  {
+   "id": "S-500096",
+   "transport": "T-10048",
+   "customer": "K-2028",
+   "origin": "Salzgitter",
+   "destination": "Karlsruhe",
+   "pickup_date": "2026-12-09",
+   "delivery_date": "2026-12-09",
+   "weight_kg": 9500,
+   "pallets": 17,
+   "adr": true,
+   "reefer": false,
+   "status": "delivered"
+  },
+  {
+   "id": "S-500097",
+   "transport": "T-10049",
+   "customer": "K-2019",
+   "origin": "Cottbus",
+   "destination": "Augsburg",
+   "pickup_date": "2026-12-10",
+   "delivery_date": "2026-12-10",
+   "weight_kg": 500,
+   "pallets": 16,
+   "adr": false,
+   "reefer": true,
+   "status": "delivered"
+  },
+  {
+   "id": "S-500098",
+   "transport": "T-10050",
+   "customer": "K-2020",
+   "origin": "Neuss",
+   "destination": "Braunschweig",
+   "pickup_date": "2026-12-11",
+   "delivery_date": "2026-12-11",
+   "weight_kg": 13500,
+   "pallets": 17,
+   "adr": true,
+   "reefer": false,
+   "status": "delivered"
+  },
+  {
+   "id": "S-500099",
+   "transport": "T-10050",
+   "customer": "K-2025",
+   "origin": "Rheine",
+   "destination": "Chemnitz",
+   "pickup_date": "2026-12-11",
+   "delivery_date": "2026-12-12",
+   "weight_kg": 500,
+   "pallets": 18,
+   "adr": false,
+   "reefer": false,
+   "status": "delivered"
+  },
+  {
+   "id": "S-500100",
+   "transport": "T-10051",
+   "customer": "K-2021",
+   "origin": "Hamburg",
+   "destination": "Freiburg im Breisgau",
+   "pickup_date": "2026-12-12",
+   "delivery_date": "2026-12-12",
+   "weight_kg": 2500,
+   "pallets": 18,
+   "adr": false,
+   "reefer": false,
+   "status": "delivered"
+  },
+  {
+   "id": "S-500101",
+   "transport": "T-10051",
+   "customer": "K-2026",
+   "origin": "Berlin",
+   "destination": "Mainz",
+   "pickup_date": "2026-12-12",
+   "delivery_date": "2026-12-13",
+   "weight_kg": 13500,
+   "pallets": 19,
+   "adr": false,
+   "reefer": false,
+   "status": "delivered"
+  },
+  {
+   "id": "S-500102",
+   "transport": "T-10051",
+   "customer": "K-2001",
+   "origin": "München",
+   "destination": "Erfurt",
+   "pickup_date": "2026-12-12",
+   "delivery_date": "2026-12-12",
+   "weight_kg": 500,
+   "pallets": 20,
+   "adr": false,
+   "reefer": false,
+   "status": "delivered"
+  },
+  {
+   "id": "S-500103",
+   "transport": "T-10052",
+   "customer": "K-2022",
+   "origin": "Köln",
+   "destination": "Oberhausen",
+   "pickup_date": "2026-12-13",
+   "delivery_date": "2026-12-13",
+   "weight_kg": 15500,
+   "pallets": 19,
+   "adr": false,
+   "reefer": false,
+   "status": "cancelled"
+  },
+  {
+   "id": "S-500104",
+   "transport": "T-10053",
+   "customer": "K-2023",
+   "origin": "Düsseldorf",
+   "destination": "Saarbrücken",
+   "pickup_date": "2026-12-14",
+   "delivery_date": "2026-12-14",
+   "weight_kg": 4500,
+   "pallets": 20,
+   "adr": false,
+   "reefer": false,
+   "status": "in_transit"
+  },
+  {
+   "id": "S-500105",
+   "transport": "T-10053",
+   "customer": "K-2028",
+   "origin": "Dortmund",
+   "destination": "Ludwigshafen am Rhein",
+   "pickup_date": "2026-12-14",
+   "delivery_date": "2026-12-15",
+   "weight_kg": 15500,
+   "pallets": 21,
+   "adr": false,
+   "reefer": false,
+   "status": "in_transit"
+  },
+  {
+   "id": "S-500106",
+   "transport": "T-10054",
+   "customer": "K-2024",
+   "origin": "Leipzig",
+   "destination": "Leverkusen",
+   "pickup_date": "2026-12-15",
+   "delivery_date": "2026-12-15",
+   "weight_kg": 17500,
+   "pallets": 21,
+   "adr": false,
+   "reefer": false,
+   "status": "scheduled"
+  },
+  {
+   "id": "S-500107",
+   "transport": "T-10054",
+   "customer": "K-2029",
+   "origin": "Bremen",
+   "destination": "Darmstadt",
+   "pickup_date": "2026-12-15",
+   "delivery_date": "2026-12-16",
+   "weight_kg": 4500,
+   "pallets": 22,
+   "adr": false,
+   "reefer": true,
+   "status": "scheduled"
+  },
+  {
+   "id": "S-500108",
+   "transport": "T-10054",
+   "customer": "K-2004",
+   "origin": "Dresden",
+   "destination": "Ingolstadt",
+   "pickup_date": "2026-12-15",
+   "delivery_date": "2026-12-15",
+   "weight_kg": 15500,
+   "pallets": 23,
+   "adr": false,
+   "reefer": false,
+   "status": "scheduled"
+  },
+  {
+   "id": "S-500109",
+   "transport": "T-10055",
+   "customer": "K-2025",
+   "origin": "Hannover",
+   "destination": "Würzburg",
+   "pickup_date": "2026-12-16",
+   "delivery_date": "2026-12-16",
+   "weight_kg": 6500,
+   "pallets": 22,
+   "adr": false,
+   "reefer": true,
+   "status": "created"
+  },
+  {
+   "id": "S-500110",
+   "transport": "T-10056",
+   "customer": "K-2026",
+   "origin": "Bochum",
+   "destination": "Koblenz",
+   "pickup_date": "2026-12-17",
+   "delivery_date": "2026-12-17",
+   "weight_kg": 19500,
+   "pallets": 23,
+   "adr": false,
+   "reefer": false,
+   "status": "created"
+  },
+  {
+   "id": "S-500111",
+   "transport": "T-10056",
+   "customer": "K-2001",
+   "origin": "Wuppertal",
+   "destination": "Jena",
+   "pickup_date": "2026-12-17",
+   "delivery_date": "2026-12-18",
+   "weight_kg": 6500,
+   "pallets": 24,
+   "adr": true,
+   "reefer": false,
+   "status": "created"
+  },
+  {
+   "id": "S-500112",
+   "transport": "T-10057",
+   "customer": "K-2027",
+   "origin": "Bonn",
+   "destination": "Frankfurt (Oder)",
+   "pickup_date": "2026-12-18",
+   "delivery_date": "2026-12-18",
+   "weight_kg": 8500,
+   "pallets": 24,
+   "adr": true,
+   "reefer": false,
+   "status": "scheduled"
+  },
+  {
+   "id": "S-500113",
+   "transport": "T-10057",
+   "customer": "K-2002",
+   "origin": "Münster",
+   "destination": "Fulda",
+   "pickup_date": "2026-12-18",
+   "delivery_date": "2026-12-19",
+   "weight_kg": 19500,
+   "pallets": 25,
+   "adr": false,
+   "reefer": false,
+   "status": "scheduled"
+  },
+  {
+   "id": "S-500114",
+   "transport": "T-10057",
+   "customer": "K-2007",
+   "origin": "Mannheim",
+   "destination": "Paderborn",
+   "pickup_date": "2026-12-18",
+   "delivery_date": "2026-12-18",
+   "weight_kg": 6500,
+   "pallets": 26,
+   "adr": false,
+   "reefer": false,
+   "status": "scheduled"
+  },
+  {
+   "id": "S-500115",
+   "transport": "T-10058",
+   "customer": "K-2028",
+   "origin": "Karlsruhe",
+   "destination": "Hildesheim",
+   "pickup_date": "2026-12-19",
+   "delivery_date": "2026-12-19",
+   "weight_kg": 21500,
+   "pallets": 25,
+   "adr": false,
+   "reefer": false,
+   "status": "scheduled"
+  },
+  {
+   "id": "S-500116",
+   "transport": "T-10059",
+   "customer": "K-2029",
+   "origin": "Mönchengladbach",
+   "destination": "Neuss",
+   "pickup_date": "2026-12-20",
+   "delivery_date": "2026-12-20",
+   "weight_kg": 10500,
+   "pallets": 26,
+   "adr": false,
+   "reefer": false,
+   "status": "scheduled"
+  },
+  {
+   "id": "S-500117",
+   "transport": "T-10059",
+   "customer": "K-2004",
+   "origin": "Gelsenkirchen",
+   "destination": "Lingen",
+   "pickup_date": "2026-12-20",
+   "delivery_date": "2026-12-21",
+   "weight_kg": 21500,
+   "pallets": 27,
+   "adr": false,
+   "reefer": false,
+   "status": "scheduled"
+  },
+  {
+   "id": "S-500118",
+   "transport": "T-10060",
+   "customer": "K-2030",
+   "origin": "Braunschweig",
+   "destination": "München",
+   "pickup_date": "2026-12-21",
+   "delivery_date": "2026-12-21",
+   "weight_kg": 23500,
+   "pallets": 27,
+   "adr": false,
+   "reefer": false,
+   "status": "scheduled"
+  },
+  {
+   "id": "S-500119",
+   "transport": "T-10060",
+   "customer": "K-2005",
+   "origin": "Kiel",
+   "destination": "Frankfurt am Main",
+   "pickup_date": "2026-12-21",
+   "delivery_date": "2026-12-22",
+   "weight_kg": 10500,
+   "pallets": 28,
+   "adr": false,
+   "reefer": true,
+   "status": "scheduled"
+  },
+  {
+   "id": "S-500120",
+   "transport": "T-10060",
+   "customer": "K-2010",
+   "origin": "Chemnitz",
+   "destination": "Düsseldorf",
+   "pickup_date": "2026-12-21",
+   "delivery_date": "2026-12-21",
+   "weight_kg": 21500,
+   "pallets": 29,
+   "adr": false,
+   "reefer": false,
+   "status": "scheduled"
+  },
+  {
+   "id": "S-500121",
+   "transport": "T-10061",
+   "customer": "K-2001",
+   "origin": "Halle (Saale)",
+   "destination": "Dortmund",
+   "pickup_date": "2026-12-22",
+   "delivery_date": "2026-12-22",
+   "weight_kg": 12500,
+   "pallets": 28,
+   "adr": false,
+   "reefer": true,
+   "status": "scheduled"
+  },
+  {
+   "id": "S-500122",
+   "transport": "T-10062",
+   "customer": "K-2002",
+   "origin": "Krefeld",
+   "destination": "Hannover",
+   "pickup_date": "2026-12-23",
+   "delivery_date": "2026-12-23",
+   "weight_kg": 1500,
+   "pallets": 29,
+   "adr": false,
+   "reefer": false,
+   "status": "scheduled"
+  },
+  {
+   "id": "S-500123",
+   "transport": "T-10062",
+   "customer": "K-2007",
+   "origin": "Mainz",
+   "destination": "Duisburg",
+   "pickup_date": "2026-12-23",
+   "delivery_date": "2026-12-24",
+   "weight_kg": 12500,
+   "pallets": 30,
+   "adr": false,
+   "reefer": false,
+   "status": "scheduled"
+  },
+  {
+   "id": "S-500124",
+   "transport": "T-10063",
+   "customer": "K-2003",
+   "origin": "Erfurt",
+   "destination": "Bielefeld",
+   "pickup_date": "2026-12-24",
+   "delivery_date": "2026-12-24",
+   "weight_kg": 14500,
+   "pallets": 30,
+   "adr": false,
+   "reefer": false,
+   "status": "scheduled"
+  },
+  {
+   "id": "S-500125",
+   "transport": "T-10063",
+   "customer": "K-2008",
+   "origin": "Oberhausen",
+   "destination": "Münster",
+   "pickup_date": "2026-12-24",
+   "delivery_date": "2026-12-25",
+   "weight_kg": 1500,
+   "pallets": 31,
+   "adr": true,
+   "reefer": false,
+   "status": "scheduled"
+  },
+  {
+   "id": "S-500126",
+   "transport": "T-10063",
+   "customer": "K-2013",
+   "origin": "Rostock",
+   "destination": "Karlsruhe",
+   "pickup_date": "2026-12-24",
+   "delivery_date": "2026-12-24",
+   "weight_kg": 12500,
+   "pallets": 32,
+   "adr": false,
+   "reefer": false,
+   "status": "scheduled"
+  },
+  {
+   "id": "S-500127",
+   "transport": "T-10064",
+   "customer": "K-2004",
+   "origin": "Kassel",
+   "destination": "Augsburg",
+   "pickup_date": "2026-12-04",
+   "delivery_date": "2026-12-04",
+   "weight_kg": 3500,
+   "pallets": 31,
+   "adr": true,
+   "reefer": false,
+   "status": "delivered"
+  },
+  {
+   "id": "S-500128",
+   "transport": "T-10065",
+   "customer": "K-2005",
+   "origin": "Saarbrücken",
+   "destination": "Braunschweig",
+   "pickup_date": "2026-12-05",
+   "delivery_date": "2026-12-05",
+   "weight_kg": 16500,
+   "pallets": 32,
+   "adr": false,
+   "reefer": false,
+   "status": "delivered"
+  },
+  {
+   "id": "S-500129",
+   "transport": "T-10065",
+   "customer": "K-2010",
+   "origin": "Potsdam",
+   "destination": "Chemnitz",
+   "pickup_date": "2026-12-05",
+   "delivery_date": "2026-12-06",
+   "weight_kg": 3500,
+   "pallets": 33,
+   "adr": false,
+   "reefer": false,
+   "status": "delivered"
+  },
+  {
+   "id": "S-500130",
+   "transport": "T-10066",
+   "customer": "K-2006",
+   "origin": "Oldenburg",
+   "destination": "Freiburg im Breisgau",
+   "pickup_date": "2026-12-06",
+   "delivery_date": "2026-12-06",
+   "weight_kg": 5500,
+   "pallets": 33,
+   "adr": false,
+   "reefer": false,
+   "status": "delivered"
+  },
+  {
+   "id": "S-500131",
+   "transport": "T-10066",
+   "customer": "K-2011",
+   "origin": "Osnabrück",
+   "destination": "Mainz",
+   "pickup_date": "2026-12-06",
+   "delivery_date": "2026-12-07",
+   "weight_kg": 16500,
+   "pallets": 1,
+   "adr": false,
+   "reefer": true,
+   "status": "delivered"
+  },
+  {
+   "id": "S-500132",
+   "transport": "T-10066",
+   "customer": "K-2016",
+   "origin": "Leverkusen",
+   "destination": "Erfurt",
+   "pickup_date": "2026-12-06",
+   "delivery_date": "2026-12-06",
+   "weight_kg": 3500,
+   "pallets": 2,
+   "adr": false,
+   "reefer": false,
+   "status": "delivered"
+  },
+  {
+   "id": "S-500133",
+   "transport": "T-10067",
+   "customer": "K-2007",
+   "origin": "Heidelberg",
+   "destination": "Oberhausen",
+   "pickup_date": "2026-12-07",
+   "delivery_date": "2026-12-07",
+   "weight_kg": 18500,
+   "pallets": 1,
+   "adr": false,
+   "reefer": true,
+   "status": "delivered"
+  },
+  {
+   "id": "S-500134",
+   "transport": "T-10068",
+   "customer": "K-2008",
+   "origin": "Ingolstadt",
+   "destination": "Saarbrücken",
+   "pickup_date": "2026-12-08",
+   "delivery_date": "2026-12-08",
+   "weight_kg": 7500,
+   "pallets": 2,
+   "adr": false,
+   "reefer": false,
+   "status": "delivered"
+  },
+  {
+   "id": "S-500135",
+   "transport": "T-10068",
+   "customer": "K-2013",
+   "origin": "Würzburg",
+   "destination": "Ludwigshafen am Rhein",
+   "pickup_date": "2026-12-08",
+   "delivery_date": "2026-12-09",
+   "weight_kg": 18500,
+   "pallets": 3,
+   "adr": false,
+   "reefer": false,
+   "status": "delivered"
+  },
+  {
+   "id": "S-500136",
+   "transport": "T-10069",
+   "customer": "K-2009",
+   "origin": "Wolfsburg",
+   "destination": "Leverkusen",
+   "pickup_date": "2026-12-09",
+   "delivery_date": "2026-12-09",
+   "weight_kg": 20500,
+   "pallets": 3,
+   "adr": false,
+   "reefer": false,
+   "status": "cancelled"
+  },
+  {
+   "id": "S-500137",
+   "transport": "T-10069",
+   "customer": "K-2014",
+   "origin": "Göttingen",
+   "destination": "Darmstadt",
+   "pickup_date": "2026-12-09",
+   "delivery_date": "2026-12-10",
+   "weight_kg": 7500,
+   "pallets": 4,
+   "adr": false,
+   "reefer": false,
+   "status": "cancelled"
+  },
+  {
+   "id": "S-500138",
+   "transport": "T-10069",
+   "customer": "K-2019",
+   "origin": "Bremerhaven",
+   "destination": "Ingolstadt",
+   "pickup_date": "2026-12-09",
+   "delivery_date": "2026-12-09",
+   "weight_kg": 18500,
+   "pallets": 5,
+   "adr": true,
+   "reefer": false,
+   "status": "cancelled"
+  },
+  {
+   "id": "S-500139",
+   "transport": "T-10070",
+   "customer": "K-2010",
+   "origin": "Koblenz",
+   "destination": "Würzburg",
+   "pickup_date": "2026-12-10",
+   "delivery_date": "2026-12-10",
+   "weight_kg": 9500,
+   "pallets": 4,
+   "adr": false,
+   "reefer": false,
+   "status": "delivered"
+  },
+  {
+   "id": "S-500140",
+   "transport": "T-10071",
+   "customer": "K-2011",
+   "origin": "Neustadt an der Weinstraße",
+   "destination": "Koblenz",
+   "pickup_date": "2026-12-11",
+   "delivery_date": "2026-12-11",
+   "weight_kg": 22500,
+   "pallets": 5,
+   "adr": true,
+   "reefer": false,
+   "status": "delivered"
+  },
+  {
+   "id": "S-500141",
+   "transport": "T-10071",
+   "customer": "K-2016",
+   "origin": "Neustadt bei Coburg",
+   "destination": "Jena",
+   "pickup_date": "2026-12-11",
+   "delivery_date": "2026-12-12",
+   "weight_kg": 9500,
+   "pallets": 6,
+   "adr": false,
+   "reefer": false,
+   "status": "delivered"
+  },
+  {
+   "id": "S-500142",
+   "transport": "T-10072",
+   "customer": "K-2012",
+   "origin": "Offenbach am Main",
+   "destination": "Frankfurt (Oder)",
+   "pickup_date": "2026-12-12",
+   "delivery_date": "2026-12-12",
+   "weight_kg": 11500,
+   "pallets": 6,
+   "adr": false,
+   "reefer": false,
+   "status": "delivered"
+  },
+  {
+   "id": "S-500143",
+   "transport": "T-10072",
+   "customer": "K-2017",
+   "origin": "Fulda",
+   "destination": "Siegen",
+   "pickup_date": "2026-12-12",
+   "delivery_date": "2026-12-13",
+   "weight_kg": 22500,
+   "pallets": 7,
+   "adr": false,
+   "reefer": true,
+   "status": "delivered"
+  },
+  {
+   "id": "S-500144",
+   "transport": "T-10072",
+   "customer": "K-2022",
+   "origin": "Siegen",
+   "destination": "Paderborn",
+   "pickup_date": "2026-12-12",
+   "delivery_date": "2026-12-12",
+   "weight_kg": 9500,
+   "pallets": 8,
+   "adr": false,
+   "reefer": false,
+   "status": "delivered"
+  },
+  {
+   "id": "S-500145",
+   "transport": "T-10073",
+   "customer": "K-2013",
+   "origin": "Paderborn",
+   "destination": "Hildesheim",
+   "pickup_date": "2026-12-13",
+   "delivery_date": "2026-12-13",
+   "weight_kg": 500,
+   "pallets": 7,
+   "adr": false,
+   "reefer": true,
+   "status": "delivered"
+  },
+  {
+   "id": "S-500146",
+   "transport": "T-10074",
+   "customer": "K-2014",
+   "origin": "Cottbus",
+   "destination": "Neuss",
+   "pickup_date": "2026-12-14",
+   "delivery_date": "2026-12-14",
+   "weight_kg": 13500,
+   "pallets": 8,
+   "adr": false,
+   "reefer": false,
+   "status": "scheduled"
+  },
+  {
+   "id": "S-500147",
+   "transport": "T-10074",
+   "customer": "K-2019",
+   "origin": "Schwerin",
+   "destination": "Lingen",
+   "pickup_date": "2026-12-14",
+   "delivery_date": "2026-12-15",
+   "weight_kg": 500,
+   "pallets": 9,
+   "adr": false,
+   "reefer": false,
+   "status": "scheduled"
+  },
+  {
+   "id": "S-500148",
+   "transport": "T-10075",
+   "customer": "K-2015",
+   "origin": "Neuss",
+   "destination": "München",
+   "pickup_date": "2026-12-15",
+   "delivery_date": "2026-12-15",
+   "weight_kg": 2500,
+   "pallets": 9,
+   "adr": false,
+   "reefer": false,
+   "status": "scheduled"
+  },
+  {
+   "id": "S-500149",
+   "transport": "T-10075",
+   "customer": "K-2020",
+   "origin": "Rheine",
+   "destination": "Frankfurt am Main",
+   "pickup_date": "2026-12-15",
+   "delivery_date": "2026-12-16",
+   "weight_kg": 13500,
+   "pallets": 10,
+   "adr": false,
+   "reefer": false,
+   "status": "scheduled"
+  },
+  {
+   "id": "S-500150",
+   "transport": "T-10075",
+   "customer": "K-2025",
+   "origin": "Lingen",
+   "destination": "Düsseldorf",
+   "pickup_date": "2026-12-15",
+   "delivery_date": "2026-12-15",
+   "weight_kg": 500,
+   "pallets": 11,
+   "adr": false,
+   "reefer": false,
+   "status": "scheduled"
+  },
+  {
+   "id": "S-500151",
+   "transport": "T-10076",
+   "customer": "K-2016",
+   "origin": "Hamburg",
+   "destination": "Dortmund",
+   "pickup_date": "2026-12-16",
+   "delivery_date": "2026-12-16",
+   "weight_kg": 15500,
+   "pallets": 10,
+   "adr": false,
+   "reefer": false,
+   "status": "scheduled"
+  },
+  {
+   "id": "S-500152",
+   "transport": "T-10077",
+   "customer": "K-2017",
+   "origin": "Köln",
+   "destination": "Hannover",
+   "pickup_date": "2026-12-17",
+   "delivery_date": "2026-12-17",
+   "weight_kg": 4500,
+   "pallets": 11,
+   "adr": false,
+   "reefer": false,
+   "status": "scheduled"
+  },
+  {
+   "id": "S-500153",
+   "transport": "T-10077",
+   "customer": "K-2022",
+   "origin": "Frankfurt am Main",
+   "destination": "Duisburg",
+   "pickup_date": "2026-12-17",
+   "delivery_date": "2026-12-18",
+   "weight_kg": 15500,
+   "pallets": 12,
+   "adr": true,
+   "reefer": false,
+   "status": "scheduled"
+  },
+  {
+   "id": "S-500154",
+   "transport": "T-10078",
+   "customer": "K-2018",
+   "origin": "Düsseldorf",
+   "destination": "Bielefeld",
+   "pickup_date": "2026-12-18",
+   "delivery_date": "2026-12-18",
+   "weight_kg": 17500,
+   "pallets": 12,
+   "adr": true,
+   "reefer": false,
+   "status": "created"
+  },
+  {
+   "id": "S-500155",
+   "transport": "T-10078",
+   "customer": "K-2023",
+   "origin": "Dortmund",
+   "destination": "Münster",
+   "pickup_date": "2026-12-18",
+   "delivery_date": "2026-12-19",
+   "weight_kg": 4500,
+   "pallets": 13,
+   "adr": false,
+   "reefer": true,
+   "status": "created"
+  },
+  {
+   "id": "S-500156",
+   "transport": "T-10078",
+   "customer": "K-2028",
+   "origin": "Essen",
+   "destination": "Karlsruhe",
+   "pickup_date": "2026-12-18",
+   "delivery_date": "2026-12-18",
+   "weight_kg": 15500,
+   "pallets": 14,
+   "adr": false,
+   "reefer": false,
+   "status": "created"
+  },
+  {
+   "id": "S-500157",
+   "transport": "T-10079",
+   "customer": "K-2019",
+   "origin": "Leipzig",
+   "destination": "Augsburg",
+   "pickup_date": "2026-12-19",
+   "delivery_date": "2026-12-19",
+   "weight_kg": 6500,
+   "pallets": 13,
+   "adr": false,
+   "reefer": true,
+   "status": "scheduled"
+  },
+  {
+   "id": "S-500158",
+   "transport": "T-10080",
+   "customer": "K-2020",
+   "origin": "Hannover",
+   "destination": "Braunschweig",
+   "pickup_date": "2026-12-20",
+   "delivery_date": "2026-12-20",
+   "weight_kg": 19500,
+   "pallets": 14,
+   "adr": false,
+   "reefer": false,
+   "status": "scheduled"
+  },
+  {
+   "id": "S-500159",
+   "transport": "T-10080",
+   "customer": "K-2025",
+   "origin": "Nürnberg",
+   "destination": "Chemnitz",
+   "pickup_date": "2026-12-20",
+   "delivery_date": "2026-12-21",
+   "weight_kg": 6500,
+   "pallets": 15,
+   "adr": false,
+   "reefer": false,
+   "status": "scheduled"
+  }
+ ],
+ "orders": [
+  {
+   "id": "A-2026-40001",
+   "customer": "K-2001",
+   "transports": [
+    "T-10001",
+    "T-10002"
+   ],
+   "status": "cancelled",
+   "value_eur": 800,
+   "order_date": "2026-12-14"
+  },
+  {
+   "id": "A-2026-40002",
+   "customer": "K-2002",
+   "transports": [
+    "T-10003"
+   ],
+   "status": "done",
+   "value_eur": 1113,
+   "order_date": "2026-12-13"
+  },
+  {
+   "id": "A-2026-40003",
+   "customer": "K-2003",
+   "transports": [
+    "T-10005"
+   ],
+   "status": "done",
+   "value_eur": 1426,
+   "order_date": "2026-12-12"
+  },
+  {
+   "id": "A-2026-40004",
+   "customer": "K-2004",
+   "transports": [
+    "T-10007",
+    "T-10008"
+   ],
+   "status": "done",
+   "value_eur": 1739,
+   "order_date": "2026-12-11"
+  },
+  {
+   "id": "A-2026-40005",
+   "customer": "K-2005",
+   "transports": [
+    "T-10009"
+   ],
+   "status": "done",
+   "value_eur": 2052,
+   "order_date": "2026-12-10"
+  },
+  {
+   "id": "A-2026-40006",
+   "customer": "K-2006",
+   "transports": [
+    "T-10011"
+   ],
+   "status": "in_progress",
+   "value_eur": 2365,
+   "order_date": "2026-12-09"
+  },
+  {
+   "id": "A-2026-40007",
+   "customer": "K-2007",
+   "transports": [
+    "T-10013",
+    "T-10014"
+   ],
+   "status": "confirmed",
+   "value_eur": 2678,
+   "order_date": "2026-12-08"
+  },
+  {
+   "id": "A-2026-40008",
+   "customer": "K-2008",
+   "transports": [
+    "T-10015"
+   ],
+   "status": "confirmed",
+   "value_eur": 2991,
+   "order_date": "2026-12-07"
+  },
+  {
+   "id": "A-2026-40009",
+   "customer": "K-2009",
+   "transports": [
+    "T-10017"
+   ],
+   "status": "confirmed",
+   "value_eur": 3304,
+   "order_date": "2026-12-06"
+  },
+  {
+   "id": "A-2026-40010",
+   "customer": "K-2010",
+   "transports": [
+    "T-10019",
+    "T-10020"
+   ],
+   "status": "new",
+   "value_eur": 3617,
+   "order_date": "2026-12-05"
+  },
+  {
+   "id": "A-2026-40011",
+   "customer": "K-2011",
+   "transports": [
+    "T-10021"
+   ],
+   "status": "confirmed",
+   "value_eur": 3930,
+   "order_date": "2026-12-04"
+  },
+  {
+   "id": "A-2026-40012",
+   "customer": "K-2012",
+   "transports": [
+    "T-10023"
+   ],
+   "status": "done",
+   "value_eur": 4243,
+   "order_date": "2026-12-03"
+  },
+  {
+   "id": "A-2026-40013",
+   "customer": "K-2013",
+   "transports": [
+    "T-10025",
+    "T-10026"
+   ],
+   "status": "done",
+   "value_eur": 4556,
+   "order_date": "2026-12-02"
+  },
+  {
+   "id": "A-2026-40014",
+   "customer": "K-2014",
+   "transports": [
+    "T-10027"
+   ],
+   "status": "done",
+   "value_eur": 4869,
+   "order_date": "2026-12-01"
+  },
+  {
+   "id": "A-2026-40015",
+   "customer": "K-2015",
+   "transports": [
+    "T-10029"
+   ],
+   "status": "done",
+   "value_eur": 5182,
+   "order_date": "2026-11-30"
+  },
+  {
+   "id": "A-2026-40016",
+   "customer": "K-2016",
+   "transports": [
+    "T-10031",
+    "T-10032"
+   ],
+   "status": "done",
+   "value_eur": 5495,
+   "order_date": "2026-11-29"
+  },
+  {
+   "id": "A-2026-40017",
+   "customer": "K-2017",
+   "transports": [
+    "T-10033"
+   ],
+   "status": "confirmed",
+   "value_eur": 5808,
+   "order_date": "2026-11-28"
+  },
+  {
+   "id": "A-2026-40018",
+   "customer": "K-2018",
+   "transports": [
+    "T-10035"
+   ],
+   "status": "cancelled",
+   "value_eur": 6121,
+   "order_date": "2026-11-27"
+  },
+  {
+   "id": "A-2026-40019",
+   "customer": "K-2019",
+   "transports": [
+    "T-10037",
+    "T-10038"
+   ],
+   "status": "new",
+   "value_eur": 6434,
+   "order_date": "2026-11-26"
+  },
+  {
+   "id": "A-2026-40020",
+   "customer": "K-2020",
+   "transports": [
+    "T-10039"
+   ],
+   "status": "confirmed",
+   "value_eur": 6747,
+   "order_date": "2026-11-25"
+  },
+  {
+   "id": "A-2026-40021",
+   "customer": "K-2021",
+   "transports": [
+    "T-10041"
+   ],
+   "status": "confirmed",
+   "value_eur": 7060,
+   "order_date": "2026-12-14"
+  },
+  {
+   "id": "A-2026-40022",
+   "customer": "K-2022",
+   "transports": [
+    "T-10043",
+    "T-10044"
+   ],
+   "status": "done",
+   "value_eur": 7373,
+   "order_date": "2026-12-13"
+  },
+  {
+   "id": "A-2026-40023",
+   "customer": "K-2023",
+   "transports": [
+    "T-10045"
+   ],
+   "status": "done",
+   "value_eur": 7686,
+   "order_date": "2026-12-12"
+  },
+  {
+   "id": "A-2026-40024",
+   "customer": "K-2024",
+   "transports": [
+    "T-10047"
+   ],
+   "status": "done",
+   "value_eur": 7999,
+   "order_date": "2026-12-11"
+  },
+  {
+   "id": "A-2026-40025",
+   "customer": "K-2025",
+   "transports": [
+    "T-10049",
+    "T-10050"
+   ],
+   "status": "done",
+   "value_eur": 8312,
+   "order_date": "2026-12-10"
+  },
+  {
+   "id": "A-2026-40026",
+   "customer": "K-2026",
+   "transports": [
+    "T-10051"
+   ],
+   "status": "done",
+   "value_eur": 8625,
+   "order_date": "2026-12-09"
+  },
+  {
+   "id": "A-2026-40027",
+   "customer": "K-2027",
+   "transports": [
+    "T-10053"
+   ],
+   "status": "in_progress",
+   "value_eur": 8938,
+   "order_date": "2026-12-08"
+  },
+  {
+   "id": "A-2026-40028",
+   "customer": "K-2028",
+   "transports": [
+    "T-10055",
+    "T-10056"
+   ],
+   "status": "new",
+   "value_eur": 9251,
+   "order_date": "2026-12-07"
+  },
+  {
+   "id": "A-2026-40029",
+   "customer": "K-2029",
+   "transports": [
+    "T-10057"
+   ],
+   "status": "confirmed",
+   "value_eur": 9564,
+   "order_date": "2026-12-06"
+  },
+  {
+   "id": "A-2026-40030",
+   "customer": "K-2030",
+   "transports": [
+    "T-10059"
+   ],
+   "status": "confirmed",
+   "value_eur": 877,
+   "order_date": "2026-12-05"
+  },
+  {
+   "id": "A-2026-40031",
+   "customer": "K-2001",
+   "transports": [
+    "T-10061",
+    "T-10062"
+   ],
+   "status": "confirmed",
+   "value_eur": 1190,
+   "order_date": "2026-12-04"
+  },
+  {
+   "id": "A-2026-40032",
+   "customer": "K-2002",
+   "transports": [
+    "T-10063"
+   ],
+   "status": "confirmed",
+   "value_eur": 1503,
+   "order_date": "2026-12-03"
+  },
+  {
+   "id": "A-2026-40033",
+   "customer": "K-2003",
+   "transports": [
+    "T-10065"
+   ],
+   "status": "done",
+   "value_eur": 1816,
+   "order_date": "2026-12-02"
+  },
+  {
+   "id": "A-2026-40034",
+   "customer": "K-2004",
+   "transports": [
+    "T-10067",
+    "T-10068"
+   ],
+   "status": "done",
+   "value_eur": 2129,
+   "order_date": "2026-12-01"
+  },
+  {
+   "id": "A-2026-40035",
+   "customer": "K-2005",
+   "transports": [
+    "T-10069"
+   ],
+   "status": "cancelled",
+   "value_eur": 2442,
+   "order_date": "2026-11-30"
+  },
+  {
+   "id": "A-2026-40036",
+   "customer": "K-2006",
+   "transports": [
+    "T-10071"
+   ],
+   "status": "done",
+   "value_eur": 2755,
+   "order_date": "2026-11-29"
+  },
+  {
+   "id": "A-2026-40037",
+   "customer": "K-2007",
+   "transports": [
+    "T-10073",
+    "T-10074"
+   ],
+   "status": "done",
+   "value_eur": 3068,
+   "order_date": "2026-11-28"
+  },
+  {
+   "id": "A-2026-40038",
+   "customer": "K-2008",
+   "transports": [
+    "T-10075"
+   ],
+   "status": "confirmed",
+   "value_eur": 3381,
+   "order_date": "2026-11-27"
+  },
+  {
+   "id": "A-2026-40039",
+   "customer": "K-2009",
+   "transports": [
+    "T-10077"
+   ],
+   "status": "confirmed",
+   "value_eur": 3694,
+   "order_date": "2026-11-26"
+  },
+  {
+   "id": "A-2026-40040",
+   "customer": "K-2010",
+   "transports": [
+    "T-10079",
+    "T-10080"
+   ],
+   "status": "confirmed",
+   "value_eur": 4007,
+   "order_date": "2026-11-25"
+  }
+ ],
+ "places": [
+  "Hamburg",
+  "Berlin",
+  "München",
+  "Köln",
+  "Frankfurt am Main",
+  "Stuttgart",
+  "Düsseldorf",
+  "Dortmund",
+  "Essen",
+  "Leipzig",
+  "Bremen",
+  "Dresden",
+  "Hannover",
+  "Nürnberg",
+  "Duisburg",
+  "Bochum",
+  "Wuppertal",
+  "Bielefeld",
+  "Bonn",
+  "Münster",
+  "Mannheim",
+  "Karlsruhe",
+  "Augsburg",
+  "Wiesbaden",
+  "Mönchengladbach",
+  "Gelsenkirchen",
+  "Aachen",
+  "Braunschweig",
+  "Kiel",
+  "Chemnitz",
+  "Halle (Saale)",
+  "Magdeburg",
+  "Freiburg im Breisgau",
+  "Krefeld",
+  "Mainz",
+  "Lübeck",
+  "Erfurt",
+  "Oberhausen",
+  "Rostock",
+  "Kassel",
+  "Hagen",
+  "Hamm",
+  "Saarbrücken",
+  "Potsdam",
+  "Ludwigshafen am Rhein",
+  "Oldenburg",
+  "Osnabrück",
+  "Leverkusen",
+  "Heidelberg",
+  "Darmstadt",
+  "Regensburg",
+  "Ingolstadt",
+  "Würzburg",
+  "Ulm",
+  "Wolfsburg",
+  "Göttingen",
+  "Bremerhaven",
+  "Koblenz",
+  "Trier",
+  "Jena",
+  "Neustadt an der Weinstraße",
+  "Neustadt bei Coburg",
+  "Frankfurt (Oder)",
+  "Offenbach am Main",
+  "Fulda",
+  "Siegen",
+  "Paderborn",
+  "Hildesheim",
+  "Salzgitter",
+  "Cottbus",
+  "Schwerin",
+  "Flensburg",
+  "Neuss",
+  "Rheine",
+  "Lingen"
+ ]
+}
