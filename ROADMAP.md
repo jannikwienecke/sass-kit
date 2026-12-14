@@ -95,8 +95,29 @@ executes exactly as if the user had clicked.
     only honest signal for carefully worded requests, and the loose sets for free wording.
   - Writes cover only the three Tour commands of pack v0 (dispatch, back to planning, cancel). Create, update and
     assign are not in the pack yet.
-- **Next: step 6.** Open beside it: Jev deciding structure (decision 1 in full), checking the loose labels, more
-  writes in the pack, the corpus pilot on branch `corpus`.
+- **Step 6: done** (2026-12-14, commit `66529a6`, CI green). The toy domain is a team's task list with three writes
+  and one question. Scored by the main session; 374 tests pass; all six transport sets score as after step 5.
+
+  | Toy set | Items | Correct | Asked, rightly | Deferred | Wrong |
+  |---|---|---|---|---|---|
+  | Development | 138 | 131 | 5 | 2 | 0 |
+  | Held-out | 150 | 138 | 7 | 5 | 0 |
+
+  - **"Works with no change to the library" was not met.** Twelve library changes were needed; they are listed in
+    `README.md` of `nl-commands`, section "The second domain". None names a domain, and the pack format did not
+    change.
+  - **The unchanged library gave 2 wrong answers on the new domain** (of 138), 1 after the pack was completed. So
+    "never wrong" does not carry over to a new domain by itself; a new pack needs its own test set before use.
+  - The held-out toy set first scored 1 wrong. That item was opened with the owner's go-ahead, judged a labelling
+    gap, and the label and the rule book were corrected. The engine was not changed for it.
+  - The library now reads commands with values, free text and pack questions, which the transport pack does not
+    use yet.
+- **Next: step 7.** Open beside it: Jev deciding structure (decision 1 in full), checking the loose labels, more
+  writes in the transport pack, the corpus pilot on branch `corpus`.
+- Corpus pilot, as reported by its session and not yet reviewed here: 2,000 items, 0 validation problems; an
+  independent check agreed on 95 of 100 labels; the current engine scores 1,455 correct, 457 deferred and 3 wrong on
+  it. The 3 are reported as real engine errors ("welche fahrer fahren gerade" returns all drivers; "die auf tour
+  101" on the shipment list opens the Tour). The fixes are uncommitted in a working copy on the Mac.
 
 ## Agreed conventions carried over
 
