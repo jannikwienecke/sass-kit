@@ -246,6 +246,63 @@ the main session; Jev from recordings, no live call. Same commit on the Mac and 
   pilot); limits of the Jev plan builder unchanged. Corpus label doubts: "Sendungen, die zugewiesen sind" (rule says
   ask, label expects status) and C-1386.
 
+### Jev on the held-out corpus (2026-12-14, run live by the main session)
+
+Engine `41984df`, held-out corpus of branch `corpus` at `b96d824`, 2,000 items, totals only. 573 live Jev calls on
+Mainbox, 0 failed.
+
+- **Code + Jev: 1,875 correct (93.8%)**, 17 asked, 102 not sure (5.1%), 3 wrong refusals, **3 wrong**.
+  Code alone: 1,488 correct, 491 not sure, 3 wrong refusals, 2 wrong.
+- Of the 573 requests sent to Jev: 480 correct, 88 not sure, **1 wrong (new, added by the Jev route)**. 389 ran
+  directly after Jev explained a word; the other correct ones are plans built by Jev, which wait for confirmation.
+  Whether the new wrong one ran directly or waited for confirmation is not known (item not opened).
+- Call time: p50 197 ms, p95 291 ms, max 411 ms; 0 of 573 over 450 ms.
+- Answers recorded at Mainbox `~/.cache/nlc/heldout-jev-41984df.jsonl`, output at
+  `~/.cache/nlc/heldout-jev-41984df.out` (both outside the repository). Replay with `NLC_RECORDINGS=<that file>`.
+- Open wrong answers on sealed data now: 1 sealed trap, 3 held-out corpus (2 from code, 1 from Jev).
+
+### The 4 wrong sealed items, opened with the owner's go-ahead (2026-12-14)
+
+These four items are no longer unseen. Nothing else in the sealed sets was opened. Not fixed yet.
+
+- **Sealed trap Y-0061** "zeig mal Fahrzeuge mit Kran, die frei sind" (label: not sure). Jev explained "Kran" as body
+  type "other"; the plan builder accepted it (general answer 1.00, word answer only 0.49). Shown as a suggestion that
+  waits for confirmation. **Engine fault.** Fix idea: a catch-all value such as "other" never explains a specific
+  word, and both Jev answers must pass the bar.
+- **Corpus C-0246** "entferne tour einhundertelf" (label: not sure). Jev's write finder chose "cancel Tour 111".
+  Waits for confirmation. **Owner decision (2026-12-14): the suggestion "cancel?" is acceptable for "entferne".**
+  So the engine is right and the corpus label must accept this suggestion.
+- **Corpus C-0640** "Welche Fahrer sind da?" (no earlier turn). The engine lists drivers available today. The label
+  also demands "inactive". **The label is wrong, the engine is right.**
+- **Corpus C-0926** "... bei denen die Bemerkung aisieren enthält". The corpus put a typo into the search text
+  ("avisieren") and expects the corrected word. The engine searches for what was typed. **Corpus fault:** typos
+  must not be put into free search text.
+- Result: no wrong answer ran without confirmation. 1 engine fault (Y-0061, a Jev suggestion); 3 corpus label faults.
+
+### Review of the pack generator for lists (2026-12-14, uncommitted work on the Mac)
+
+Built by a forked session on top of `41984df`; not committed when reviewed. New files: `packages/transport/src/
+tms-generate.ts`, `tms-tuning.ts`, `tms-snapshot.json`, `packages/transport/scripts/export-tms.ts`,
+`packages/transport/testsets/full.jsonl` (54 items), `packages/eval/src/full.test.ts`. Snapshot taken from `tms-root`
+commit `31126c7f3`.
+
+- `pnpm check` passes, 463 tests.
+- **Six-list pack, now generated:** every score is identical to `41984df`, with code alone and with the Jev replay
+  (dev 276 + 15, loose 68 / 99 with Jev, traps 54, sealed 173 / 175, sealed loose 72 / 94, sealed traps 90 / 89 with
+  the known 1 wrong, toy unchanged). The Jev recordings still match, so the wording sent to Jev did not change.
+- **Wider pack (`--domain transport-full`), 10 lists:** adds addresses, invoices, documents, vehicle types (8, 8, 7,
+  4 fields) and one field on vehicles. Code alone: new set `full` 53 of 54 correct, 1 not sure, 0 wrong; loose and
+  traps as on the six-list pack.
+- On `dev` with the wider pack 3 items differ: "fahrzeugtypen" and "rechnungen von südwerk" now give a list (old
+  labels were written for six lists, so they count as wrong there; the new answers look right). **"was ist die
+  hauptstadt von frankreich" is no longer refused, it now ends as "not sure"** — a small step back, not named in the
+  fork's report.
+- Not re-checked: sealed totals on the wider pack; the Haiku cross-check of the pack against the app.
+- Not done: Jev on the wider pack (needs re-recording), actions from the generator, stops (no list screen), some
+  filters left out on purpose (document "belongs to", vehicle-type category, order weight sums, subcontractor).
+- The `full` set has 54 items for 4 new lists, written by the session that built the pack. A sealed set for the new
+  lists, written by another session, is still missing.
+
 ### Proposed and not decided
 
 - **Next build step:** done in `41984df` (see above), except the 3 wrong answers on sealed data.
