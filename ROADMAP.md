@@ -12,7 +12,7 @@ executes exactly as if the user had clicked.
 - **Never wrong:** every plan passes a code check; otherwise the system asks or says "not sure".
 - **Independent:** the library imports nothing from any application. An application supplies a domain pack and
   plugs in an AI provider, a speech engine and storage.
-- **Lives in a new GitHub repository** (name not chosen yet).
+- **Lives in its own GitHub repository:** `jannikwienecke/nl-commands` (private).
 
 ## Working loop
 
@@ -34,6 +34,31 @@ executes exactly as if the user had clicked.
 | 6 | **Toy domain** | A second, small domain pack (for example a simple order list or CRM) | It works with no change to the library; every change that was needed is listed |
 | 7 | **Integration into `tms-root`** | Thin adapter: command bar provider, URL filter state, existing AI route as fallback | A spoken or typed command sets the same filters as a click, in the real app |
 
+### Progress
+
+- **Steps 0, 1, 2: done** (2026-12-14, commit `30a3784`, CI green in Node and Chromium). Reviewed by the main session:
+  checks, 77 tests and set validation pass locally.
+- Sets: development 291 items, sealed 200 items. Baseline with no engine: 28 correct, 263 deferred, 0 wrong.
+- Differences from the plan:
+  - The plan translates into the saved-view shape (`{field, operator, value}` plus sort). The fork did not find the
+    URL form `filter=field:op:value` listed in the facts below.
+  - Pack v0 covers only what the six main lists can filter today. Tours by place or customer, late Tours, strict
+    number bounds, stops, documents, most writes and open dispatch questions are labelled "not sure". Those labels
+    change when the features arrive.
+  - Dates are plain days; instant encoding for some fields is left for step 7.
+  - The schema bundle is about 450 kB (zod). The engine must not need it at run time; core without schemas is 11 kB.
+- Open: about 19 labelling cases the rule book does not decide (`packages/transport/CONVENTIONS.md` section 12).
+- **Step 3: done** (2026-12-14, commit `3906ac1`, CI green in Node and Chromium). New package `packages/engine`.
+  Numbers reproduced in review on the Mac and on Mainbox (185 tests pass, scores identical):
+  - Development: 231 of 291 correct, 14 asked rightly, 46 deferred, 0 wrong.
+  - Sealed: 133 of 200 correct, 14 asked rightly, 1 asked one tap too many, 52 deferred, 0 wrong (totals only).
+  - Speed 0.09 ms median; browser bundle 41.6 kB including core.
+  - Differences from the plan: the pack format got optional word hints; known cities were added to the fixture as
+    vocabulary; follow-ups, writes and questions answer "not sure" until step 5.
+  - Open: scoping lists on detail screens, "da" as "available", typo tolerance on names ("Bäcker" read as Becker).
+- Both repositories also exist on Mainbox under `/home/jannik/src` (needs Node 24: `nvm use 24.21.0`).
+- **Next: step 4.**
+
 ## Agreed conventions carried over
 
 - Behaviour rules for names, sorting, follow-ups, lists and dates: `STATUS.md` section 3 and the convention book on
@@ -53,7 +78,6 @@ executes exactly as if the user had clicked.
 
 ## Open questions for the product owner
 
-- Name of the new repository.
 - Which speech-to-text engine, and from when the 0.5 s is counted.
 - German only, or several languages from the start.
 
