@@ -57,7 +57,29 @@ executes exactly as if the user had clicked.
     vocabulary; follow-ups, writes and questions answer "not sure" until step 5.
   - Open: scoping lists on detail screens, "da" as "available", typo tolerance on names ("Bäcker" read as Becker).
 - Both repositories also exist on Mainbox under `/home/jannik/src` (needs Node 24: `nvm use 24.21.0`).
-- **Next: step 4.**
+- **Step 4: built and measured, not committed yet** (2026-12-14, working tree on Mainbox only). New packages
+  `packages/builder` and `packages/jev`. The main session replayed all six sets from the recorded Jev answers
+  (no key needed) and got the same totals; 212 tests pass.
+
+  | Set | Items | Code engine | With Jev | Deferred | Wrong |
+  |---|---|---|---|---|---|
+  | Development | 291 | 231 | 231 | 46 | 0 |
+  | Loose (open) | 108 | 66 | 86 | 21 | 0 |
+  | Traps (open) | 54 | 54 | 54 | 0 | 0 |
+  | Sealed | 200 | 133 | 135 | 50 | 0 |
+  | Sealed loose | 112 | 70 | 89 | 23 | 0 |
+  | Sealed traps | 90 | 90 | 90 | 0 | 0 |
+
+  - Latency (as reported): median 170–240 ms per call, 4 of 275 calls above the 450 ms deadline.
+  - **Differs from decision 1 in `STATUS.md`:** Jev does not answer intent, entity and filter questions. It only
+    explains unknown words, and the code engine builds the plan. So it does not help when all words are known and
+    only the sentence structure is unusual. That is most of what is still deferred on the loose sets.
+  - Four new sets (loose, traps, and a sealed half of each). The loose paraphrases were written by agents and not
+    label-checked by a second reader. One valid request in the open loose set is refused as off-topic.
+  - Jev's answers vary between identical calls (86 to 89 on the open loose set). No run gave a wrong answer.
+  - Not built: Haiku as fallback, a plan-level check by Jev, unknown entity words.
+- **Next: step 5.** Open before or beside it: let Jev decide structure too (decision 1 in full), and have the loose
+  labels checked.
 
 ## Agreed conventions carried over
 
