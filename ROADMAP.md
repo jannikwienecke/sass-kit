@@ -78,8 +78,25 @@ executes exactly as if the user had clicked.
     label-checked by a second reader. One valid request in the open loose set is refused as off-topic.
   - Jev's answers vary between identical calls (86 to 89 on the open loose set). No run gave a wrong answer.
   - Not built: Haiku as fallback, a plan-level check by Jev, unknown entity words.
-- **Next: step 5.** Open before or beside it: let Jev decide structure too (decision 1 in full), and have the loose
-  labels checked.
+- Step 4 was committed and pushed afterwards as `b6eb119`, CI green.
+- **Step 5: done** (2026-12-14, commit `0ecce76`). Follow-ups
+  on the previous list, clarifying questions, a session that holds a write until it is confirmed, undo. Scored by
+  the main session (Jev answers replayed from the recordings); 317 tests pass.
+
+  | Set | Items | Correct | Asked, rightly | Deferred | Wrong |
+  |---|---|---|---|---|---|
+  | Development | 291 | 276 | 15 | 0 | 0 |
+  | Sealed, code engine | 200 | 171 | 14 (+1 one tap too many) | 14 | 0 |
+  | Sealed, with Jev | 200 | 173 | 14 (+1 one tap too many) | 12 | 0 |
+  | Loose and sealed loose | 108 / 112 | unchanged from step 4 | | | 0 |
+  | Traps and sealed traps | 54 / 90 | all | | 0 | 0 |
+
+  - The development set is now fully solved, so it no longer shows where the engine is weak. The sealed set is the
+    only honest signal for carefully worded requests, and the loose sets for free wording.
+  - Writes cover only the three Tour commands of pack v0 (dispatch, back to planning, cancel). Create, update and
+    assign are not in the pack yet.
+- **Next: step 6.** Open beside it: Jev deciding structure (decision 1 in full), checking the loose labels, more
+  writes in the pack, the corpus pilot on branch `corpus`.
 
 ## Agreed conventions carried over
 
