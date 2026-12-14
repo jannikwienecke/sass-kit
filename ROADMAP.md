@@ -165,7 +165,7 @@ Read this section first after a restart. It holds what was agreed or found in co
 ### Where everything is
 
 - **Library:** `jannikwienecke/nl-commands` (private). Local: `/Users/sirum/Documents/repos/nl-commands`. Mainbox:
-  `/home/jannik/src/nl-commands`. `main` is at `48b6cc3`.
+  `/home/jannik/src/nl-commands`. `main` is at `41984df`.
 - **This file and `STATUS.md`:** `jannikwienecke/sass-kit`, branch `feature_/affectionate-mayer-net3jm`. Local:
   `/Users/sirum/Documents/repos/sass-kit`. Mainbox: `/home/jannik/src/sass-kit`.
 - **Corpus:** branch `corpus` of `nl-commands` (at `b96d824`). Working copies: `/Users/sirum/Documents/repos/nl-commands-corpus`
@@ -189,17 +189,70 @@ Read this section first after a restart. It holds what was agreed or found in co
 - A git hook on the Mac creates untracked `graphify-out/` and `.build/` folders. Leave them out of commits.
   `.build/` files are still tracked in `nl-commands` and should be removed and ignored.
 
-### Not yet reviewed by the main session
+### Review of `48b6cc3` and the rebuilt corpus pilot (2026-12-14, after the compaction)
 
-- **Commit `48b6cc3`** ("Fix three wrong answers, read spoken days, and let Jev build list plans and find write
-  commands"). Reported by its session: the three corpus errors and a "siebzehnten Dezember" class are fixed; loosely
-  worded requests answered rise from about 80% to 82–91%; **the new plan builder gave 1 wrong suggestion in the 90
-  held-out trap requests**, shown as a preview that the user must confirm. Check: the numbers on all sets, whether a
-  Jev-built plan can ever run without a preview, and that trap item.
-- **Corpus branch.** Reported: the pilot was rebuilt in natural German with multi-turn follow-ups and blind label
-  checks, plus a sealed held-out part. The code engine scores 1,308 of 2,000 on the rebuilt pilot (1,503 on the old,
-  stilted one; 1,575 with Jev on the old one). No Jev run exists for the rebuilt pilot; it would cost about 600 Jev
-  calls. A session was waiting for the owner's go-ahead for that run.
+Re-run by the main session. Jev answers come from recordings, no live call.
+
+- **`48b6cc3`:** `pnpm check` passes. Scores with Jev replay: dev 276 correct + 15 asked of 291; loose 98 of 108
+  (9 not sure, 1 wrong refusal); traps 54 of 54; sealed 174 + 14 asked of 200 (12 not sure); sealed loose 92 of 112
+  (20 not sure); toy dev 131 of 138; toy sealed 138 of 150. Wrong: 0 on all of these.
+- **First wrong answer on an unseen set:** sealed traps 89 of 90, **1 wrong**. Reported cause (item not opened): a
+  Jev-built suggestion for a request the pack cannot express, shown as a suggestion that waits for confirmation.
+- **Corpus branch** is at `b96d824`. Rebuilt pilot, 2,000 items, scored on Mainbox:
+  code alone 1,308 correct, 84 asked, 604 not sure, 3 wrong refusals, 1 wrong;
+  code + Jev 1,496 correct (74.8%), 93 asked, 407 not sure (20.4%), 3 wrong refusals, 1 wrong. Jev added no wrong
+  answer. The Jev answers (597 calls, run live by a review session) are stored on Mainbox at
+  `~/.cache/nlc/pilot-rebuilt-jev.jsonl`, outside the repository. Replay:
+  `NLC_RECORDINGS=~/.cache/nlc/pilot-rebuilt-jev.jsonl pnpm sets score --engine jev --file <pilot.jsonl>`.
+- **Reported by the review session, not re-checked here:** Jev call time p50 195 ms, p95 292 ms, 1 of 597 over 450 ms.
+  The wrong item is C-0506 (a follow-up drops the earlier filter); the wrong refusals are C-0354, C-0750, C-1903
+  (typos and "40-Tonner" refused as off-topic). Corpus label check 100 of 100 is the corpus session's own figure.
+- **Why 407 still end as "not sure"** (review session's analysis): spoken numbers ("tour einhundertzwei", about 64
+  items); short order numbers ("Auftrag 43", about 20); negated status ("nicht stornierten"); follow-ups that repeat
+  earlier conditions (83; the Jev plan builder does no follow-ups); about 142 list sentences with one unknown
+  wording; 45 with typos. Limits of the Jev plan builder: no follow-ups, no writes with values, no "oder", no quoted
+  text, no ranges.
+- `/Users/sirum/Documents/repos/nl-commands-corpus` on the Mac holds the old pilot with uncommitted fixes; it is
+  outdated.
+- **Still open:** does a Jev-built plan ever run without confirmation? Not checked in the code yet.
+
+### Review of `41984df` (2026-12-14)
+
+"Read several dates, spoken numbers and repeated follow-up conditions, and fix the wrong corpus answers". Re-run by
+the main session; Jev from recordings, no live call. Same commit on the Mac and on Mainbox.
+
+- `pnpm check` passes (440 tests reported).
+- With Jev replay: dev 276 + 15 asked of 291; loose 99 of 108 (8 not sure, 1 wrong refusal); traps 54 of 54; sealed
+  175 + 14 asked of 200 (11 not sure); sealed loose 94 of 112 (18 not sure); toy dev 131 of 138; toy sealed 140 of
+  150. Wrong: 0 on all of these. Sealed traps: 89 of 90, the same 1 wrong as before.
+- Corpus pilot (2,000), code alone: 1,858 correct (was 1,308), 96 asked, 46 not sure, 0 wrong, 0 wrong refusals.
+  With Jev: 1,868 correct, 36 not sure, 0 wrong. **The engine was tuned on the pilot, so this is not a fair measure.**
+- **Held-out corpus (2,000, totals only), code alone: 1,488 correct (74.4%, was 1,120), 16 asked, 491 not sure,
+  3 wrong refusals, 2 wrong.** This is the honest figure. No Jev run exists for the held-out part.
+- Pilot Jev recordings for this engine: Mainbox `~/.cache/nlc/pilot-jev-v2.jsonl`. The repository recordings were
+  re-recorded live by the build session (about 180 lines) because the pack wording changed; the toy domain now has
+  recordings too.
+- What changed (build session's report): several dates in one request (the biggest gap, about 120 pilot cases);
+  spoken numbers as one word; "Auftrag 41." at a sentence end no longer read as a day; follow-ups may repeat earlier
+  conditions; a typing slip in an action word gives "not sure" and no refusal; several new wordings.
+- **Answer to the open question:** a plan that Jev builds, or a write that Jev finds, always waits for confirmation.
+  Only when Jev explains a word and code builds the plan does it run directly (README, "The AI route"; not checked
+  in the code by the main session).
+- **Rules the build session set by itself, owner to confirm:** "3.1." or "1. Januar" said in December means the
+  coming January when at most 60 days ahead; "lieber/stattdessen X" also replaces an exclusion on that field; new
+  pack synonyms "Zuordnung vollständig", "unvollständige Zuordnung", cue "dazugekommen" for order creation date.
+- **Not fixed:** 3 wrong answers on sealed data (1 sealed trap from the Jev plan builder, 2 in the held-out corpus);
+  typos in status words; "nicht X oder Y"; out-of-scope requests answered "not sure" and not refused (10 in the
+  pilot); limits of the Jev plan builder unchanged. Corpus label doubts: "Sendungen, die zugewiesen sind" (rule says
+  ask, label expects status) and C-1386.
+
+### Proposed and not decided
+
+- **Next build step:** done in `41984df` (see above), except the 3 wrong answers on sealed data.
+- **Sorting requests up front:** code first; more than one sentence or about 20 words goes to the normal AI; else
+  one Jev question picks the lane (question, filter, action). Routing would live in the step 7 adapter.
+- **Which model is "the normal AI"** for the fallback is open (`STATUS.md` allows Jev and Haiku).
+- **Corpus:** accept the pilot, keep a sealed second 2,000, no growth to 30,000 until the pack covers the real scope.
 
 ### How a request is handled (as of step 6, before `48b6cc3`)
 
