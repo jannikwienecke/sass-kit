@@ -157,3 +157,107 @@ executes exactly as if the user had clicked.
 - Jev is already used there as `jev-latest` with a 12 s timeout; the platform default model is from OpenAI. Claude
   Haiku is not a platform path.
 - Repository rule: no code for hypothetical consumers. The web app and the Leitstand app are two real consumers.
+
+## State of the main session (2026-12-14, written before the session was compacted)
+
+Read this section first after a restart. It holds what was agreed or found in conversation and is not recorded above.
+
+### Where everything is
+
+- **Library:** `jannikwienecke/nl-commands` (private). Local: `/Users/sirum/Documents/repos/nl-commands`. Mainbox:
+  `/home/jannik/src/nl-commands`. `main` is at `48b6cc3`.
+- **This file and `STATUS.md`:** `jannikwienecke/sass-kit`, branch `feature_/affectionate-mayer-net3jm`. Local:
+  `/Users/sirum/Documents/repos/sass-kit`. Mainbox: `/home/jannik/src/sass-kit`.
+- **Corpus:** branch `corpus` of `nl-commands` (at `b96d824`). Working copies: `/Users/sirum/Documents/repos/nl-commands-corpus`
+  and `/home/jannik/src/nl-commands-corpus`.
+- **Mainbox:** SSH host `mainbox`, user `jannik`. Default Node is 22; `nl-commands` needs
+  `~/.nvm/versions/node/v24.21.0/bin` first in `PATH` (pnpm 12.5.1 comes with it).
+- **Keys:** `~/.config/tms/dev-providers.env` on Mainbox holds `TYPESAFE_API_KEY` and `ANTHROPIC_API_KEY`. Load them
+  into the process for a run only. Never print them, never write them into a repository or CI. The Mac has no key.
+- **Scoring:** `pnpm sets score --domain transport|toy --engine code|jev --set <name>`. `--engine jev` replays
+  `packages/eval/recordings/jev.jsonl` when no key is set. Sealed sets: totals only.
+- **Python prototype:** branch `feature_/kind-fermi-tqfx1r` of `sass-kit`. Its uncommitted work (W4, P1, recogniser
+  fixes, `models/`) was never confirmed as pushed.
+
+### Working rules
+
+- Commit and push only when the owner says so. One-line messages, no AI or co-author lines.
+- Roadmap steps are built in forked sessions. The main session reviews: re-run checks and scores, compare with the
+  "done when", record the result here.
+- Exploration and data-gathering subagents run on Haiku 5.5 at high or xhigh effort. Implementation is done directly.
+- Answers to the owner: short, plain bullet points.
+- A git hook on the Mac creates untracked `graphify-out/` and `.build/` folders. Leave them out of commits.
+  `.build/` files are still tracked in `nl-commands` and should be removed and ignored.
+
+### Not yet reviewed by the main session
+
+- **Commit `48b6cc3`** ("Fix three wrong answers, read spoken days, and let Jev build list plans and find write
+  commands"). Reported by its session: the three corpus errors and a "siebzehnten Dezember" class are fixed; loosely
+  worded requests answered rise from about 80% to 82–91%; **the new plan builder gave 1 wrong suggestion in the 90
+  held-out trap requests**, shown as a preview that the user must confirm. Check: the numbers on all sets, whether a
+  Jev-built plan can ever run without a preview, and that trap item.
+- **Corpus branch.** Reported: the pilot was rebuilt in natural German with multi-turn follow-ups and blind label
+  checks, plus a sealed held-out part. The code engine scores 1,308 of 2,000 on the rebuilt pilot (1,503 on the old,
+  stilted one; 1,575 with Jev on the old one). No Jev run exists for the rebuilt pilot; it would cost about 600 Jev
+  calls. A session was waiting for the owner's go-ahead for that run.
+
+### How a request is handled (as of step 6, before `48b6cc3`)
+
+1. The code engine reads the request in under 1 ms. Every word must be explained.
+2. Result: run it, ask (2–5 options), show a preview for a write (runs after "ja"), or "not sure".
+3. Only on "not sure", and only for lists and counts with unknown words: Jev explains the words (about 0.2 s), code
+   rebuilds the plan and checks it.
+
+Share answered without AI: 93% of clearly worded requests (sealed), 63% of loosely worded ones (sealed loose; 80% with
+Jev), 73% of the old corpus pilot. Estimate for real use: two thirds to three quarters. All sets are agent-written;
+nothing is measured on real dispatcher traffic or on speech.
+
+### Decisions and facts from the owner
+
+- **Jev must build the plan when code cannot** (decision 1 in `STATUS.md`). Step 4 built less, without asking: Jev
+  only explained unknown words. Nobody decided to drop the full version; it was postponed behind step 5. `48b6cc3`
+  is the first attempt at it.
+- **For writes this is the same idea:** Jev picks the action and the values from options that code offers; code
+  checks that every record and value exists; every write is a preview first.
+- **Scope of the real system that matters:** 10–20 lists (the ones users see and filter) and about half of the
+  roughly 460 write actions, so about 230. That fits into one Jev question (limit 255 options).
+- **Priority: finish the library first.** The adapter in `tms-root` (step 7) and the 30,000-sentence corpus come
+  after.
+- The owner still owes: which 10–20 lists and which actions count; the speech engine; where the 0.5 s starts;
+  languages; the 19 undecided rules (`packages/transport/CONVENTIONS.md` section 12).
+
+### Measured gap between the library and `tms-root`
+
+- Transport pack today: 6 lists with 100 filter fields (Touren 11, Sendungen 27, Aufträge 27, Fahrer 14, Fahrzeuge
+  13, Kunden 8), 3 actions, 0 questions. Written by hand at `tms-root` commit `edf04aec0`.
+- `tms-root`: 84 module folders in the API; 11 entities with an AI query descriptor (the 6 above plus address,
+  invoice, document, stop, vehicle type); a generated catalogue of reportedly 451 write operations (not counted).
+- Files that may feed a pack generator, seen by name only: `apps/web/src/features/settings/list-filter-catalog.ts`,
+  `apps/web/src/app/command-bar/list-filter-word-provider.ts`, `apps/api/src/*/*-ai-query-descriptor.ts`,
+  `apps/api/src/ai/operations/operation-catalogue.generated.ts`.
+- `tms-root` stores list filters in the saved-view shape (`{field, operator, value}` plus sort). The URL form in the
+  facts section below was not found.
+
+### "Library finished" as proposed to the owner (not confirmed yet)
+
+1. Fix the 3 wrong answers from the corpus (reported done in `48b6cc3`).
+2. Jev builds the plan for lists, counts and writes (started in `48b6cc3`).
+3. A pack generator that builds the pack from an application's own descriptions.
+4. Actions at scale: about 230, including actions with several values.
+5. Decide the 19 open rules.
+6. Speech input, once the engine is chosen.
+
+Left out of "finished": the 30,000 corpus, a small browser model trained on it, and step 7.
+
+### Findings to keep in mind
+
+- **A new domain is not safe by itself:** the unchanged library gave 2 wrong answers of 138 on the toy domain. Every
+  new pack and every generated list needs its own test set first.
+- **The transport development set is solved 100%** and no longer shows weaknesses. Use the sealed set, the loose sets
+  and the corpus.
+- **The corpus has no consumer in the product yet.** Today it finds engine errors and can measure Jev-built plans.
+  It is generated from the pack, so scaling to 30,000 before the pack covers the real scope would have to be redone.
+- **More lists and actions do not change the design,** but more words will collide (more questions back, unless the
+  screen decides), and generated wording will be weaker than the hand-tuned lists.
+- Jev facts: model name `jev-1.14.0` only; always offer a "none" option; answers vary between identical calls;
+  Jev picked something in 22 of 102 cases where the right plan was absent (old prototype test).
