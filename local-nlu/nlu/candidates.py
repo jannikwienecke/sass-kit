@@ -669,7 +669,12 @@ def enumerate_more(utterance, context):
 _cand3 = candidates
 
 
-def candidates(utterance, context=None, k=20):
+def candidates(utterance, context=None, k=20, scores=False):
+    """Ranked candidate plans. With scores=True each item is (generator_score, plan); lower is better.
+
+    The score is the generator's own penalty (leftover words, dropped words, forced entity, intent transform),
+    which a downstream ranker can use as a feature instead of only the position.
+    """
     u2 = V.normalize_spoken(utterance)
     base_atoms = R.build_atoms(u2)
     is_oos, _ = S.detect_oos(utterance, base_atoms)
@@ -687,6 +692,8 @@ def candidates(utterance, context=None, k=20):
         if kk not in best or sc < best[kk][0]:
             best[kk] = (sc, p)
     out = sorted(best.values(), key=lambda x: x[0])
+    if scores:
+        return [(sc, p) for sc, p in out[:k]], len(out)
     return [p for sc, p in out[:k]], len(out)
 
 
