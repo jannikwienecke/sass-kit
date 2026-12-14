@@ -165,7 +165,7 @@ Read this section first after a restart. It holds what was agreed or found in co
 ### Where everything is
 
 - **Library:** `jannikwienecke/nl-commands` (private). Local: `/Users/sirum/Documents/repos/nl-commands`. Mainbox:
-  `/home/jannik/src/nl-commands`. `main` is at `41984df`.
+  `/home/jannik/src/nl-commands`. `main` is at `dbae993` (fix for comparisons uncommitted).
 - **This file and `STATUS.md`:** `jannikwienecke/sass-kit`, branch `feature_/affectionate-mayer-net3jm`. Local:
   `/Users/sirum/Documents/repos/sass-kit`. Mainbox: `/home/jannik/src/sass-kit`.
 - **Corpus:** branch `corpus` of `nl-commands` (at `b96d824`). Working copies: `/Users/sirum/Documents/repos/nl-commands-corpus`
@@ -302,6 +302,193 @@ commit `31126c7f3`.
   filters left out on purpose (document "belongs to", vehicle-type category, order weight sums, subcontractor).
 - The `full` set has 54 items for 4 new lists, written by the session that built the pack. A sealed set for the new
   lists, written by another session, is still missing.
+
+### What `tms-root` offers for a generated pack (fork's survey at commit `31126c7f3`, not re-checked here)
+
+- **Lists:** 13 `apps/api/src/<area>/*.columns.ts` files hold fields, types, operators, sortability and enum values
+  as plain data; 11 `*-ai-semantics.ts` files hold German labels, plurals, synonyms. The AI query descriptors are a
+  different surface and are not used. The web app has about 13 list screens; invoices have only a text search; stops
+  have no list screen.
+- **Actions:** `apps/api/src/ai/operations/operation-catalogue.generated.ts` has 448 write operations with typed
+  fields. Only 84 are marked usable; 364 are out (233 hidden, 50 with a reference that cannot be found, and others).
+  131 have no summary text; summaries mix German and English. The web app's own action registry has roughly 91
+  action ids on 8 record types.
+- **Action target: about 90–100, not 230. Confirmed by the owner on 2026-12-14.** (Usable today: 72, see below.) This replaces the earlier
+  "about 230" in this file.
+- Blocked in the catalogue today: dispatching a Tour and assigning a vehicle to a Tour (need a preview binding).
+  Driver or vehicle changes go through one plan-edit operation. Cancel and revert need the Tour's version number.
+- **`tms-root` already has its own sentence-to-action pipeline** (`apps/api/src/ai/operations/proposal/`), not
+  evaluated. Decision needed before step 7: replace it or feed it.
+- Cross-check suggestions for the owner: invoices "überfällig", documents by vehicle or order, Tours by
+  subcontractor, orders by weight; extra words "Storno", "POD", "Inland".
+
+### Owner decisions on the open rules (2026-12-14)
+
+The owner accepted every recommendation of the main session. Not yet written into `CONVENTIONS.md`.
+
+1. "Touren nicht von Yilmaz oder Nowak": exclude both.
+2. "auch übermorgen" after a single day: show both days.
+3. "auch X" on a field with no filter yet: a normal new filter.
+4. "wie viele sind das?" after a plan with a limit: count all matches, not only the limited ones.
+5. "die offenen Sendungen" while a Tour is open: only the shipments of this Tour.
+6. "öffne Kunde Südwerk", then "die Aufträge": only this customer's orders.
+7. "sortiert nach Priorität": highest priority first.
+8. "nächsten Montag" said on a Monday: the Monday in 7 days.
+9. A bare name without an entity word ("öffne Krüger"): open if exactly one record matches, else ask.
+10. Partial names ("Mercedes", "Frankfurt"): run if exactly one match, else ask.
+11. "Touren ohne Fahrer oder ohne Fahrzeug": read as "assignment incomplete".
+12. Extra entity words of the app (Route, Umlauf, Ware, Job, Personal, Firma): accept those that mean exactly one
+    list; the others ask.
+13. Words for model values that have none yet: decide after the real pack is in.
+
+Also confirmed, as set by the build session of `41984df`: "3.1." or "1. Januar" said in December means the coming
+January when at most 60 days ahead; "lieber/stattdessen X" also replaces an exclusion on that field; the synonyms
+"Zuordnung vollständig", "unvollständige Zuordnung" and the cue "dazugekommen".
+
+Further: speech input is postponed (engine not chosen). "Rebuild the corpus" means a new pilot of 2,000 plus a
+sealed held-out 2,000 for the new pack. A fork (ai-nl-fork-7) is doing: commit of the pack generator, the "Kran"
+fix, the corpus label fixes, actions from the generator, Jev on the wider pack, a sealed set for the new parts.
+
+### `tms-root` at its newest commit: action catalogue and the app's own pipeline (2026-12-14)
+
+Read by two Haiku agents at `tms-root` origin/main `9b006794d` (12 Dec); counts and the dispatch facts re-checked by
+the main session. **Both working copies are stale:** Mainbox is at `31126c7f3` (9 Dec, 112 behind, 2 local commits),
+the Mac at `edf04aec0` (11 Dec, 52 behind). List inputs did not change since `31126c7f3`, so the list snapshot is
+valid. This section corrects the survey above where they differ.
+
+**Action catalogue**
+- 449 write operations, **72 usable** (not 84), 377 out: hidden 259, unfindable reference 39, read-like 30,
+  unresolved precondition 17, needs preview binding 14, nested input 12, upload 3, untyped field 3.
+- "Usable" is computed by `apps/api/src/ai/operations/catalogue-builder.ts`; hidden areas are hand-kept in
+  `catalogue-exposure.ts`. The 72: Tour 8, shipment 3, order 15, driver 14, vehicle 10, customer 7, invoice 1,
+  document 4, address 3, other 7. All 72 have a German summary.
+- **What "blocked" means:** the write needs a value that only a preview can supply (for example the user's
+  decisions on planning warnings), and no preview is linked to it, so the AI card cannot build the request. Only
+  two writes have a linked preview today (plan edit, Tour composition).
+- Everyday actions: assign or change driver and vehicle **works** (through the plan-edit operation); add or remove
+  a shipment on a Tour works; cancel a Tour and take a dispatched Tour back to planned work; order confirm,
+  complete, cancel work. **Out:** dispatch a Tour, change a Tour's date, create an order, create a shipment, create
+  an invoice, upload a document. Not found as a write at all: undo of a cancel, mark a shipment delivered.
+- To unblock dispatch in `tms-root`: a preview route for dispatch, linked with `@AiPreviewFor`, plus an
+  `@AiPreconditions` entry for the Tour version (cancel and revert have one, dispatch does not).
+
+**The app's own sentence-to-action code**
+- Two separate paths. Chat side panel: `apps/api/src/ai/operations/proposal/` (30 files, about 6,400 lines).
+  Command bar: `apps/api/src/ai/intent/`, which can execute only 2 kinds of action (feedback case, comment).
+- Chat path: Jev decides the kind of request, code finds the named records, Jev picks the action from at most 20
+  candidates ranked by code, a normal AI model fills values, code checks ids and values, a card is shown; the write
+  happens in the browser after confirmation; undo per step. A "fast lane" added on 10 Dec skips the normal model
+  when Jev and code are sure (0.3–0.5 s by the app's notes, not measured here); doubt falls back to the model loop.
+- Normal model: `openai/gpt-6-luna` by default (`AI_MODEL_FAST`). Jev budgets: 600 ms for the first decision,
+  2,500 ms for the pick; a pick is accepted at confidence 0.6.
+- Their measured accuracy predates the fast lane (about 97–99% right operation on their own cases, p95 near 3 s).
+  No sealed sets. No figure for the fast lane.
+- Other language routes: list filter from text (`/ai/assistant/read-filter`, Jev), AI SQL for questions.
+
+**Owner rule (2026-12-14): decide by the best long-term solution only; effort does not count.**
+
+**Recommendation of the main session under that rule (not decided):**
+- One system that understands language, not three. The library becomes the only interpreter for command bar, chat
+  and lists; the app's own interpreting code (first Jev decision, candidate ranking, pick, fast lane, list filter
+  from text, the command-bar intent service) is retired step by step, each part only after the library beats it on
+  the same sealed tests.
+- One system that executes. The app's record search, checks, card, preview, preconditions and undo stay and become
+  the only write path; the library never writes.
+- The app's catalogue is the single source of truth. Every blocked action is fixed in the app (previews for the 14
+  preview-bound writes, flat inputs or prefilled forms for create order, shipment, invoice), not worked around.
+- The pack is generated inside `tms-root`'s build from the catalogue and list columns, so it cannot go stale.
+- Long text and open questions go to the normal AI; the library hands over, with one rule for when.
+
+### Review of `ca03b09` to `8fe98e8`: generated lists, the "Kran" fix, generated actions (2026-12-14)
+
+Re-run by the main session on Mainbox; Jev from recordings. Commits: `ca03b09` (pack generator, lists), `d99b864`
+(a built plan may not give an unknown word a meaning its own word judgement did not give), `9f6fb5e` (write commands
+generated from the app's operation catalogue, open test set), `a582cce`, `8fe98e8` (labelling rules for commands with
+values, AI route results on the wider pack).
+
+- `pnpm check` passes, 470 tests.
+- **Six-list pack with Jev: sealed traps now 90 of 90, so 0 wrong on every set.** Dev 276 + 15 asked, loose 99,
+  traps 54, sealed 175 + 14 asked, sealed loose 94, toy 131 and 140. Unchanged except the fixed trap.
+- **Wider pack (10 lists, generated actions):** new lists 53 of 54, 0 wrong; **actions 57 of 57, 0 wrong**, with code
+  alone and with Jev; loose 97 of 108 with Jev; traps 54 of 54.
+- On `dev` with the wider pack, 3 count as wrong only because their labels were written for six lists and 3 actions
+  ("fahrzeugtypen", "rechnungen von südwerk", "weise tour 106 anna müller zu" — the new answers are right).
+  **Two off-topic requests ("hauptstadt von frankreich", "gedicht über den winter") are no longer refused; they end
+  as "not sure".** Worth fixing: an off-topic request should be refused.
+- Reported by the fork, not re-checked: 39 commands built from 29 of the 72 usable operations, the other 43 left
+  out with a written reason each; `TMS_ACTION_BINDINGS` maps each command to operation id, path and fields;
+  "dispatch" stays in the pack but is marked not usable. Sealed sets scored on the wider pack show 1 wrong each on
+  sealed and sealed loose (items not opened, probably six-list labels). A separate writer is writing a sealed set
+  for the wider pack (`sealed-full.jsonl`).
+- The open action set (57 items) was written by the session that built the actions. The sealed set is the real test.
+
+### Review of `dbae993`: sealed set for the wider pack (2026-12-14)
+
+Re-run by the main session on Mainbox, Jev from recordings. `pnpm check` passes, 472 tests.
+
+- `sealed-full.jsonl`: 113 items (new lists 44, write commands 59, traps 18 by the fork's report), written by a
+  separate agent that never ran the engine. No document commands, because the test data has no documents.
+- **Code alone: 82 correct (72.6%), 2 asked, 29 not sure, 0 wrong.**
+- **With Jev: 85 correct (75.2%), 2 asked, 25 not sure, 1 wrong** (38 requests went to Jev; item not opened).
+- Reading: the open sets written by the builder (new lists 53 of 54, actions 57 of 57) were too easy. On unseen
+  requests a quarter of the new lists and commands still end as "not sure", and Jev adds one wrong answer.
+- Unopened wrong answers on the wider pack: sealed 1, sealed loose 1 (both probably six-list labels), sealed-full 1.
+- **Actions: 39 commands from 29 of the 72 usable operations. The 90–100 target cannot be reached with today's
+  catalogue;** it needs the blocked actions fixed in `tms-root`.
+
+### The 3 wrong sealed items on the wider pack, opened with the owner's go-ahead (2026-12-14)
+
+Engine `dbae993`, wider pack (`--domain transport-full`), Jev from recordings. These three items are no longer
+unseen. Not fixed yet.
+
+- **Sealed S-0184** "weise Becker der Tour 106 zu" (label: not sure). The engine suggests "change driver of Tour 106
+  to Thomas Becker", waiting for confirmation. Becker is the only record with that name. **Label fault:** written
+  for the six-list pack, which had no driver command. Right on the wider pack.
+- **Sealed loose L-0184** "Zu den Fahrzeugtypen, bitte." (label: navigate to the page). The engine opens the vehicle
+  type list. `CONVENTIONS.md` already makes "view with no filters" and "navigate" acceptable for each other, but
+  lists vehicle types as a page only, which was true for six lists. **Label and rule fault:** on the wider pack
+  vehicle types, addresses and documents are lists, so the rule must be updated and both answers accepted.
+- **Sealed-full SF-0040** "dokumente größer als 5 mb" (label: not sure). Jev route built "documents with size
+  **equal to** 5,000,000 bytes", waiting for confirmation. **Engine fault:** "größer" was taken as the field word
+  "Größe", and Jev's answer that "als" means nothing ("other", confidence 1.00) let the comparison disappear.
+  Fix ideas: read "größer als / kleiner als / über / unter" as comparisons; "größer" is not the field word "Größe";
+  a plan built from Jev's answers must never drop a word that can carry a comparison or a negation.
+- Result: no wrong answer ran without confirmation. 1 engine fault (SF-0040, Jev route); 2 label faults from the
+  six-list time. With the labels fixed, the wider pack has 1 wrong answer left on all sealed sets.
+
+### Fix for comparisons before a number (2026-12-14, uncommitted on the Mac and Mainbox)
+
+Done by a fork of the main session on top of `dbae993`. Not committed.
+
+- **Found while fixing SF-0040: a worse case than the opened item.** "fahrzeuge oberhalb 10 tonnen": Jev called
+  "oberhalb" meaningless, and code then ran "exactly 10 t" **directly, without confirmation**. Any unknown word right
+  before a number could do this.
+- Changes: `packages/engine/src/german.ts` reads "größer / höher / schwerer / länger als" as "more than" and
+  "kleiner / niedriger / leichter / kürzer als" as "less than" (the lists offer only "at least / at most", so these
+  end as "not sure", as `CONVENTIONS.md` demands). `packages/engine/src/index.ts`: an unknown word right before a
+  number is never handed to Jev. `packages/builder/src/compose.ts`: the plan builder never builds a measure when an
+  unknown word stands right before it. New test in `packages/builder/src/builder.test.ts`. 8 new Jev answers
+  recorded live on Mainbox (`packages/eval/recordings/jev.jsonl`).
+- `pnpm check` passes, 473 tests. Every six-list score is unchanged, 0 wrong. Wider pack: **sealed-full 86 correct,
+  0 wrong** (was 85 and 1 wrong); full 53 of 54, actions 57 of 57.
+- **The two outdated labels are handled per pack, not in the sealed files.** `packages/eval/src/domains.ts` has a
+  new `relabel` map for the wider pack (S-0184 "Becker as driver of Tour 106", L-0184 "the vehicle-type list is as
+  good as the page"); the six-list pack keeps the original labels. The three six-list sealed sets are now also
+  registered on the wider pack. `pnpm check` passes, 479 tests.
+- **Wider pack, sealed sets, totals: 0 wrong everywhere.** With Jev: sealed 174 + 14 asked, sealed loose 94, sealed
+  traps 90 of 90, sealed-full 86 + 2 asked. Code alone: 172, 71, 90, 82; 0 wrong.
+- Owner rule (2026-12-14): fixes and edits are made without asking; commits still only when the owner says so.
+- The "not sure" gap on new lists and actions (29 of 113 on sealed-full by code) was not worked on: the open sets
+  are solved, and the sealed set may not be tuned on. It needs the corpus rebuilt for the wider pack first.
+
+### Target design agreed in conversation (2026-12-14)
+
+- One interpreter, one executor (see the recommendation above). The owner asked for a short summary and then
+  confirmed the follow-up: **when the library cannot answer, the request goes to the real AI.**
+- **Owner's idea for the app, not the library: thinking mode.** When a request looks complex, the app offers to
+  raise the model's effort. Proposed by the main session: the library's hand-over decision supplies the "complex"
+  signal; the app offers and never switches silently; the choice is remembered per conversation; never offered for
+  what the library can answer. Belongs to step 7.
 
 ### Proposed and not decided
 
