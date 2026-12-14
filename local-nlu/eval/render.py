@@ -18,11 +18,19 @@ def name(v):
     if not isinstance(v, str):
         return v
     if v in DRV:
-        d = DRV[v]; return f"driver {d['first_name']} {d['last_name']} ({v})"
+        d = DRV[v]
+        return f"driver {d['first_name']} {d['last_name']} ({v}, base {d['home_base']}, {d['status']})"
     if v in CUS:
-        return f"customer {CUS[v]['name']} ({v})"
+        c = CUS[v]
+        return f"customer {c['name']} ({v}, {c['city']})"
     if v in VEH:
-        return f"vehicle {VEH[v]['plate']} ({v})"
+        vh = VEH[v]
+        return f"vehicle {vh['plate']} ({v}, {vh['vehicle_type']}, {vh['status']})"
+    if v in L.TRANSPORTS:
+        t = L.TRANSPORTS[v]
+        stops = t.get("stops") or []
+        route = f"{stops[0]['place']}→{stops[-1]['place']}" if stops else ""
+        return f"transport {v} ({day(t['date'])}, {route}, {t['status']})"
     if len(v) == 10 and v[4] == "-" and v[7] == "-":
         return day(v)
     return v

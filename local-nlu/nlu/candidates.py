@@ -7,6 +7,8 @@ workload question <-> transport list). Plans are code-built (real ids, real date
 """
 import copy, json
 from . import recognizer as R
+from . import safety as S
+from . import voice as V
 
 SCREENS = ["transport_list", "shipment_list", "order_list", "driver_list", "vehicle_list", "customer_list"]
 
@@ -31,8 +33,8 @@ def _handlers():
         for i in ctx.has("undo"):
             ctx.use(i)
         return R.finish(ctx, {"intent": "undo"}, R.UNDO_EXTRA)
-    return [undo, R.match_question, drv, R.try_cancel_delete, R.try_assign, R.try_task, R.try_action,
-            R.try_update, nav, create, R.try_open, R.try_query]
+    return [undo, R.try_correction, R.try_relational, R.match_question, drv, R.try_cancel_delete, R.try_assign,
+            R.try_task, R.try_action, R.try_update, nav, create, R.try_open, R.try_query]
 
 
 HANDLERS = _handlers()
@@ -286,22 +288,30 @@ def enumerate_typed(utterance, context):
 
     for t in T:
         base = 6
+        t_rec = R.L.TRANSPORTS.get(t, {})
         out.append((base + _cue(keys, "open"), {"intent": "open", "entity": "transport", "id": t}))
         for typ in ("eta", "delay_reason", "suggest_driver"):
             out.append((base + _cue(keys, typ), {"intent": "question", "type": typ, "slots": {"transport": t}}))
         out.append((base + _cue(keys, "cancel"), {"intent": "cancel", "entity": "transport", "id": t}))
         for d in drivers:
-            out.append((base - 1 + _cue(keys, "assign_driver"), {"intent": "assign_driver", "transport": t, "driver": d}))
+            # Penalize no-op driver assignment (already assigned)
+            noop_pen = 4 if t_rec.get("driver") == d else 0
+            out.append((base - 1 + noop_pen + _cue(keys, "assign_driver"), {"intent": "assign_driver", "transport": t, "driver": d}))
         for v in V:
-            out.append((base - 1 + _cue(keys, "assign_vehicle"), {"intent": "assign_vehicle", "transport": t, "vehicle": v}))
-        if not drivers:
+            noop_pen = 4 if t_rec.get("vehicle") == v else 0
+            out.append((base - 1 + noop_pen + _cue(keys, "assign_vehicle"), {"intent": "assign_vehicle", "transport": t, "vehicle": v}))
+        if not drivers and t_rec.get("driver") is not None:
             out.append((base + 2, {"intent": "unassign_driver", "transport": t}))
         for d in days:
-            out.append((base + 1, {"intent": "update", "entity": "transport", "id": t, "set": {"date": d}}))
+            # Penalize no-op date update (tour is already on that date)
+            noop_pen = 5 if t_rec.get("date") == d else 0
+            out.append((base + 1 + noop_pen, {"intent": "update", "entity": "transport", "id": t, "set": {"date": d}}))
         for task in tasks:
             for sc, seq in stops_for(t):
+                st_tasks = t_rec.get("stops", [])[seq - 1].get("tasks", []) if seq <= len(t_rec.get("stops", [])) else []
                 for it in ("add_task", "remove_task"):
-                    out.append((base + sc + _cue(keys, it) - 1, {"intent": it, "transport": t, "stop": seq, "task": task}))
+                    rm_pen = 2 if (it == "remove_task" and task not in st_tasks) else 0
+                    out.append((base + sc + rm_pen + _cue(keys, it) - 1, {"intent": it, "transport": t, "stop": seq, "task": task}))
         for act in acts:
             for sc, seq in stops_for(t, lambda s: act in s["actions"]):
                 out.append((base + sc - 1, {"intent": "record_action", "transport": t, "stop": seq, "action": act}))
@@ -381,6 +391,9 @@ def enumerate_queries(utterance, context):
         scr = (context or {}).get("screen", "")
         ents = [e for e in ("transport", "shipment", "driver", "order", "vehicle") if scr.startswith(e)] or \
                ["transport", "shipment", "driver", "order", "vehicle"]
+    elif "driver" in ents and "transport" not in ents and any(k in ("fahren", "fahrt", "unterwegs") for k in keys) and ctx.has("date"):
+        # "welche Fahrer fahren morgen?" -> also consider transport view for that date
+        ents.append("transport")
     ents = ents[:3]
     counting = bool(ctx.has("count"))
     out = []
@@ -657,9 +670,13 @@ _cand3 = candidates
 
 
 def candidates(utterance, context=None, k=20):
-    u2 = spoken_digits(utterance)
+    u2 = V.normalize_spoken(utterance)
+    base_atoms = R.build_atoms(u2)
+    is_oos, _ = S.detect_oos(utterance, base_atoms)
+    if is_oos:
+        return [], 0
     ranked, total = _cand3(u2, context, k=200)
-    pool = [(i * 0.01 if i < 3 else 6 + i * 0.1, p) for i, p in enumerate(ranked)]
+    pool = [(i * 0.01 if i < 6 else 6 + i * 0.1, p) for i, p in enumerate(ranked)]
     try:
         pool += enumerate_more(u2, context)
     except Exception:

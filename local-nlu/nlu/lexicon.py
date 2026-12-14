@@ -23,7 +23,8 @@ for ent, words in {
     "driver": ["fahrer", "fahrerin", "fahrerinnen", "fahrern", "fahrers", "driver", "drivers", "kraftfahrer", "chauffeur"],
     "vehicle": ["fahrzeug", "fahrzeuge", "fahrzeugen", "lkw", "lkws", "laster", "truck", "trucks", "wagen", "flotte"],
     "customer": ["kunde", "kunden", "kundin", "customer", "customers", "auftraggeber"],
-    "stop": ["stopp", "stopps", "stop", "stops", "halt", "station", "abladestelle", "ladestelle", "entladestelle"],
+    "stop": ["stopp", "stopps", "stop", "stops", "halt", "station", "abladestelle", "abladestellen",
+             "ladestelle", "ladestellen", "entladestelle", "entladestellen", "haltestelle", "haltestellen"],
 }.items():
     for w in words:
         ENTITY_WORDS[fold(w)] = ent
@@ -45,7 +46,7 @@ STATUS = {
         "completed": ["abgeschlossen", "abgeschlossene", "abgeschlossenen", "erledigt", "erledigte", "erledigten",
                       "fertig", "fertige", "fertigen", "beendet", "beendete", "beendeten", "geschlossen",
                       "geschlossene", "geschlossenen", "abgeschlossener", "completed", "done",
-                      "gefahrene", "gefahrenen", "durchgefuhrt", "durchgefuhrte", "durchgefuhrten"],
+                      "gefahrene", "gefahrenen", "durchgefuhrt", "durchgefuhrte", "durchgefuhrten", "durch"],
         "cancelled": ["storniert", "stornierte", "stornierten", "abgesagt", "abgesagte", "abgesagten", "gecancelt",
                       "gecancelte", "gecancelten", "cancelled", "annulliert", "gestrichen", "gestrichene"],
     },
@@ -224,17 +225,18 @@ OPEN_VERBS = set(F("offne", "offnen", "offen", "auf", "aufmachen", "aufrufen", "
                    "open", "anzeigen", "oeffne"))
 CREATE_VERBS = set(F("anlegen", "leg", "lege", "erstellen", "erstelle", "erstell", "erfassen", "erfasse", "erfass",
                      "neu", "neue", "neuer", "neues", "neuen", "hinzufugen", "anlege", "create", "aufnehmen", "eintragen",
-                     "eingeben", "machen"))
+                     "eingeben"))
 CANCEL_VERBS = set(F("storniere", "stornieren", "storno", "stornier", "absagen", "sag", "cancel", "canceln",
                      "cancle", "annullieren", "abbestellen", "streich", "streiche", "streichen", "stornierung"))
 DELETE_VERBS = set(F("losch", "losche", "loschen", "entferne", "entfernen", "entfern", "weg", "delete", "wegmachen",
                      "raus", "rausnehmen", "rauswerfen"))
 ASSIGN_VERBS = set(F("zuweisen", "weise", "weis", "zuordnen", "ordne", "einteilen", "teile", "teil", "einplanen",
-                     "plane", "plan", "setz", "setze", "setzen", "geben", "gib", "gebe", "packen", "pack", "fahrt",
-                     "fahren", "fahre", "ubernimmt", "ubernehmen", "zuteilen", "drauf", "assign", "disponieren",
-                     "disponiere", "dispo", "legen", "zu"))
+                     "plane", "plan", "setz", "setze", "setzen", "geben", "gib", "gebe", "gebmer", "packen", "pack",
+                     "fahrt", "fahren", "fahre", "ubernimmt", "ubernehmen", "zuteilen", "drauf", "assign",
+                     "disponieren", "disponiere", "dispo", "legen", "zu", "bekommt", "kriegt", "tausch", "tausche",
+                     "tauschen", "wechseln", "wechsel", "wechsle"))
 UNASSIGN_CUES = set(F("abziehen", "runter", "runternehmen", "entfernen", "entferne", "raus", "rausnehmen", "abmelden",
-                      "freigeben", "abziehen", "loschen", "wegnehmen", "nimm", "nehme", "nehmen", "weg", "unassign"))
+                      "freigeben", "loschen", "wegnehmen", "weg", "unassign"))
 UPDATE_VERBS = set(F("verschieb", "verschiebe", "verschieben", "verleg", "verlege", "verlegen", "andere", "andern",
                      "aendere", "anpassen", "pass", "korrigiere", "korrigieren", "setz", "setze", "setzen", "mach",
                      "mache", "umbuchen", "buche", "aktualisiere", "aktualisieren", "update", "trag", "trage", "legen", "leg", "lege", "korrigiere", "korrigieren", "markiere", "markieren", "wiegt", "wiegen",
@@ -262,14 +264,14 @@ NAV_VERBS = set(F("geh", "gehe", "gehen", "wechsel", "wechsle", "wechseln", "spr
 
 TASK_WORDS = {
     "photo": ["foto", "fotos", "bild", "bilder", "photo", "fotografieren", "fotografiert", "foto machen", "aufnahme"],
-    "signature": ["unterschrift", "unterschreiben", "signatur", "unterzeichnen", "pod", "quittung", "abliefernachweis"],
+    "signature": ["unterschrift", "unterschreiben", "unterschrieben", "signatur", "unterzeichnen", "pod", "quittung", "abliefernachweis"],
     "scan_barcode": ["scannen", "scan", "barcode", "barcodes", "einscannen", "gescannt", "scanner"],
     "temperature_check": ["temperatur", "temperaturkontrolle", "temperatur prufen", "temperaturcheck", "temperaturmessung",
                           "temperatur messen", "temp"],
     "pallet_exchange": ["palettentausch", "paletten tauschen", "tausch paletten", "palettenaustausch", "lademitteltausch",
                         "paletten tausch"],
     "check_documents": ["dokumente", "papiere", "lieferschein", "lieferscheine", "frachtbrief", "cmr", "dokumentenprufung",
-                        "papiere prufen", "dokumente prufen"],
+                        "papiere prufen", "dokumente prufen", "papiere checken", "dokumente checken"],
     "call_customer": ["anrufen", "kunde anrufen", "kunden anrufen", "avisieren", "avis", "telefonieren", "anruf"],
 }
 TASK_F = {fold(w): t for t, ws in TASK_WORDS.items() for w in ws}
@@ -277,11 +279,11 @@ ACTION_WORDS = {
     "arrival": ["angekommen", "ankunft", "eingetroffen", "ist da", "erreicht", "angelangt", "arrived", "vor ort"],
     "departure": ["abgefahren", "losgefahren", "abfahrt", "ist weg", "departed", "ist los", "weggefahren"],
     "loading_start": ["beladung startet", "beladung beginnt", "beladen begonnen", "fangt an zu beladen", "beladung begonnen", "ladebeginn", "beladen angefangen", "fangt an zu laden", "ladestart",
-                      "beginnt mit beladen", "beladung gestartet"],
+                      "beginnt mit beladen", "beladung gestartet", "mit dem beladen angefangen", "beladen hat begonnen"],
     "loading_end": ["beladen", "beladung beendet", "beladen fertig", "geladen", "beladung fertig", "ladeende", "fertig beladen", "beladung abgeschlossen",
                     "verladen", "aufgeladen", "ladung fertig"],
     "unloading_start": ["entladen hat begonnen", "entladung startet", "entladung beginnt", "entladen begonnen", "entladung begonnen", "entladebeginn", "entladen angefangen", "beginnt mit entladen",
-                        "entladung gestartet"],
+                        "entladung gestartet", "mit dem entladen angefangen", "mit entladen angefangen"],
     "unloading_end": ["entladen", "entladung beendet", "entladen fertig", "abgeladen", "entladung fertig", "entladeende", "fertig entladen",
                       "entladung abgeschlossen", "ausgeladen"],
 }
@@ -298,10 +300,12 @@ QUESTION_PATTERNS = {  # folded phrases -> question type (matched as substrings 
                        "wer ist frei fur", "wen kann ich nehmen"],
     "eta": ["wann kommt", "wann ist", "wann wird", "wo ist", "wo sind", "wo steht", "wo befindet", "ankunftszeit",
             "eta", "wann ankunft", "wann da", "wann trifft", "wie weit ist", "wann erreicht", "wann geliefert",
-            "wann zugestellt", "wo bleibt", "wann kommen"],
+            "wann zugestellt", "wo bleibt", "wann kommen", "wie lange dauert", "noch rechtzeitig", "rechtzeitig an",
+            "schon in"],
     "delay_reason": ["warum", "wieso", "weshalb", "grund fur", "was ist los mit", "woran liegt"],
-    "workload": ["wie viel fahrt", "wieviel fahrt", "wie viel muss", "wieviel muss", "wie viele touren fahrt", "wie voll", "auslastung", "wie viel hat", "wieviel hat", "wie voll ist", "wie ausgelastet", "arbeitsbelastung",
-                 "wie viel zu tun", "wieviel zu tun", "was hat", "was fahrt", "was muss"],
+    "workload": ["wie viel fahrt", "wieviel fahrt", "wie viel muss", "wieviel muss", "wie voll", "auslastung",
+                 "wie viel hat", "wieviel hat", "wie voll ist", "wie ausgelastet", "arbeitsbelastung",
+                 "wie viel zu tun", "wieviel zu tun", "wie viel ist", "wieviel ist", "zu tun hat"],
     "capacity": ["reichen die leute", "reicht das personal", "reichen die fahrer", "schaffen wir", "kapazitat", "kapazitaten", "haben wir noch platz", "noch platz", "packen wir",
                  "konnen wir noch", "reicht unsere", "reichen unsere", "genug fahrer", "genug lkw", "freie kapazitat"],
 }

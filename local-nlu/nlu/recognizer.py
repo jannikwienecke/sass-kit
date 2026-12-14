@@ -9,6 +9,8 @@ import re
 from . import lexicon as L
 from .text import tokenize, fold, damerau, max_edits, koelner
 from . import data as D
+from . import voice as V
+from . import safety as S
 
 TODAY = dt.date.fromisoformat(L.SEED["today"])
 MONTHS = {"januar": 1, "februar": 2, "marz": 3, "april": 4, "mai": 5, "juni": 6, "juli": 7, "august": 8,
@@ -17,17 +19,18 @@ MONTHS = {"januar": 1, "februar": 2, "marz": 3, "april": 4, "mai": 5, "juni": 6,
 WEEKDAYS = {"montag": 0, "dienstag": 1, "mittwoch": 2, "donnerstag": 3, "freitag": 4, "samstag": 5, "sonntag": 6,
             "mo": 0, "di": 1, "mi": 2, "do": 3, "fr": 4, "sa": 5, "so": 6, "montags": 0, "dienstags": 1,
             "mittwochs": 2, "donnerstags": 3, "freitags": 4, "samstags": 5, "sonntags": 6}
-NUMWORDS = {"eins": 1, "ein": 1, "eine": 1, "einen": 1, "zwei": 2, "drei": 3, "vier": 4, "funf": 5, "sechs": 6,
-            "sieben": 7, "acht": 8, "neun": 9, "zehn": 10, "elf": 11, "zwolf": 12, "zwanzig": 20, "dreissig": 30,
-            "hundert": 100, "zehn": 10, "funfzehn": 15}
+NUMWORDS = {"eins": 1, "ein": 1, "eine": 1, "einen": 1, "einer": 1, "einem": 1, "zwei": 2, "zwo": 2, "drei": 3,
+            "vier": 4, "funf": 5, "sechs": 6, "sieben": 7, "acht": 8, "neun": 9, "zehn": 10, "elf": 11, "zwolf": 12,
+            "funfzehn": 15, "zwanzig": 20, "dreissig": 30, "hundert": 100}
 ORDINALS = {"erste": 1, "ersten": 1, "erster": 1, "erstes": 1, "zweite": 2, "zweiten": 2, "zweiter": 2, "dritte": 3,
             "dritten": 3, "dritter": 3, "vierte": 4, "vierten": 4, "vierter": 4, "funfte": 5, "funften": 5,
             "letzte": -1, "letzten": -1, "letzter": -1, "1.": 1, "2.": 2, "3.": 3, "4.": 4, "5.": 5}
-STOP_WORDS = {"stopp", "stopps", "stop", "stops", "halt", "station", "haltestelle"}
-PICKUP_WORDS = {"abholung", "beladen", "beladung", "ladestelle", "laden", "abholstelle", "beladestelle", "pickup",
-                "ladeort", "abholort", "abholen"}
-DELIVERY_WORDS = {"entladen", "entladung", "entladestelle", "abladen", "abladestelle", "zustellung", "lieferung",
-                  "anlieferung", "empfanger", "entladeort", "lieferort", "zustellort"}
+STOP_WORDS = {"stopp", "stopps", "stop", "stops", "halt", "station", "haltestelle", "haltestellen"}
+PICKUP_WORDS = {"abholung", "beladen", "beladung", "ladestelle", "ladestellen", "laden", "abholstelle", "beladestelle",
+                "pickup", "ladeort", "abholort", "abholen"}
+DELIVERY_WORDS = {"entladen", "entladung", "entladestelle", "entladestellen", "abladen", "abladestelle",
+                  "abladestellen", "zustellung", "lieferung", "anlieferung", "empfanger", "entladeort",
+                  "lieferort", "zustellort"}
 VTYPES = {"sattelzug": "tractor", "sattelzuge": "tractor", "zugmaschine": "tractor", "zugmaschinen": "tractor",
           "sattelzugmaschine": "tractor", "sattelzugmaschinen": "tractor", "kuhlwagen": "reefer", "kuhlfahrzeug": "reefer",
           "kuhlfahrzeuge": "reefer", "kuhllaster": "reefer", "kuhllkw": "reefer", "kuhl-lkw": "reefer",
@@ -106,8 +109,16 @@ for w, e in L.ENTITY_WORDS.items():
 for e, d in L.STATUS_F.items():
     for w, v in d.items():
         _add(w, "status", w)
+_COMPOUND_FLAG_ENT = {
+    "kuhltour": ("reefer", "transport"), "kuhltouren": ("reefer", "transport"),
+    "kuhltransport": ("reefer", "transport"), "kuhltransporte": ("reefer", "transport"),
+    "gefahrguttransport": ("adr", "transport"), "gefahrguttransporte": ("adr", "transport"),
+    "kuhlsendung": ("reefer", "shipment"), "kuhlsendungen": ("reefer", "shipment"),
+    "adr-fahrer": ("adr_cert", "driver"),
+}
 for w, f in L.FLAG_F.items():
-    _add(w, "flag", f)
+    if w not in _COMPOUND_FLAG_ENT:
+        _add(w, "flag", f)
 for w, t in L.NAV_F.items():
     _add(w, "nav", t)
 for w, t in L.TASK_F.items():
@@ -282,11 +293,34 @@ def parse_dates(atoms):
                 mon += dt.timedelta(days=7)
             elif k in ("letzte", "letzten", "vorige", "vorigen", "vergangene", "vergangenen", "letzter", "voriger", "vergangener"):
                 mon -= dt.timedelta(days=7)
-            if nxt == "wochenende":
+            if nxt == "woche" and nx2 in WEEKDAYS and len(nx2) > 2:
+                # "nächste Woche Mittwoch" -> Wednesday of next week (3 tokens consumed together)
+                d = mon + dt.timedelta(days=WEEKDAYS[nx2])
+                val = ("day", d, d)
+                span = 3
+            elif nxt == "wochenende":
                 val = ("range", mon + dt.timedelta(days=5), mon + dt.timedelta(days=6))
+                span = 2
             else:
                 val = ("range", mon, mon + dt.timedelta(days=6))
+                span = 2
+        elif k == "rest" and nxt == "der" and nx2 == "woche":
+            sun = TODAY + dt.timedelta(days=(6 - TODAY.weekday()))
+            val = ("range", TODAY, sun)
+            span = 3
+        elif k == "jahresende":
+            val = ("day", dt.date(TODAY.year, 12, 31), dt.date(TODAY.year, 12, 31))
+            span = 1
+        elif k == "ende" and nxt in MONTHS:
+            m_ = MONTHS[nxt]
+            y = TODAY.year if m_ >= TODAY.month - 3 else TODAY.year + 1
+            last = dt.date(y + (m_ == 12), m_ % 12 + 1, 1) - dt.timedelta(days=1)
+            val = ("day", last, last)
             span = 2
+        elif k == "ende" and nxt in ("des", "dieses") and nx2 == "monats":
+            last = dt.date(TODAY.year + (TODAY.month == 12), TODAY.month % 12 + 1, 1) - dt.timedelta(days=1)
+            val = ("day", last, last)
+            span = 3
         elif k in ("nachste", "nachsten", "kommende", "kommenden", "diesen", "diese", "letzten", "letzte") and nxt in WEEKDAYS and len(nxt) > 2:
             wd = WEEKDAYS[nxt]
             if k in ("letzten", "letzte"):
@@ -321,6 +355,10 @@ def parse_dates(atoms):
         elif k in WEEKDAYS and (len(k) > 2 or (i > 0 and keys[i - 1] in ("am", "bis", "ab", "seit", "vom"))):
             d = _wd(WEEKDAYS[k])
             val = ("day", d, d)
+            # On a Monday, "für Montag" / "auf Montag" can mean today OR next Monday (+7d)
+            if d == TODAY and i > 0 and keys[i - 1] in ("fur", "auf", "zum"):
+                d2 = TODAY + dt.timedelta(days=7)
+                alt_val = ("day", d2, d2)
         elif k in ("diesen", "dieser", "nachsten", "nachster", "letzten", "letzter") and nxt == "monat":
             if k.startswith("n"):
                 y, m = (TODAY.year + (TODAY.month == 12), TODAY.month % 12 + 1)
@@ -388,6 +426,23 @@ def parse_dates(atoms):
                 date["dval"] = ("range", first["dval"][1], val[2])
                 date["mod"] = None
                 date["raw"] = first["raw"] + " bis " + date["raw"]
+            # "heute und morgen" / "Montag und Dienstag" -> merged inclusive range
+            elif mod is None and len(out) >= 2 and out[-1].get("kind") == "word" and out[-1]["key"] == "und" and \
+                    out[-2].get("kind") == "date" and out[-2]["dval"][0] == "day" and val[0] == "day":
+                d1, d2 = out[-2]["dval"][1], val[1]
+                if 0 < (d2 - d1).days <= 2:
+                    first = out[-2]
+                    del out[-2:]
+                    date["dval"] = ("range", d1, d2)
+                    date["mod"] = first.get("mod")
+                    date["raw"] = first["raw"] + " und " + date["raw"]
+            # "nicht morgen sondern am Donnerstag" -> contrastive repair (keep second date only)
+            elif len(out) >= 2 and out[-1].get("kind") == "word" and out[-1]["key"] == "sondern" and \
+                    out[-2].get("kind") == "date":
+                del out[-2:]
+                if out and out[-1].get("kind") == "word" and out[-1]["key"] == "nicht":
+                    out.pop()
+                date["repaired"] = True
             out.append(date)
             i += span
             continue
@@ -404,10 +459,14 @@ def date_filter(field, date):
             return {"field": field, "op": "between", "value": {"from": _iso(a), "to": _iso(TODAY)}}
         return {"field": field, "op": "gte", "value": _iso(a)}
     if mod == "bis" and kind == "day":
+        if field in ("license_expiry", "code95_expiry"):
+            return {"field": field, "op": "lte", "value": _iso(a)}
         if a >= TODAY:
             return {"field": field, "op": "between", "value": {"from": _iso(TODAY), "to": _iso(a)}}
         return {"field": field, "op": "lte", "value": _iso(a)}
     if mod == "vor":
+        if field == "next_service" and a >= TODAY:
+            return {"field": field, "op": "between", "value": {"from": _iso(TODAY), "to": _iso(a)}}
         return {"field": field, "op": "lt", "value": _iso(a)}
     if mod == "nach":
         return {"field": field, "op": "gt", "value": _iso(b)}
@@ -436,9 +495,23 @@ def _exists(ent, i):
         (ent == "customer" and any(c["id"] == i for c in L.CUSTOMERS))
 
 
+_DIALECT_MAP = {
+    "fer": "fur", "uff": "auf", "mol": "mal", "gugg": "guck", "em": "dem",
+}
+
+
 def build_atoms(text):
+    text = V.normalize_spoken(text)
     text = text.replace("€", " euro ").replace("→", " an ").replace("->", " an ").replace("=>", " an ")
     toks = tokenize(text)
+    for idx_t, t in enumerate(toks):
+        if t["kind"] == "word":
+            if t["key"] in _DIALECT_MAP:
+                t["orig_key"] = t["key"]
+                t["key"] = _DIALECT_MAP[t["key"]]
+            elif t["key"] == "e" and idx_t + 1 < len(toks) and toks[idx_t + 1]["key"] in ("neu", "neue", "neuen", "neuer", "neues"):
+                t["orig_key"] = t["key"]
+                t["key"] = "eine"
     toks = correct_typos(toks)
     toks = [t for t in toks if not (t["kind"] == "word" and t["key"] in ("?", "!"))]
     toks = parse_dates(toks)
@@ -476,6 +549,12 @@ def build_atoms(text):
             atoms.append({"cats": {"num": v}, "raw": t["raw"], "key": t["key"]})
             i += 1
             continue
+        # single-letter German plate area code directly after a place preposition ("ab M", "nach B")
+        if t["kind"] == "word" and len(t["key"]) == 1 and t["key"] in L.SINGLE_PLATE and atoms and \
+                atoms[-1]["key"] in PREPS_DEST | PREPS_ORIG | PREPS_VIA:
+            atoms.append({"cats": {"place": L.SINGLE_PLATE[t["key"]]}, "raw": t["raw"], "key": t["key"], "first_raw": t["raw"]})
+            i += 1
+            continue
         # word: longest phrase match
         best = None
         for L_ in range(min(MAXN, n - i), 0, -1):
@@ -483,6 +562,11 @@ def build_atoms(text):
             if any(s["kind"] not in ("word",) for s in seq):
                 continue
             k = tuple(s["key"] for s in seq)
+            # Never match "nicht über" as numeric <= when followed by a place ("nicht über Köln")
+            if k == ("nicht", "uber") and i + 2 < n:
+                nxt_k = toks[i + 2]["key"]
+                if (nxt_k,) in PHRASES and any(c in ("place", "ambplace") for c, _ in PHRASES[(nxt_k,)]):
+                    continue
             if k in PHRASES:
                 best = (L_, PHRASES[k])
                 break
@@ -511,9 +595,8 @@ def build_atoms(text):
             continue
         cats = analyse_word(t)
         if cats.get("compound"):
-            pre = {c: v for c, v in cats.items() if c in ("place", "flag")}
-            atoms.append({"cats": pre, "raw": t["raw"], "key": cats["prekey"], "first_raw": t["raw"]})
-            atoms.append({"cats": {"ent": cats["ent"]}, "raw": t["raw"], "key": cats["entkey"], "first_raw": t["raw"]})
+            for part_cat, part_key in cats["parts"]:
+                atoms.append({"cats": part_cat, "raw": t["raw"], "key": part_key, "first_raw": t["raw"]})
         else:
             atoms.append({"cats": cats, "raw": t["raw"], "key": t["key"], "first_raw": t["raw"]})
         i += 1
@@ -525,7 +608,9 @@ def build_atoms(text):
 KNOWN = set(w for k in PHRASES for w in k) | set(WEEKDAYS) | set(MONTHS) | set(NUMWORDS) | QEXTRA | UNDO_EXTRA | \
     TASK_ADD_CUES | TASK_REMOVE_CUES | UPDATE_VERBS | STOP_WORDS | PICKUP_WORDS | DELIVERY_WORDS | DELIV_CUES | \
     set(VTYPES) | LIC_CUES | SORT_VERBS | {"heute", "morgen", "ubermorgen", "gestern", "vorgestern", "woche",
-                                           "wochenende", "monat", "zwischen", "kalenderwoche", "ende", "anfang"} | \
+                                           "wochenende", "monat", "monats", "zwischen", "kalenderwoche", "ende",
+                                           "anfang", "rest", "jahresende", "service", "tuv", "ablauft", "lauft",
+                                           "tag", "tage", "tagen", "hinten", "vorne", "spater", "fruher"} | \
     set(L.NUM_FIELDS)
 # common verbs that must never be "corrected" into a status word (laufen -> laufend, gefahren -> gefahrene)
 NEUTRAL = {"laufen", "lauft", "gelaufen", "gefahren", "fahren", "fahrt", "fahre", "kommen", "gekommen", "gegangen",
@@ -549,11 +634,29 @@ def _stem(w):
 
 def correct_typos(toks):
     """Replace an unknown word by the one known word within its edit budget (unique best match only)."""
-    for t in toks:
+    for idx_t, t in enumerate(toks):
         k = t["key"]
         if t["kind"] != "word" or k in KNOWN or not k.isalpha() or len(k) < 4:
             continue
-        me = 1 if len(k) < 9 else 2
+        # "wie vile" -> "wie viele" (context-safe 4-letter typo)
+        if k == "vile" and idx_t > 0 and toks[idx_t - 1]["key"] == "wie":
+            t["orig_key"] = k
+            t["key"] = "viele"
+            t["fuzzy"] = True
+            continue
+        # Don't fuzzy-corrupt valid compound words ("gefahrgutsedungen", "freitagstour")
+        if any(k.endswith(ew) and len(k) > len(ew) + 2 for ew in L.ENTITY_WORDS if len(ew) >= 4):
+            continue
+        raw_low = t["raw"].lower()
+        # Check single-edit transposition on raw lowercase before ue->u folding distorts diphthongs ("lafuenden" -> "laufenden")
+        if raw_low != k and raw_low.isalpha() and len(raw_low) >= 6:
+            raw_hits = [w for w in KNOWN_BY_LEN.get(len(raw_low), ()) if damerau(raw_low, w, 1) == 1]
+            if len(raw_hits) == 1:
+                t["orig_key"] = k
+                t["key"] = raw_hits[0]
+                t["fuzzy"] = True
+                continue
+        me = 1 if len(k) < 8 else 2
         best_d, hits = me + 1, []
         for ln in range(len(k) - me, len(k) + me + 1):
             for w in KNOWN_BY_LEN.get(ln, ()):
@@ -569,9 +672,21 @@ def correct_typos(toks):
             reads = set(repr(sorted(map(repr, PHRASES.get((w,), [])))) for w in hits)
             if len(reads) == 1 and PHRASES.get((hits[0],)):
                 hits = [sorted(hits)[0]]
-            elif len({_stem(w) for w in hits}) == 1 and len({frozenset(c for c, _ in PHRASES.get((w,), [])) for w in hits}) == 1 \
-                    and PHRASES.get((hits[0],)):
-                hits = [sorted(hits, key=len)[0]]  # inflections of one word (abgeschlossen / abgeschlossene)
+            elif len({_stem(w) for w in hits}) == 1:
+                # Doubled-letter typo ("fahrerr" -> "fahrer") or inflections of one stem
+                if k[:-1] in hits:
+                    hits = [k[:-1]]
+                elif len({frozenset(c for c, _ in PHRASES.get((w,), [])) for w in hits}) == 1 and PHRASES.get((hits[0],)):
+                    hits = [sorted(hits, key=len)[0]]
+                elif all(dict(PHRASES.get((w,), [])).get("ent") for w in hits) and \
+                        len({dict(PHRASES.get((w,), [])).get("ent") for w in hits}) == 1:
+                    hits = [sorted(hits, key=len)[0]]
+                elif "stornieren" in hits and k.endswith("n"):
+                    hits = ["stornieren"]
+                elif len(hits) >= 2 and all(w.startswith(k[:4]) for w in hits) and any(
+                        dict(PHRASES.get((w,), [])).get("status") for w in hits) and \
+                        len({L.STATUS_F["transport"].get(w) for w in hits}) == 1:
+                    hits = [sorted(hits, key=len)[0]]
         if best_d > me or len(hits) != 1:
             continue
         w = hits[0]
@@ -586,9 +701,47 @@ def correct_typos(toks):
 _UNIT_RE = re.compile(r"^(\d+(?:[.,]\d+)?)(t|to|kg|km|pal|eur|tonnen|paletten)$")
 
 
+def _match_prefix_cats(pre):
+    """Interpret the left-hand modifier of a German compound ('adr', 'ce', 'haribo', 'freitags', 'hamburg', 'zimmermann-holz')."""
+    if not pre:
+        return None
+    if pre in LICENSES:
+        return {"lic": LICENSES[pre]}
+    # Weekday genitive stem: "freitags" -> freitag, "sonntags" -> sonntag
+    if pre in WEEKDAYS and len(pre) > 2:
+        d = _wd(WEEKDAYS[pre])
+        return {"date": {"kind": "date", "key": "<date>", "raw": pre, "dval": ("day", d, d), "mod": None, "idx": -1}}
+    if (pre,) in PHRASES:
+        rs = dict(PHRASES[(pre,)])
+        keep = {c: v for c, v in rs.items() if c in ("place", "flag", "custtok", "cust", "drvlast")}
+        if keep:
+            return keep
+    # Multi-word hyphenated customer prefix ("zimmermann-holz" -> "zimmermann holz")
+    if "-" in pre:
+        spaced = tuple(pre.split("-"))
+        if spaced in PHRASES:
+            rs = dict(PHRASES[spaced])
+            keep = {c: v for c, v in rs.items() if c in ("cust", "custtok", "place", "flag")}
+            if keep:
+                return keep
+        spaced_str = " ".join(spaced)
+        if spaced_str in L.CUST_FULL:
+            return {"cust": [L.CUST_FULL[spaced_str]]}
+    # Fugenelement -s / -en ("gefahrguts" -> "gefahrgut")
+    if pre.endswith("s") and len(pre) > 4 and (pre[:-1],) in PHRASES:
+        rs = dict(PHRASES[(pre[:-1],)])
+        keep = {c: v for c, v in rs.items() if c in ("place", "flag", "custtok", "cust", "drvlast")}
+        if keep:
+            return keep
+    return None
+
+
 def analyse_word(t):
     k = t["key"]
     cats = {}
+    if k in _COMPOUND_FLAG_ENT:
+        fl, ent = _COMPOUND_FLAG_ENT[k]
+        return {"compound": True, "parts": [({"flag": fl}, fl), ({"ent": ent}, ent)]}
     m = _UNIT_RE.match(k)
     if m:
         cats["numunit"] = (float(m.group(1).replace(",", ".")), m.group(2))
@@ -599,18 +752,23 @@ def analyse_word(t):
     if k.endswith(".") and k[:-1].isdigit():
         cats["ord"] = int(k[:-1])
         return cats
-    # compound: <place|flag>-<entity> or <place|flag><entity>
-    for ew, ent in L.ENTITY_WORDS.items():
-        if len(ew) >= 4 and k.endswith(ew) and len(k) > len(ew) + 2:
+    # Compound: <prefix>[-]<entity> (exact entity suffix first, then edit-1 fuzzy entity suffix >= 6 chars)
+    ent_items = sorted(L.ENTITY_WORDS.items(), key=lambda x: -len(x[0]))
+    for ew, ent in ent_items:
+        if len(ew) >= 4 and k.endswith(ew) and len(k) > len(ew) + 1:
             pre = k[:-len(ew)].rstrip("-")
-            if (pre,) in PHRASES:
-                rs = dict(PHRASES[(pre,)])
-                if "place" in rs or "flag" in rs:
-                    cats["ent"] = ent
-                    cats.update({c: v for c, v in rs.items() if c in ("place", "flag")})
-                    cats["compound"] = True
-                    cats["prekey"], cats["entkey"] = pre, ew
-                    return cats
+            pcats = _match_prefix_cats(pre)
+            if pcats:
+                return {"compound": True, "parts": [(pcats, pre), ({"ent": ent}, ew)]}
+    # Hyphenated compound with fuzzy right-hand entity or unhyphenated prefix + fuzzy entity ("gefahrgutsedungen")
+    for fl_w in sorted(list(L.FLAG_F.keys()) + list(L.PLACE_KEYS.keys()), key=len, reverse=True):
+        if len(fl_w) >= 5 and k.startswith(fl_w) and len(k) > len(fl_w) + 3:
+            suf = k[len(fl_w):].lstrip("-")
+            for ew, ent in ent_items:
+                if len(ew) >= 5 and damerau(suf, ew, 1) <= 1:
+                    pcats = _match_prefix_cats(fl_w)
+                    if pcats:
+                        return {"compound": True, "parts": [(pcats, fl_w), ({"ent": ent}, ew)]}
     # phonetic match on driver surnames
     if len(k) >= 4 and k.isalpha():
         code = koelner(k)
@@ -618,7 +776,7 @@ def analyse_word(t):
         if ids:
             cats["drvphon"] = ids
             cats["fuzzy"] = True
-        # genitive / plural of a name: "lehmanns", "beckers"
+        # genitive / plural of a name: "lehmanns", "beckers", "schneiders"
         if k.endswith("s") and k[:-1] in L.DRIVER_LAST:
             cats = {"drvlast": L.DRIVER_LAST[k[:-1]], "genitive": True}
     return cats
@@ -946,15 +1104,20 @@ def finish(ctx, plan, allowed=()):
 def entity_of_main(ctx):
     ents = []
     for i in ctx.has("ent"):
-        # "ohne Fahrer", "Fahrer X", "Kunde X" are not the main entity
-        nk = ctx.key(i + 1)
+        e = ctx.atoms[i]["cats"]["ent"]
         j, pk = ctx.prev_key(i)
-        if pk in ("ohne", "mit", "kein", "keinen", "keine") and ctx.atoms[i]["cats"]["ent"] in ("driver", "vehicle"):
+        if pk in ("ohne", "mit", "kein", "keinen", "keine") and e in ("driver", "vehicle"):
             continue
         if j is not None and "lic" in ctx.atoms[j]["cats"]:
             continue
-        if i + 1 < len(ctx.atoms) and is_person(ctx, i + 1) and ctx.atoms[i]["cats"]["ent"] in ("driver", "customer"):
+        if i + 1 < len(ctx.atoms) and is_person(ctx, i + 1) and e in ("driver", "customer"):
             continue
+        # Subordinate entity after "von"/"mit"/"auf" when another primary entity already appeared:
+        # "Sendungen von Tour 10012", "Touren mit Sendungen von Becker", "Tr. mit ADR Sdg.", "Touren mit CE-Fahrern und ADR-Ladung"
+        if ents and e in ("transport", "shipment", "driver", "vehicle"):
+            # check if preceded within 3 tokens by "mit", "von", "auf", "und"
+            if any(ctx.key(k) in ("mit", "von", "vom", "auf", "und") for k in range(max(0, i - 3), i)):
+                continue
         ents.append(i)
     return ents
 
@@ -983,11 +1146,73 @@ def build_query(ctx, ent, base_filters=None):
             ctx.use(i)
             ctx.use(j)
             add({"field": "transport.driver", "op": "is_null" if pk == "ohne" else "not_null"})
+        elif e2 in ("shipment", "driver") and ent == "transport":
+            # Subordinate noun in "Touren mit Sendungen von Becker" / "Tr. mit ADR Sdg." / "Touren mit CE-Fahrern und ADR-Ladung"
+            if any(ctx.key(k) in ("mit", "und") for k in range(max(0, i - 3), i)):
+                ctx.use(i)
+
+    # Transport ID filter on shipments or stops ("Sendungen von Tour 10012", "wieviele Stopps hat 10015")
+    if ent in ("shipment", "stop"):
+        tids = ref_ids(ctx, "transport")
+        if len(tids) == 1:
+            ti, _, tv = tids[0]
+            if _exists("transport", tv):
+                ctx.use(ti)
+                j, pk = ctx.prev_key(ti, skip=("nr", "nummer", "no", "nr.", "#"))
+                if j is not None and ctx.atoms[j]["cats"].get("ent") == "transport":
+                    ctx.use(j)
+                add({"field": "transport", "op": "eq", "value": tv})
+
+    # Stop type cues ("alle Ladestellen in Braunschweig", "Entladestellen")
+    if ent == "stop":
+        for i, a in enumerate(ctx.atoms):
+            if a["key"] in ("ladestelle", "ladestellen", "abholstelle", "beladestelle"):
+                a["used"] = True
+                add({"field": "type", "op": "eq", "value": "pickup"})
+            elif a["key"] in ("entladestelle", "entladestellen", "abladestelle", "abladestellen"):
+                a["used"] = True
+                add({"field": "type", "op": "eq", "value": "delivery"})
+
+    # Domain status macros:
+    # 1) "offene Aufträge" -> status in ["new", "confirmed", "in_progress"]
+    # 2) "noch nicht gefahren" -> status in ["draft", "planned"]
+    flat_keys = [a["key"] for a in ctx.atoms]
+    if ent == "order":
+        for i, a in enumerate(ctx.atoms):
+            if not a["used"] and a["key"] in ("offen", "offene", "offenen", "offener"):
+                a["used"] = True
+                add({"field": "status", "op": "in", "value": ["new", "confirmed", "in_progress"]})
+    if ent == "transport":
+        for i in range(len(ctx.atoms) - 2):
+            if flat_keys[i:i + 3] == ["noch", "nicht", "gefahren"] or (
+                i + 1 < len(ctx.atoms) and flat_keys[i:i + 2] == ["nicht", "gefahren"]
+            ):
+                span_end = i + 3 if flat_keys[i:i + 3] == ["noch", "nicht", "gefahren"] else i + 2
+                for k_ in range(i, span_end):
+                    ctx.use(k_)
+                add({"field": "status", "op": "in", "value": ["draft", "planned"]})
+        # "wie viele touren laufen grad" -> status=running (only if not auxiliary with vehicle/flag)
+        if not ctx.has("status") and not ctx.has("vtype") and not ctx.has("flag") and not ctx.has("place"):
+            for i, a in enumerate(ctx.atoms):
+                if not a["used"] and a["key"] in ("laufen", "lauft") and any(
+                    ctx.key(k_) in ("grad", "gerade", "aktuell", "jetzt", "momentan") for k_ in range(len(ctx.atoms))
+                ):
+                    a["used"] = True
+                    add({"field": "status", "op": "eq", "value": "running"})
+
+    # Passive/future delivery participle detection ("was wird heute zugestellt" / "die heute zugestellt werden")
+    passive_delivery = ent == "shipment" and any(
+        a["key"] in ("wird", "werden", "soll", "sollen", "muss", "mussen") for a in ctx.atoms
+    ) and any(
+        a["key"] in ("zugestellt", "geliefert", "ausgeliefert", "angeliefert", "abgeholt") for a in ctx.atoms
+    )
 
     # status words (one or more; joined by und/oder -> in)
     sts = []
     for i in ctx.has("status"):
         w = ctx.cat(i, "status")
+        if passive_delivery and w in ("zugestellt", "geliefert", "ausgeliefert", "angeliefert", "abgeholt"):
+            continue
         v = L.STATUS_F.get(ent, {}).get(w)
         if v is None:
             continue
@@ -1109,6 +1334,8 @@ def build_query(ctx, ent, base_filters=None):
             field = "home_base"
         elif ent == "customer":
             field = "city"
+        elif ent == "stop":
+            field = "place"
         else:
             raise Fail("place on entity without place")
         places.append((field, p, neg))
@@ -1139,36 +1366,80 @@ def build_query(ctx, ent, base_filters=None):
         if ctx.atoms[i]["used"] or not is_person(ctx, i):
             continue
         want = {"transport": ("driver", "customer"), "shipment": ("customer", "driver"), "order": ("customer",),
-                "driver": ("driver",), "customer": ("customer",), "vehicle": ()}[ent]
+                "driver": ("driver",), "customer": ("customer",), "vehicle": (), "stop": ()}[ent]
         if not want:
-            raise Fail("person on vehicle")
+            raise Fail("person on entity without person")
         j, pk = ctx.prev_key(i)
-        if pk in ("fur", "von", "bei", "mit", "an", "vom", "fuer"):
+        neg_p = False
+        if pk in ("ausser", "ausgenommen", "ohne", "nicht"):
             ctx.use(j)
-            if pk == "fur" and "customer" in want:
+            neg_p = True
+            j2, pk2 = ctx.prev_key(j)
+        elif pk in ("fur", "von", "bei", "mit", "an", "vom", "fuer", "zu"):
+            ctx.use(j)
+            if pk == "zu" and "customer" in want:
                 want = ("customer",)
+            # Note: "für" on a name that matches ONLY customer stays customer; if it matches BOTH driver and customer,
+            # keep customer only when unambiguous customer or clarify both!
+            if pk == "fur" and "customer" in want:
+                rs_all, _ = person_readings(ctx, i)
+                has_c = any(r == "customer" for r, _ in rs_all)
+                has_d = any(r == "driver" for r, _ in rs_all)
+                if has_c and not has_d:
+                    want = ("customer",)
+            if j is not None and j > 0 and ctx.atoms[j - 1]["key"] in ("nicht", "ausser", "ausgenommen") and not ctx.atoms[j - 1]["used"]:
+                ctx.use(j - 1)
+                neg_p = True
+        # "alle Fahrer außer Müller" -> last_name ne "Müller" (even if two drivers share last_name)
+        if neg_p and ent == "driver" and "drvlast" in ctx.atoms[i]["cats"]:
+            ctx.use(i)
+            lname = D.DRV[ctx.atoms[i]["cats"]["drvlast"][0]]["last_name"]
+            add({"field": "last_name", "op": "ne", "value": lname})
+            continue
         role, pid = resolve_person(ctx, i, want)
+        op_p = "ne" if neg_p else "eq"
         if ent == "transport":
-            add({"field": "driver" if role == "driver" else "shipment.customer", "op": "eq", "value": pid})
+            add({"field": "driver" if role == "driver" else "shipment.customer", "op": op_p, "value": pid})
         elif ent == "shipment":
-            add({"field": "customer" if role == "customer" else "transport.driver", "op": "eq", "value": pid})
+            add({"field": "customer" if role == "customer" else "transport.driver", "op": op_p, "value": pid})
         elif ent == "order":
-            add({"field": "customer", "op": "eq", "value": pid})
+            add({"field": "customer", "op": op_p, "value": pid})
         else:
-            add({"field": "id", "op": "eq", "value": pid})
+            add({"field": "id", "op": op_p, "value": pid})
 
     # dates
-    for i in ctx.has("date"):
+    date_idxs = ctx.has("date")
+    if len(date_idxs) > 1 and not base_filters:
+        # Don't silently drop a second distinct date in a fresh query
+        vals = {ctx.cat(di, "date")["dval"] for di in date_idxs}
+        if len(vals) > 1:
+            raise Fail("multiple distinct dates")
+    for i in date_idxs:
         d = ctx.cat(i, "date")
         if ent == "transport":
             field = "date"
         elif ent == "shipment":
-            field = "delivery_date" if any(a["key"] in DELIV_CUES or "zugestellt" in a["key"] for a in ctx.atoms) else "pickup_date"
+            field = "delivery_date" if (passive_delivery or any(a["key"] in DELIV_CUES or "zugestellt" in a["key"] for a in ctx.atoms)) else "pickup_date"
             for a in ctx.atoms:
-                if a["key"] in DELIV_CUES and not a["used"] and "status" not in a["cats"]:
+                if a["key"] in DELIV_CUES and not a["used"] and ("status" not in a["cats"] or passive_delivery):
                     a["used"] = True
         elif ent == "order":
             field = "order_date"
+        elif ent == "driver" and any(a["key"] in ("fuhrerschein", "lizenz", "schein", "ablauft", "ab") for a in ctx.atoms):
+            field = "license_expiry"
+            for a in ctx.atoms:
+                if a["key"] in ("fuhrerschein", "lizenz", "schein", "ablauft", "lauft", "ab", "wessen", "deren"):
+                    a["used"] = True
+        elif ent == "driver" and any("code" in a["key"] or "95" in a["key"] for a in ctx.atoms):
+            field = "code95_expiry"
+            for a in ctx.atoms:
+                if "code" in a["key"] or "95" in a["key"] or a["key"] in ("ablauft", "lauft", "ab", "wessen", "deren"):
+                    a["used"] = True
+        elif ent == "vehicle" and any(a["key"] in ("service", "wartung", "tuv", "hu", "inspektion") for a in ctx.atoms):
+            field = "next_service"
+            for a in ctx.atoms:
+                if a["key"] in ("service", "wartung", "tuv", "hu", "inspektion", "mussen", "muss"):
+                    a["used"] = True
         elif ent in ("driver", "vehicle") and d["dval"] == ("day", TODAY, TODAY) and not d["mod"] and any(
                 f["field"] == "status" for f in filters):
             ctx.use(i)
@@ -1251,7 +1522,7 @@ def build_query(ctx, ent, base_filters=None):
             continue
         ctx.use(i)
         found = False
-        for jj in range(max(0, i - 3), min(len(ctx.atoms), i + 4)):
+        for jj in range(max(0, i - 3), min(len(ctx.atoms), i + 6)):
             a = ctx.atoms[jj]
             if not a["used"] and "fieldnoun" in a["cats"]:
                 kind = a["cats"]["fieldnoun"]
@@ -1306,6 +1577,145 @@ def query_plan(ctx, intent, ent, base=None):
 # ---------------------------------------------------------------------------------------------------------------
 # intents
 
+def try_correction(ctx):
+    """Multi-turn slot repair: 'nicht Müller Klaus, Sabine', 'nee, doch lieber Fischer', 'nimm stattdessen den Köhler'."""
+    prev = ctx.context.get("prev") or []
+    if not prev:
+        return None
+    pplan = prev[-1].get("plan")
+    if not isinstance(pplan, dict):
+        return None
+    keys = [a["key"] for a in ctx.atoms]
+    is_corr = (
+        any(k in ("stattdessen", "lieber", "nee") for k in keys)
+        or (len(keys) >= 2 and keys[0] in ("nicht", "nein") and len(keys) <= 7)
+    )
+    if not is_corr:
+        return None
+    intent = pplan.get("intent")
+    # Driver slot repair on set_driver_status / assign_driver
+    if intent in ("set_driver_status", "assign_driver") and not ctx.has("dss") and not ctx.has("date"):
+        # Find the replacement person: prefer the last mentioned driver/first-name token (after comma / stattdessen / lieber)
+        persons = [i for i in range(len(ctx.atoms)) if is_person(ctx, i)]
+        if not persons:
+            return None
+        # For "nicht Müller Klaus, Sabine": last person token ("Sabine") combined with last name of prev driver!
+        last_i = persons[-1]
+        c = ctx.atoms[last_i]["cats"]
+        new_did = None
+        if "drvfirst" in c and "drvlast" not in c and pplan.get("driver") in D.DRV:
+            prev_lname = fold(D.DRV[pplan["driver"]]["last_name"])
+            cand = [did for did in c["drvfirst"] if fold(D.DRV[did]["last_name"]) == prev_lname]
+            if len(cand) == 1:
+                new_did = cand[0]
+        if new_did is None:
+            role, pid = resolve_person(ctx, last_i, ("driver",))
+            new_did = pid
+        if new_did and new_did != pplan.get("driver"):
+            for i in range(len(ctx.atoms)):
+                ctx.use(i)
+            out = dict(pplan)
+            out["driver"] = new_did
+            return out
+    return None
+
+
+def try_relational(ctx):
+    """Data-grounded relational hops & deictic subset selection across turns and open records (CH8)."""
+    keys = [a["key"] for a in ctx.atoms]
+    kset = set(keys)
+    sel = ctx.context.get("selected")
+    sel_ent = _ent_of_id(sel)
+    prev = ctx.context.get("prev") or []
+    pplan = prev[-1].get("plan") if prev else None
+
+    # 1) "welcher Auftrag gehört zu der Tour" (selected transport -> linked order)
+    if sel_ent == "transport" and any(ctx.cat(i, "ent") == "order" for i in ctx.has("ent")) and \
+            any(k in kset for k in ("gehort", "gehoert", "dazu", "zu")):
+        oids = D.order_of_transport(sel)
+        if len(oids) == 1:
+            for i in range(len(ctx.atoms)):
+                ctx.use(i)
+            return {"intent": "open", "entity": "order", "id": oids[0]}
+
+    # 2) "zeig die Touren dazu" (selected order -> order's transports)
+    if sel_ent == "order" and any(ctx.cat(i, "ent") == "transport" for i in ctx.has("ent")) and \
+            any(k in kset for k in ("dazu", "davon", "darin", "dafur")):
+        tids = D.transports_of_order(sel)
+        if tids:
+            for i in range(len(ctx.atoms)):
+                ctx.use(i)
+            return {"intent": "view", "entity": "transport",
+                    "filters": [{"field": "id", "op": "in", "value": tids}]}
+
+    # 3) "zeig mal deren Aufträge" (selected customer -> orders/shipments/transports for that customer)
+    if sel_ent == "customer" and any(k in kset for k in ("deren", "dessen", "seine", "ihre", "dazu")):
+        ents = [ctx.cat(i, "ent") for i in ctx.has("ent")]
+        if len(set(ents)) == 1 and ents[0] in ("order", "shipment", "transport"):
+            ent = ents[0]
+            fld = "shipment.customer" if ent == "transport" else "customer"
+            for i in range(len(ctx.atoms)):
+                ctx.use(i)
+            return {"intent": "view", "entity": ent, "filters": [{"field": fld, "op": "eq", "value": sel}]}
+
+    # 4) "den aus Bremen für die 10019" (previous vehicle list + place + transport -> assign_vehicle)
+    if pplan and pplan.get("intent") == "view" and pplan.get("entity") == "vehicle":
+        pls = [ctx.cat(i, "place") for i in ctx.has("place")]
+        tids = ref_ids(ctx, "transport")
+        if len(pls) == 1 and len(tids) == 1 and _exists("transport", tids[0][2]):
+            vids = D.run("vehicle", pplan.get("filters") or [])
+            matched = [v for v in vids if D.vehicle_city(v) == pls[0]]
+            if len(matched) == 1:
+                for i in range(len(ctx.atoms)):
+                    ctx.use(i)
+                return {"intent": "assign_vehicle", "transport": tids[0][2], "vehicle": matched[0]}
+
+    # 5) "die mit Gefahrgut öffnen" (previous list + attribute filter + open -> open single matching record)
+    if pplan and pplan.get("intent") == "view" and pplan.get("entity") in ("shipment", "transport", "vehicle", "driver", "order") \
+            and ctx.has("vopen") and not ctx.has("ent") and not ref_ids(ctx):
+        ent = pplan["entity"]
+        snap = [a["used"] for a in ctx.atoms]
+        try:
+            for i in ctx.has("vopen"):
+                ctx.use(i)
+            f2, _, _ = build_query(ctx, ent, pplan.get("filters"))
+            if f2 != (pplan.get("filters") or []):
+                ids = D.run(ent, f2)
+                if len(ids) == 1:
+                    return finish(ctx, {"intent": "open", "entity": ent, "id": ids[0]}, {"mit", "die", "der", "das", "den"})
+        except Fail:
+            pass
+        for a, u in zip(ctx.atoms, snap):
+            a["used"] = u
+
+    # 6) Elliptical week shift: "und nächste?" / "und letzte?" following a week-range query
+    if pplan and pplan.get("intent") in ("view", "count") and len(keys) <= 3 and \
+            any(k in ("nachste", "nachsten", "letzte", "letzten", "vorige", "kommende") for k in keys) and \
+            not ctx.has("date") and not ctx.has("ent") and not ctx.has("place"):
+        shift = 7 if any(k in ("nachste", "nachsten", "kommende") for k in keys) else -7
+        new_fs = []
+        changed = False
+        for f in (pplan.get("filters") or []):
+            f2 = dict(f)
+            if f.get("op") == "between" and isinstance(f.get("value"), dict):
+                try:
+                    d1 = dt.date.fromisoformat(f["value"]["from"]) + dt.timedelta(days=shift)
+                    d2 = dt.date.fromisoformat(f["value"]["to"]) + dt.timedelta(days=shift)
+                    f2["value"] = {"from": d1.isoformat(), "to": d2.isoformat()}
+                    changed = True
+                except ValueError:
+                    pass
+            new_fs.append(f2)
+        if changed:
+            for i in range(len(ctx.atoms)):
+                ctx.use(i)
+            out = dict(pplan)
+            out["filters"] = new_fs
+            return out
+
+    return None
+
+
 def interpret(atoms, context, choice):
     ctx = Ctx(atoms, context, choice)
     content = [a for a in atoms if not ("filler" in a["cats"] and len(a["cats"]) == 1)]
@@ -1317,6 +1727,18 @@ def interpret(atoms, context, choice):
         for i in ctx.has("undo"):
             ctx.use(i)
         return finish(ctx, {"intent": "undo"}, UNDO_EXTRA)
+
+    # multi-turn slot repair & relational hops (before generic handlers)
+    for fn in (try_correction, try_relational):
+        snap = [a["used"] for a in atoms]
+        try:
+            r = fn(ctx)
+        except Fail:
+            r = None
+        if r:
+            return r
+        for a, u in zip(atoms, snap):
+            a["used"] = u
 
     # open questions
     q = match_question(ctx)
@@ -1389,6 +1811,18 @@ def match_question(ctx):
                 hits.append((t, set(owner[s:s + n]), n))
                 break
     if not hits:
+        # "Fahrer für die 10034?" (question mark + driver word + transport id, no person named)
+        tids = ref_ids(ctx, "transport")
+        if tids and len(tids) == 1 and any(ctx.cat(i, "ent") == "driver" for i in ctx.has("ent")) and \
+                not any(is_person(ctx, i) for c in PERSON_CATS for i in ctx.has(c)) and \
+                any(a["key"] == "fur" for a in ctx.atoms) and not ctx.has("vunassign"):
+            ti, _, tv = tids[0]
+            if _exists("transport", tv):
+                ctx.use(ti)
+                for i in ctx.has("ent"):
+                    if ctx.cat(i, "ent") == "driver":
+                        ctx.use(i)
+                return finish(ctx, {"intent": "question", "type": "suggest_driver", "slots": {"transport": tv}}, QEXTRA)
         return None
     prio = {"replacement": 0, "delay_reason": 1, "eta": 2, "workload": 3, "capacity": 4, "suggest_driver": 5}
     t = min((prio[h[0]], -h[2]) for h in hits)
@@ -1467,11 +1901,23 @@ def match_question(ctx):
             if e in ("transport", "shipment"):
                 slots[e] = sel
             else:
-                raise Fail("eta without record")
+                # Try last_mentioned transport/shipment (e.g. "warum ist die zu spät?" after single delayed tour)
+                lm_t = last_mentioned(ctx, "transport")
+                lm_s = None if lm_t else last_mentioned(ctx, "shipment")
+                if lm_t:
+                    slots["transport"] = lm_t
+                elif lm_s:
+                    slots["shipment"] = lm_s
+                else:
+                    raise Fail("eta without record")
         else:
             raise Fail("several records")
         for i in ctx.has("flag"):
             if ctx.cat(i, "flag") == "delayed":
+                ctx.use(i)
+        # "ist die 10053 schon in Saarbrücken?" -> consume place mentioned on the transport
+        if t == "eta":
+            for i in ctx.has("place"):
                 ctx.use(i)
     elif t == "capacity":
         ds = ctx.has("date")
@@ -1486,7 +1932,7 @@ def match_question(ctx):
         for i in ctx.has("num") + ctx.has("numw"):
             ctx.use(i)
     plan = {"intent": "question", "type": t, "slots": slots}
-    return finish(ctx, plan, QEXTRA)
+    return finish(ctx, plan, QEXTRA | {"dauert", "rechtzeitig", "schon", "liste", "auf", "am", "besten", "jemand"})
 
 
 def try_driver_status(ctx):
@@ -1512,11 +1958,19 @@ def try_driver_status(ctx):
                     a["used"] = True
                     break
     st = set(ctx.cat(i, "dss") for i in dss)
-    if len(st) != 1:
+    # "auf frei" on a driver is ambiguous between 'off' and 'available'
+    if st == {"off"} and any(ctx.key(i) == "frei" and ctx.prev_key(i)[1] == "auf" for i in dss):
+        ch = ctx.choice.get("frei_amb")
+        if ch is None:
+            raise Ambiguous("frei_amb", ["off", "available"])
+        chosen_st = ["off", "available"][ch]
+    elif len(st) != 1:
         raise Fail("several statuses")
+    else:
+        chosen_st = st.pop()
     for i in dss:
         ctx.use(i)
-    plan = {"intent": "set_driver_status", "driver": drv, "status": st.pop()}
+    plan = {"intent": "set_driver_status", "driver": drv, "status": chosen_st}
     ds = ctx.has("date")
     if len(ds) == 2 and ctx.cat(ds[0], "date")["mod"] in ("ab", "von", "vom", None) and ctx.cat(ds[1], "date")["mod"] == "bis":
         plan["from"] = _iso(ctx.cat(ds[0], "date")["dval"][1])
@@ -1540,15 +1994,20 @@ def try_driver_status(ctx):
             plan["to"] = _iso(b)
         elif k == "range":
             plan["from"], plan["to"] = _iso(a), _iso(b)
-        else:
+        elif d["mod"] in ("ab", "seit"):
             plan["from"] = _iso(a)
+        else:
+            # Explicit single day without "ab"/"seit" ("heute krank", "morgen frei") -> from == to
+            plan["from"] = _iso(a)
+            plan["to"] = _iso(a)
     else:
         plan["from"] = _iso(TODAY)
     for i in ctx.has("status"):
         ctx.use(i)
     return finish(ctx, plan, {"ist", "sind", "wieder", "ab", "seit", "jetzt", "gemeldet", "hat", "sich", "melden",
                               "setz", "setze", "auf", "eintragen", "trag", "als", "status", "markieren", "markiere",
-                              "nicht", "verfugbar", "bis", "einschliesslich", "inklusive", "fur", "die", "woche"})
+                              "nicht", "verfugbar", "bis", "einschliesslich", "inklusive", "fur", "die", "woche",
+                              "ihn", "ihm", "ihr", "sie", "er", "den"})
 
 
 def try_cancel_delete(ctx):
@@ -1587,6 +2046,15 @@ def try_cancel_delete(ctx):
             v = sel
         elif len(set(ents)) == 1:
             e = ents[0]
+            v = describe(ctx, e)
+            if not v:
+                raise Fail("cancel without record")
+        elif "customer" in ents and len(set(ents) - {"customer"}) == 1 and any(a["key"] == "abgesagt" for a in ctx.atoms):
+            # "kunde hat abgesagt, tour nach würzburg am mittwoch canceln"
+            for i in ctx.has("ent"):
+                if ctx.cat(i, "ent") == "customer":
+                    ctx.use(i)
+            e = (set(ents) - {"customer"}).pop()
             v = describe(ctx, e)
             if not v:
                 raise Fail("cancel without record")
@@ -1667,25 +2135,32 @@ def try_assign(ctx):
                 not (has_driver_word and any(ctx.key(i) == "fur" for i in range(len(ctx.atoms)))) and \
                 not any(ctx.key(i) in ("andere", "andern", "wechsel", "wechsle", "tausche", "tauschen") for i in range(len(ctx.atoms))):
             return None
-        # the assignee: a person after "an"/"auf", before "fährt"/"übernimmt", else the last non-genitive person
+        # the assignee: a person after "an"/"auf"/"gegen", before "fährt"/"übernimmt"/"soll"/"bekommt", else the last non-genitive person
         cand = [i for i in persons if not ctx.cat(i, "genitive")]
         assignee = None
         for i in cand:
             j, pk = ctx.prev_key(i)
-            if pk in ("an", "auf", "mit", "fur") or ctx.key(i + 1) in ("fahrt", "ubernimmt", "soll", "macht", "faehrt"):
+            if pk in ("an", "auf", "mit", "fur", "gegen") or ctx.key(i + 1) in ("fahrt", "ubernimmt", "soll", "macht", "faehrt", "bekommt", "kriegt", "drauf"):
                 assignee = i
         if assignee is None and cand:
             assignee = cand[-1]
         did = None
         if assignee is not None and not drv_ids:
             # protect the other persons: resolve the assignee now
-            if assignee > 0 and "drvfirst" in ctx.atoms[assignee - 1]["cats"] and "drvlast" in ctx.atoms[assignee]["cats"]:
-                pass
             role, did = resolve_person(ctx, assignee, ("driver",))
             j, pk = ctx.prev_key(assignee)
-            if pk in ("an", "auf", "mit", "fur"):
+            if pk in ("an", "auf", "mit", "fur", "gegen"):
                 ctx.use(j)
         tid = take_id(ctx, "transport")
+        # "becker drauf" right after a single-row transport list
+        if not tid:
+            prev = ctx.context.get("prev") or []
+            if prev:
+                p = prev[-1].get("plan") or {}
+                if p.get("intent") == "view" and p.get("entity") == "transport":
+                    ids = D.run("transport", p.get("filters") or [])
+                    if len(ids) == 1:
+                        tid = ids[0]
         if not tid:
             return None
         # "statt X" names the current driver: consume it
@@ -1712,7 +2187,8 @@ def try_assign(ctx):
                       {"an", "auf", "mit", "fur", "als", "soll", "sollen", "fahren", "fahrt", "ubernehmen",
                        "ubernimmt", "kriegt", "bekommt", "bekommen", "machen", "macht", "nehmen", "nimm", "neuer",
                        "neue", "neu", "jetzt", "stattdessen", "der", "die", "den", "dem", "kann", "nehme", "zu", "ein",
-                       "andern", "wechseln", "tauschen", "ersetzen", "bitte", "ab", "drauf", "rauf"})
+                       "andern", "andere", "wechseln", "tauschen", "tausch", "gegen", "ersetzen", "bitte", "ab",
+                       "drauf", "rauf"})
     return None
 
 
@@ -1723,6 +2199,16 @@ def stop_of(ctx, tid, want_type=None):
     for i in ctx.has("ord"):
         o = ctx.cat(i, "ord")
         nk = ctx.key(i + 1)
+        # Ordinal + pickup/delivery noun ("an der zweiten Entladestelle" -> 2nd delivery stop)
+        if nk in PICKUP_WORDS or nk in DELIVERY_WORDS:
+            typ = "pickup" if nk in PICKUP_WORDS else "delivery"
+            typed_stops = [s["seq"] for s in stops if s["type"] == typ]
+            idx_s = len(typed_stops) - 1 if o == -1 else o - 1
+            if not (0 <= idx_s < len(typed_stops)):
+                raise Fail("no such typed stop")
+            ctx.use(i)
+            ctx.use(i + 1)
+            return typed_stops[idx_s]
         if nk in STOP_WORDS or any(ctx.key(i + d) in STOP_WORDS for d in (1, 2)):
             ctx.use(i)
             for d in (1, 2):
@@ -1740,13 +2226,27 @@ def stop_of(ctx, tid, want_type=None):
                 raise Fail("no such stop")
             a["used"] = ctx.atoms[i + 1]["used"] = True
             return seq
-    pl = [i for i in ctx.has("place") if not ctx.atoms[i]["used"]]
+    pl = [i for i in ctx.has("place") + ctx.has("ambplace") if not ctx.atoms[i]["used"]]
     if len(pl) == 1:
-        p = ctx.cat(pl[0], "place")
+        pi = pl[0]
+        if "ambplace" in ctx.atoms[pi]["cats"]:
+            ps = ctx.cat(pi, "ambplace")
+            seqs = [s["seq"] for s in stops if s["place"] in ps and (want_type is None or s["type"] == want_type)]
+            if len(seqs) > 1:
+                ch = ctx.choice.get(("stop_amb", pi))
+                if ch is None:
+                    raise Ambiguous(("stop_amb", pi), seqs)
+                ctx.use(pi)
+                return seqs[ch]
+            if len(seqs) == 1:
+                ctx.use(pi)
+                return seqs[0]
+            raise Fail("ambplace not on stop")
+        p = ctx.cat(pi, "place")
         seqs = [s["seq"] for s in stops if s["place"] == p and (want_type is None or s["type"] == want_type)]
         if len(seqs) == 1:
-            ctx.use(pl[0])
-            j, pk = ctx.prev_key(pl[0])
+            ctx.use(pi)
+            j, pk = ctx.prev_key(pi)
             if pk in ("in", "bei", "nach", "von", "aus", "im"):
                 ctx.use(j)
             for i, a in enumerate(ctx.atoms):
@@ -1803,21 +2303,56 @@ def try_task(ctx):
 
 def try_action(ctx):
     acts = ctx.has("action")
+    keys = [a["key"] for a in ctx.atoms]
+    start_cue = any(k in ("begonnen", "angefangen", "startet", "beginnt", "gestartet") for k in keys)
     if not acts:
-        return None
+        if start_cue:
+            if any(k in ("entladen", "entladung") for k in keys):
+                inferred = "unloading_start"
+            elif any(k in ("beladen", "beladung") for k in keys):
+                inferred = "loading_start"
+            else:
+                return None
+            for i, a in enumerate(ctx.atoms):
+                if a["key"] in ("entladen", "entladung", "beladen", "beladung", "begonnen", "angefangen", "startet", "beginnt"):
+                    ctx.use(i)
+            action = inferred
+        else:
+            return None
+    else:
+        a = set(ctx.cat(i, "action") for i in acts)
+        if len(a) != 1:
+            raise Fail("several actions")
+        for i in acts:
+            ctx.use(i)
+        action = a.pop()
+        if start_cue:
+            if action == "unloading_end":
+                action = "unloading_start"
+            elif action == "loading_end":
+                action = "loading_start"
+            for i, at in enumerate(ctx.atoms):
+                if at["key"] in ("begonnen", "angefangen", "startet", "beginnt"):
+                    ctx.use(i)
     ids = [x for x in ref_ids(ctx, "transport")]
     sel = ctx.context.get("selected")
-    if not ids and _ent_of_id(sel) != "transport":
-        return None
-    tid = take_id(ctx, "transport")
+    tid = None
+    if ids or _ent_of_id(sel) == "transport":
+        tid = take_id(ctx, "transport")
+    else:
+        # Data-grounded driver + place resolution: "Herrmann ist in Saarbrücken angekommen", "Abfahrt in Bonn für die Tour von Schäfer melden"
+        persons = [i for c in ("drvlast", "drvfirst") for i in ctx.has(c) if is_person(ctx, i)]
+        pls = [ctx.cat(i, "place") for i in ctx.has("place")]
+        if persons:
+            role, did = resolve_person(ctx, persons[0], ("driver",))
+            cands = D.driver_transports_at_place(did, pls[0] if pls else None, active_only=True)
+            if len(cands) == 1:
+                tid = cands[0]
+                for i in ctx.has("ent"):
+                    if ctx.cat(i, "ent") == "transport":
+                        ctx.use(i)
     if not tid:
         return None
-    a = set(ctx.cat(i, "action") for i in acts)
-    if len(a) != 1:
-        raise Fail("several actions")
-    for i in acts:
-        ctx.use(i)
-    action = a.pop()
     want = "pickup" if action.startswith("loading") else ("delivery" if action.startswith("unloading") else None)
     seq = stop_of(ctx, tid, want)
     if seq is None:
@@ -1829,7 +2364,7 @@ def try_action(ctx):
                   {"ist", "sind", "hat", "haben", "gerade", "eben", "jetzt", "der", "die", "das", "fahrer", "dort",
                    "an", "am", "beim", "stopp", "erfassen", "erfasse", "melden", "melde", "buchen", "buche",
                    "eintragen", "trag", "ein", "fertig", "mit", "dem", "worden", "wurde", "lkw", "ware", "angekommen",
-                   "vor", "ort", "status", "setzen", "setz", "auf"})
+                   "vor", "ort", "status", "setzen", "setz", "auf", "abfahrt", "ankunft", "begonnen", "angefangen"})
 
 
 UPD_ALLOWED = {"auf", "den", "die", "das", "der", "zum", "am", "nach", "bitte", "um", "ist", "sind", "jetzt", "als",
@@ -1837,7 +2372,8 @@ UPD_ALLOWED = {"auf", "den", "die", "das", "der", "zum", "am", "nach", "bitte", 
                "wiegt", "wiegen", "hat", "haben", "mit", "statt", "eigentlich", "nur", "noch", "setzen", "setze",
                "setz", "andern", "andere", "korrigieren", "korrigiere", "eintragen", "trag", "ein", "fur", "wieder",
                "liefertermin", "lieferdatum", "abholdatum", "ladetermin", "ladedatum", "verschoben", "werden",
-               "wird", "muss", "soll", "markieren", "markiere", "auftragswert", "betrag", "legen", "leg", "lege"}
+               "wird", "muss", "soll", "markieren", "markiere", "auftragswert", "betrag", "legen", "leg", "lege",
+               "fahren"}
 
 
 def try_update(ctx):
@@ -1872,7 +2408,33 @@ def try_update(ctx):
             return finish(ctx, {"intent": "update", "entity": "vehicle", "id": vid, "set": {"status": vals.pop()}},
                           UPD_ALLOWED | {"in", "fit", "kommt", "geht", "muss", "zur", "wartung", "werkstatt"})
         return None
-    if not (ds or sts or flags or nums):
+    # Relative date shift: "verschieb die 10019 um zwei Tage nach hinten" / "einen Tag vorziehen"
+    shift_days = None
+    for i_s, a_s in enumerate(ctx.atoms):
+        if a_s["used"]:
+            continue
+        if a_s["key"] in ("tag", "tage", "tagen") and i_s > 0:
+            prev_a = ctx.atoms[i_s - 1]
+            nv = prev_a["cats"].get("num", prev_a["cats"].get("numw"))
+            if nv is not None and nv == int(nv) and 1 <= int(nv) <= 30:
+                after_keys = [ctx.key(k_) for k_ in range(i_s + 1, min(len(ctx.atoms), i_s + 4))]
+                all_keys_s = [a["key"] for a in ctx.atoms]
+                if any(k_ in ("hinten", "spater", "spaeter") for k_ in after_keys):
+                    shift_days = int(nv)
+                elif any(k_ in ("vorne", "fruher", "frueher", "vor", "vorziehen", "zieh", "ziehe") for k_ in after_keys + all_keys_s):
+                    shift_days = -int(nv)
+                elif any(k_ in ("verschieb", "verschiebe", "verschieben", "schieb", "schiebe") for k_ in all_keys_s):
+                    shift_days = int(nv)
+                if shift_days is not None:
+                    prev_a["used"] = a_s["used"] = True
+                    if i_s - 2 >= 0 and ctx.atoms[i_s - 2]["key"] == "um":
+                        ctx.atoms[i_s - 2]["used"] = True
+                    for k_ in range(i_s + 1, min(len(ctx.atoms), i_s + 4)):
+                        if ctx.key(k_) in ("nach", "hinten", "vorne", "spater", "fruher", "vor"):
+                            ctx.atoms[k_]["used"] = True
+                    break
+
+    if not (ds or sts or flags or nums or shift_days is not None):
         return None
     st = {}
     # target date first (it may follow "auf"), so a description can use the other atoms
@@ -1917,6 +2479,14 @@ def try_update(ctx):
             e, v = _ent_of_id(sel), sel
         else:
             raise Fail("update without record")
+    if shift_days is not None and target is None:
+        field = {"transport": "date", "shipment": "pickup_date", "order": "order_date"}[e]
+        rec = {"transport": L.TRANSPORTS, "shipment": L.SHIPMENTS, "order": L.ORDERS}[e].get(v)
+        if rec and rec.get(field):
+            cur_d = dt.date.fromisoformat(rec[field])
+            st[field] = _iso(cur_d + dt.timedelta(days=shift_days))
+        else:
+            raise Fail("cannot shift missing date")
     if target is not None:
         d = ctx.cat(target, "date")
         field = {"transport": "date", "shipment": "pickup_date", "order": "order_date"}[e]
@@ -1985,6 +2555,14 @@ def try_update(ctx):
 
 def try_nav(ctx):
     ns = ctx.has("nav")
+    if len(ns) > 1:
+        # "geh bitte zurück zum dashboard" -> prefer concrete screen over 'back'
+        non_back = [i for i in ns if ctx.cat(i, "nav") != "back"]
+        if len(non_back) == 1:
+            for i in ns:
+                if i != non_back[0]:
+                    ctx.use(i)
+            ns = non_back
     if len(ns) != 1:
         return None
     if ref_ids(ctx) or ctx.has("status") or ctx.has("place") or ctx.has("date"):
@@ -1993,7 +2571,7 @@ def try_nav(ctx):
     ctx.use(i)
     t = ctx.cat(i, "nav")
     try:
-        return finish(ctx, {"intent": "navigate", "target": t}, NAV_VERBS)
+        return finish(ctx, {"intent": "navigate", "target": t}, NAV_VERBS | {"zuruck", "back"})
     except Fail:
         return None
 
@@ -2004,7 +2582,8 @@ def try_create(ctx):
         return None
     i = ents[0]
     ent = ctx.cat(i, "ent")
-    if ctx.atoms[i]["key"] in L.PLURAL_HINT:
+    # "kunden" is also singular accusative in German ("Kunden Spedition Nord anlegen")
+    if ctx.atoms[i]["key"] in L.PLURAL_HINT and ctx.atoms[i]["key"] != "kunden":
         return None
     ctx.use(i)
     for j in ctx.has("vcreate"):
@@ -2023,10 +2602,69 @@ def try_create(ctx):
             jj = j
         else:
             raise Fail("place without direction in create")
+        if ent == "customer" and pk in ("aus", "in"):
+            ctx.use(jj)
+            fields["city"] = resolve_place(ctx, j)
+            continue
         if ent not in ("transport", "shipment"):
             raise Fail("place on create")
         ctx.use(jj)
         fields[f] = resolve_place(ctx, j)
+    # vehicle plate / id on transport create ("neue fahrt nach dortmund mit DO-DK 211")
+    if ent == "transport":
+        for j in ctx.has("plate"):
+            vid = ctx.cat(j, "plate")
+            if vid:
+                ctx.use(j)
+                fields["vehicle"] = vid
+    # flags on shipment create ("neue adr-sendung für basf ab leipzig")
+    if ent == "shipment":
+        for j in ctx.has("flag"):
+            fl = ctx.cat(j, "flag")
+            if fl in ("adr", "reefer"):
+                ctx.use(j)
+                fields[fl] = True
+    # numeric fields on create ("auftrag für würth über 4500 euro erfassen")
+    for j in sorted(ctx.has("num") + ctx.has("numunit")):
+        a = ctx.atoms[j]
+        if a["used"]:
+            continue
+        if "numunit" in a["cats"]:
+            v_, u = a["cats"]["numunit"]
+            uk = {"t": "t", "to": "t", "tonnen": "t", "kg": "kg", "km": "km", "pal": "paletten",
+                  "paletten": "paletten", "eur": "euro"}[u]
+            ui = None
+        else:
+            v_ = a["cats"]["num"]
+            ui = j + 1 if j + 1 < len(ctx.atoms) else None
+            uk = ctx.key(ui) if ui is not None else None
+            if uk not in L.NUM_FIELDS:
+                continue
+        fld, scale = L.NUM_FIELDS[uk]
+        real = {"order": {"value_eur": "value_eur"}, "shipment": {"weight_kg": "weight_kg", "pallets": "pallets"},
+                "transport": {"distance_km": "distance_km"}}.get(ent, {}).get(fld)
+        if real:
+            ctx.use(j)
+            if ui is not None:
+                ctx.use(ui)
+            jj, pk = ctx.prev_key(j)
+            if pk in ("uber", "mit", "fur", "von"):
+                ctx.use(jj)
+            val = v_ * scale
+            fields[real] = int(val) if val == int(val) else val
+    # free-text customer name on create customer ("kunden spedition nord aus kiel anlegen")
+    if ent == "customer" and "name" not in fields:
+        name_toks = []
+        for j in range(i + 1, len(ctx.atoms)):
+            a = ctx.atoms[j]
+            if a["used"] or a["key"] in ("aus", "in", "anlegen", "erstellen", "erfassen", "neu", "bitte"):
+                break
+            if "place" in a["cats"] or "vcreate" in a["cats"]:
+                break
+            name_toks.append(a["raw"])
+            ctx.use(j)
+        if name_toks:
+            fields["name"] = " ".join(w[:1].upper() + w[1:] if w.islower() else w for w in name_toks)
     ps = take_persons(ctx, ("customer",) if ent in ("order", "shipment") else ("driver", "customer"))
     for (j, (role, pid)) in ps:
         if role == "customer":
@@ -2049,27 +2687,58 @@ def try_create(ctx):
         fields[f] = _iso(d["dval"][1])
     return finish(ctx, {"intent": "create", "entity": ent, "fields": fields},
                   {"fur", "mit", "an", "einen", "eine", "ein", "neuen", "neue", "neuer", "neues", "formular",
-                   "maske", "anlegen", "erstellen", "bitte", "kunden", "kunde", "neu"})
+                   "maske", "anlegen", "erstellen", "bitte", "kunden", "kunde", "neu", "mach", "auf", "uber"})
 
 
 def try_open(ctx):
     ids = [x for x in ref_ids(ctx)]
     opener = ctx.has("vopen")
+    viewer = ctx.has("vview")
+    # "zeig mir Neumann" / "zeig mir den Fahrer Neumann" (singular person + view verb, no other filters/plural entity)
+    if not ids and (opener or viewer) and not ctx.has("plate") and not ctx.has("date") and not ctx.has("status") and not ctx.has("place"):
+        ents = set(ctx.cat(i, "ent") for i in ctx.has("ent"))
+        has_plural = any(ctx.atoms[i]["key"] in L.PLURAL_HINT for i in ctx.has("ent"))
+        persons = [i for c in PERSON_CATS for i in ctx.has(c) if is_person(ctx, i)]
+        if persons and len(set(persons)) == 1 and ents <= {"driver", "customer"} and not has_plural:
+            snap = [a["used"] for a in ctx.atoms]
+            try:
+                want = tuple(ents) if ents else ("driver", "customer")
+                role, pid = resolve_person(ctx, persons[0], want)
+                for i in ctx.has("ent"):
+                    ctx.use(i)
+                for i in opener + viewer:
+                    ctx.use(i)
+                return finish(ctx, {"intent": "open", "entity": role, "id": pid},
+                              {"details", "detail", "zu", "von", "info", "infos", "akte", "datensatz", "mal", "auf",
+                               "detailansicht", "profil", "stammdaten"})
+            except Fail:
+                for a, u in zip(ctx.atoms, snap):
+                    a["used"] = u
     if not ids and opener and not ctx.has("plate"):
         ents = set(ctx.cat(i, "ent") for i in ctx.has("ent"))
         persons = [i for c in PERSON_CATS for i in ctx.has(c) if is_person(ctx, i)]
         snap = [a["used"] for a in ctx.atoms]
         try:
-            if persons and len(set(persons)) == 1 and ents <= {"driver", "customer"}:
-                want = tuple(ents) if ents else ("driver", "customer")
-                role, pid = resolve_person(ctx, persons[0], want)
-                for i in ctx.has("ent"):
-                    ctx.use(i)
+            # "öffne den tankwagen" (vehicle type without explicit 'fahrzeug' noun)
+            if not ents and ctx.has("vtype"):
                 for i in opener:
                     ctx.use(i)
-                return finish(ctx, {"intent": "open", "entity": role, "id": pid},
-                              {"details", "detail", "zu", "von", "info", "infos", "akte", "datensatz", "mal", "auf",
-                               "detailansicht", "profil", "stammdaten"})
+                f2, _, _ = build_query(ctx, "vehicle")
+                if f2:
+                    vids = D.run("vehicle", f2)
+                    if len(vids) == 1:
+                        return finish(ctx, {"intent": "open", "entity": "vehicle", "id": vids[0]},
+                                      {"details", "detail", "zu", "von", "mal", "auf", "detailansicht"})
+            # "was fährt kaya morgen, öffnen" (driver + date -> single transport)
+            if not ents and persons and ctx.has("date"):
+                for i in opener:
+                    ctx.use(i)
+                f2, _, _ = build_query(ctx, "transport")
+                if f2:
+                    tids = D.run("transport", f2)
+                    if len(tids) == 1:
+                        return finish(ctx, {"intent": "open", "entity": "transport", "id": tids[0]},
+                                      {"was", "fahrt", "fahren", "details", "detail", "zu", "von", "mal", "auf"})
             if len(ents) == 1:
                 e = ents.pop()
                 if e in ("transport", "shipment", "order", "vehicle", "driver"):
@@ -2150,6 +2819,12 @@ def try_query(ctx):
         follow = any(a["key"] in ("davon", "darunter", "denen", "dieser", "diesen") for a in ctx.atoms)
         if vt and not pplan:
             ent = "vehicle"
+        elif any(a["key"] in ("fuhrerschein", "code95") for a in ctx.atoms) and any(a["key"] in ("wessen", "ablauft", "lauft") for a in ctx.atoms):
+            ent = "driver"
+        elif any(a["key"] in ("wird", "werden") for a in ctx.atoms) and any(a["key"] in ("zugestellt", "geliefert", "ausgeliefert") for a in ctx.atoms):
+            ent = "shipment"
+        elif any(a["cats"].get("flag") == "delayed" for a in ctx.atoms) and not pplan:
+            ent = "transport"
         elif follow and pplan and pplan.get("intent") in ("view", "count"):
             ent = pplan["entity"]
             base = pplan
@@ -2184,8 +2859,8 @@ def try_query(ctx):
         raise Fail("follow-up changed nothing")
     return finish(ctx, plan, {"aber", "liegen", "liegt", "darunter", "denen", "von", "davon", "nur", "auch", "noch", "dazu", "stattdessen", "und", "was", "ist", "mit",
                               "gibt", "es", "an", "da", "sind", "die", "welche", "haben", "wir", "fahren", "gehen",
-                              "geht", "kommen", "laufen" if False else "_", "alle", "liste", "zeigen", "suchen",
-                              "zahlen", "bitte", "sortiert", "nach", "insgesamt", "gesamt", "total", "heute" if False else "_"})
+                              "geht", "kommen", "laufen", "raus", "alle", "liste", "zeigen", "suchen",
+                              "zahlen", "bitte", "sortiert", "nach", "insgesamt", "gesamt", "total", "kurze", "kleine"})
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -2193,6 +2868,10 @@ def try_query(ctx):
 def recognize(utterance, context=None):
     """Return {"status": "exec"|"clarify"|"unknown", "plan"?, "options"?, "reason"?}."""
     base = build_atoms(utterance)
+    # Positive OOS check: immediately defer out-of-scope requests (never execute or guess)
+    is_oos, oos_cat = S.detect_oos(utterance, base)
+    if is_oos:
+        return {"status": "unknown", "reason": oos_cat, "oos": True}
     variants = [base]
     for k, a in enumerate(base):
         d = a["cats"].get("date")
@@ -2214,7 +2893,13 @@ def recognize(utterance, context=None):
     reasons = [r for r in reasons if r != "confirm"]
     if len(variants) > 1 and not plans:
         return {"status": "unknown", "reason": "; ".join(sorted(set(reasons)))[:200]}
-    return _decide(plans, reasons, amb_found or len(variants) > 1, confirm)
+    res = _decide(plans, reasons, amb_found or len(variants) > 1, confirm)
+    # Deterministic post-parse safety gate before local auto-execution
+    if res["status"] == "exec":
+        ok, why = S.verify_local_plan(utterance, base, context, res["plan"])
+        if not ok:
+            return {"status": "unknown", "reason": f"safety_gate:{why}"}
+    return res
 
 
 def _explore(atoms0, context, plans, reasons, _f):

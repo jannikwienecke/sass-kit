@@ -4,8 +4,45 @@ from . import lexicon as L
 DRV = {d["id"]: d for d in L.DRIVERS}
 VEH = {v["id"]: v for v in L.VEHICLES}
 CUS = {c["id"]: c for c in L.CUSTOMERS}
+STOPS = [
+    {"id": f"{t['id']}#{s['seq']}", "transport": t["id"], "seq": s["seq"], "type": s["type"],
+     "place": s["place"], "actions": s["actions"], "tasks": s["tasks"]}
+    for t in L.TRANSPORTS.values() for s in t["stops"]
+]
 TABLE = {"transport": list(L.TRANSPORTS.values()), "shipment": list(L.SHIPMENTS.values()),
-         "order": list(L.ORDERS.values()), "driver": L.DRIVERS, "vehicle": L.VEHICLES, "customer": L.CUSTOMERS}
+         "order": list(L.ORDERS.values()), "driver": L.DRIVERS, "vehicle": L.VEHICLES,
+         "customer": L.CUSTOMERS, "stop": STOPS}
+
+PLATE_PREFIX_CITY = {"HH": "Hamburg", "HB": "Bremen", "H": "Hannover", "DO": "Dortmund", "L": "Leipzig"}
+
+
+def order_of_transport(tid):
+    return [oid for oid, o in L.ORDERS.items() if tid in (o.get("transports") or [])]
+
+
+def transports_of_order(oid):
+    o = L.ORDERS.get(oid)
+    return list(o.get("transports") or []) if o else []
+
+
+def vehicle_city(vid):
+    v = VEH.get(vid)
+    if not v:
+        return None
+    pref = v["plate"].split("-")[0].upper()
+    return PLATE_PREFIX_CITY.get(pref)
+
+
+def driver_transports_at_place(did, place=None, active_only=True):
+    out = []
+    for tid, t in L.TRANSPORTS.items():
+        if t.get("driver") != did:
+            continue
+        if active_only and t.get("status") not in ("running", "planned", "draft"):
+            continue
+        if place is None or any(s["place"] == place for s in t["stops"]):
+            out.append(tid)
+    return out
 
 
 def values(ent, rec, field):

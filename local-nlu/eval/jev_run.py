@@ -10,18 +10,27 @@ from nlu.candidates import candidates
 from nlu import recognizer as R
 
 URL = os.environ.get("TYPESAFE_BASE_URL", "https://api.typesafe.ai").rstrip("/") + "/v1/systemone"
-MODEL = os.environ.get("JEV_MODEL", "jev-latest")
+MODEL = os.environ.get("JEV_MODEL", "jev-1.14.0")  # pinned version (never jev-latest in production)
 TODAY = "2026-12-14"
-K = 20
+K = 8  # compact high-recall shortlist reduces option dilution & latency
 NONE = "Z_none"
 INSTR = ("A dispatcher in a German transport-management app typed `user_request_german` (it may contain typos, "
          "dialect, spoken-out numbers or names). `context` shows the open screen, the selected record and earlier turns. "
          "Pick the option that does exactly what the user asked: same action, same records, same filters, same dates. "
-         "If an option adds, drops or changes any filter, record, date or value, it is wrong. "
+         "If an option adds, drops or changes any filter, negation, record, date or value, it is wrong. "
          "If the request is ambiguous, refers to something not listed, or no option matches exactly, pick "
          f"{NONE}.")
 COVER = ("Does at least one option in `options` do exactly what `user_request_german` asks, with nothing added, dropped "
          "or changed? Answer no if the request is ambiguous or outside what the options can do.")
+UNACC = ("Does `user_request_german` contain any constraint, negation, date, entity, or instruction that is missing "
+         "from or contradicted by the best matching option?")
+MODE_INSTR = "Classify `user_request_german` given `options` and `context`."
+MODE_CRIT = {
+    "single_clear": "Exactly one option in `options` matches the request completely and unambiguously",
+    "ambiguous": "Multiple options are plausible or a name/date/role is ambiguous and needs clarification",
+    "out_of_scope": "The request is outside transport management (weather, traffic, fuel, SMS/email, export, reminders)",
+    "missing": "The request is in scope for TMS but none of the listed options expresses it accurately",
+}
 lock = threading.Lock()
 
 
@@ -33,29 +42,29 @@ def build(it):
     state = {"today": day(TODAY) + "2026", "user_request_german": it["utterance"], "context": context_summary(it.get("context"))}
     body = {"model": MODEL, "state": state, "questions": {
         "pick": {"type": "choice", "instructions": INSTR, "criteria": crit},
-        "covered": {"type": "noul", "instructions": {"options": list(crit.values())[:-1], "question": COVER}}}}
+        "covered": {"type": "noul", "instructions": {"options": list(crit.values())[:-1], "question": COVER}},
+        "unaccounted": {"type": "noul", "instructions": {"options": list(crit.values())[:-1], "question": UNACC}},
+        "mode": {"type": "choice", "instructions": MODE_INSTR, "criteria": MODE_CRIT},
+    }}
     return body, dict(zip(keys, cands))
 
 
-def call(body, key, tries=5):
+def call(body, key, tries=1, timeout_s=0.9):
+    """Interactive mode uses tries=1 and a tight deadline (INV8: never retry into a second sample)."""
     data = json.dumps(body, ensure_ascii=False).encode()
     for a in range(tries):
         req = urllib.request.Request(URL, data=data, headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
         t0 = time.perf_counter()
         try:
-            with urllib.request.urlopen(req, timeout=30) as r:
+            with urllib.request.urlopen(req, timeout=timeout_s) as r:
                 out = json.load(r)
             out["_ms"] = (time.perf_counter() - t0) * 1000
             return out
         except urllib.error.HTTPError as e:
             msg = e.read().decode(errors="replace")[:300]
-            if e.code in (429, 529, 500, 502, 503) and a < tries - 1:
-                time.sleep(2 ** a); continue
             return {"_error": e.code, "_msg": msg}
         except Exception as e:
-            if a < tries - 1:
-                time.sleep(2 ** a); continue
-            return {"_error": "net", "_msg": str(e)[:300]}
+            return {"_error": "timeout_or_net", "_msg": str(e)[:300]}
 
 
 def golds(it):
