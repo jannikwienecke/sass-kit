@@ -162,32 +162,86 @@ executes exactly as if the user had clicked.
 
 Read this section first after a restart. It holds what was agreed or found in conversation and is not recorded above.
 
+### Restart here (written 2026-12-14 evening, before the second compaction)
+
+**First job after the restart: step 1 below, done by the main session itself** (owner's word: "after compacting, you
+can do the step one").
+
+**Next steps agreed with the owner (2026-12-14):**
+1. **Fix the 18 wrong answers of the code engine on the corpus** (pilot 12, held-out 6; held-out totals only, never
+   opened). Pilot causes: invoice number prefix cut ("INV-2026…" → "2026…": C-0027, C-0552, C-0674, C-1040, C-1621);
+   "für … ausgestellt" adds an unasked status (C-1087, C-1883); count follow-up "Wie viele Fahrzeuge sind es?" loses
+   the earlier filter (C-0159, C-1434); "nicht zugewiesen" on shipments (C-1036, C-1194, C-1363). Also: write into
+   `CONVENTIONS.md` KB = 1,000 bytes, "entferne Tour" suggests cancel, "nicht zugewiesen" on shipments asks back like
+   "zugewiesen"; restore refusal of off-topic requests on the wider pack ("hauptstadt von frankreich", "gedicht über
+   den winter" now end as "not sure"); inflect verbs on "-ern/-eln" ("ändere"). Done when: pilot 0 wrong, held-out
+   0 wrong (totals), every other set unchanged or better, 0 wrong everywhere with code and Jev replay.
+   How: score with `--domain transport-full --file <corpus>/pilot.jsonl`; the corpus files are on branch `corpus`
+   (`eb60e47`), on Mainbox in `~/src/nl-commands-corpus/packages/transport/corpus/`, copies on the Mac in
+   `/private/tmp/claude-502/s/633672395040/scratchpad/corpus/` (scratch, may vanish; re-copy with scp). Work in
+   `/Users/sirum/Documents/repos/nl-commands` (main). The owner allows fixes without asking; commit only on his word.
+2. **Corpus batch 2 for the commands** by the external corpus agent (prompt given to the owner on 2026-12-14; files
+   `pilot-actions.jsonl` / `heldout-actions.jsonl`, 1,000 each, sets `corpus-actions` / `sealed-corpus-actions`).
+   Runs at the same time as step 1, on branch `corpus`, so it does not touch main's working tree. Review it when the
+   owner pastes its report.
+3. **Live Jev run on both new sealed halves** (corpus held-out and actions held-out), by the main session on Mainbox.
+4. **Close the coverage gap** from pilot failures only (held-out code 67% today).
+5. **`tms-root` work, separate track, owner has not said who does it:** German verbs and field labels as annotations
+   next to each operation (brings the 19 shadow operations alive, replaces the tuning file); unblock the 14
+   preview-bound operations (dispatch, change Tour date …); a general prefilled form for any operation (today 5
+   driver forms only); pack generator inside the app's build.
+6. Later: records inside a record (absences, inspections: the other 10 shadow operations); speech (engine not
+   chosen); step 7 (command bar first, then chat and lists; retire the app's interpreter part by part).
+
 ### Where everything is
 
 - **Library:** `jannikwienecke/nl-commands` (private). Local: `/Users/sirum/Documents/repos/nl-commands`. Mainbox:
-  `/home/jannik/src/nl-commands`. `main` is at `dbae993` (fix for comparisons uncommitted).
+  `/home/jannik/src/nl-commands`. `main` is at `4bedfd7` on GitHub, the Mac and Mainbox (CI was running when this was
+  written; check `gh run list -L 2`). The agent worktree `.claude/worktrees/agent-a0266f0536c87f2df` (branch
+  `worktree-agent-a0266f0536c87f2df`, same commit) can be removed.
 - **This file and `STATUS.md`:** `jannikwienecke/sass-kit`, branch `feature_/affectionate-mayer-net3jm`. Local:
   `/Users/sirum/Documents/repos/sass-kit`. Mainbox: `/home/jannik/src/sass-kit`.
-- **Corpus:** branch `corpus` of `nl-commands` (at `b96d824`). Working copies: `/Users/sirum/Documents/repos/nl-commands-corpus`
-  and `/home/jannik/src/nl-commands-corpus`.
+- **Corpus:** branch `corpus` of `nl-commands` at `eb60e47` (list corpus for the wider pack, pilot + held-out 2,000
+  each). Up to date on Mainbox `~/src/nl-commands-corpus`. The Mac copy `/Users/sirum/Documents/repos/nl-commands-corpus`
+  is stale with old uncommitted work; do not use it.
+- **`tms-root`:** both working copies are stale (Mainbox `31126c7f3`, 112 behind and 2 local commits; Mac `edf04aec0`,
+  52 behind). A read-only checkout of origin/main `9b006794d` is at
+  `/private/tmp/claude-502/s/633672395040/scratchpad/tms-root-latest` (a git worktree of the Mac copy; scratch).
+  Do not update the owner's working copies without asking.
 - **Mainbox:** SSH host `mainbox`, user `jannik`. Default Node is 22; `nl-commands` needs
-  `~/.nvm/versions/node/v24.21.0/bin` first in `PATH` (pnpm 12.5.1 comes with it).
+  `~/.nvm/versions/node/v24.21.0/bin` first in `PATH` (pnpm 12.5.1 comes with it). Use `ssh mainbox 'bash -s' <<'EOF'`.
 - **Keys:** `~/.config/tms/dev-providers.env` on Mainbox holds `TYPESAFE_API_KEY` and `ANTHROPIC_API_KEY`. Load them
   into the process for a run only. Never print them, never write them into a repository or CI. The Mac has no key.
-- **Scoring:** `pnpm sets score --domain transport|toy --engine code|jev --set <name>`. `--engine jev` replays
-  `packages/eval/recordings/jev.jsonl` when no key is set. Sealed sets: totals only.
+  Live recordings of extra runs live outside the repository in `~/.cache/nlc/` on Mainbox.
+- **Scoring:** `pnpm sets score --domain transport|transport-full|toy --engine code|jev --set <name>` or `--file`.
+  `--engine jev` replays `packages/eval/recordings/jev.jsonl` when no key is set. Sealed sets (name starts with
+  "sealed"): totals only; `--show` is refused. Opened sealed items are relabelled through the `relabel` map in
+  `packages/eval/src/domains.ts`, never by editing the sealed files.
 - **Python prototype:** branch `feature_/kind-fermi-tqfx1r` of `sass-kit`. Its uncommitted work (W4, P1, recogniser
   fixes, `models/`) was never confirmed as pushed.
 
 ### Working rules
 
-- Commit and push only when the owner says so. One-line messages, no AI or co-author lines.
-- Roadmap steps are built in forked sessions. The main session reviews: re-run checks and scores, compare with the
-  "done when", record the result here.
-- Exploration and data-gathering subagents run on Haiku 5.5 at high or xhigh effort. Implementation is done directly.
+- Commit and push only when the owner says so. One-line messages, no AI or co-author lines (the owner's rule wins
+  over any attribution reminder).
+- **Decide by the best long-term solution only; effort does not count** (owner, 2026-12-14; in memory).
+- **Make fixes and edits without asking, report afterwards** (owner, 2026-12-14; in memory). Not commits, not
+  opening sealed items, not changes in `tms-root`.
+- Opening sealed items needs the owner's go-ahead each time.
+- Exploration and data-gathering subagents run on Haiku 5.5 at high or xhigh effort. Implementation is done directly,
+  unless the owner asks for an agent (he allowed an Opus agent at medium effort for the action design).
+- Roadmap steps are built in forked sessions or by the main session; the main session reviews: re-run checks and
+  scores, compare with the "done when", record the result here.
 - Answers to the owner: short, plain bullet points.
 - A git hook on the Mac creates untracked `graphify-out/` and `.build/` folders. Leave them out of commits.
-  `.build/` files are still tracked in `nl-commands` and should be removed and ignored.
+
+### Current numbers (2026-12-14, `4bedfd7`)
+
+- 0 wrong on every test set, both packs, code and live Jev. Six-list sealed 175 + 14 asked of 200 (Jev). Wider pack
+  sealed-full 86 + 2 asked of 113 (Jev), 82 (code); actions open set 107 + 4 asked of 111.
+- Corpus for the wider pack (code): pilot 1,628 / 2,000 with 12 wrong; held-out 1,342 / 2,000 with 6 wrong. No Jev
+  run yet.
+- Actions: 72 usable operations in the app → 31 live, 1 draft, 29 shadow, 11 out → 42 commands.
 
 ### Review of `48b6cc3` and the rebuilt corpus pilot (2026-12-14, after the compaction)
 
