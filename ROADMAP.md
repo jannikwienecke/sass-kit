@@ -183,7 +183,8 @@ can do the step one").
 2. **Corpus batch 2 for the commands** by the external corpus agent (prompt given to the owner on 2026-12-14; files
    `pilot-actions.jsonl` / `heldout-actions.jsonl`, 1,000 each, sets `corpus-actions` / `sealed-corpus-actions`).
    Runs at the same time as step 1, on branch `corpus`, so it does not touch main's working tree. Review it when the
-   owner pastes its report.
+   owner pastes its report. **Steps 1 and 2 are done** (see "Step 1" and "Step 2" below); branch `corpus` still
+   has to be merged into main.
 3. **Live Jev run on both new sealed halves** (corpus held-out and actions held-out), by the main session on Mainbox.
 4. **Close the coverage gap** from pilot failures only (held-out code 67% today).
 5. **`tms-root` work, separate track, owner has not said who does it:** German verbs and field labels as annotations
@@ -659,6 +660,33 @@ the working tree (all sets plus the pilot; 0 failed, no call over 450 ms). 354 n
 - **After that, step 1 is done:** pilot code 1,659 + 54 asked, **0 wrong**; held-out code 1,368 + 57 asked,
   **0 wrong**; sealed-full code 82, Jev 86 (as before); full set 54 of 54. 0 wrong on every set, code and Jev
   replay; `pnpm check` 627 tests. The pilot was last run with live Jev before this last fix (1,690, 0 wrong).
+
+### Step 2: the action corpus, reviewed by the main session (2026-12-14) — done
+
+- **Built by the external corpus agent** on branch `corpus` (`4b1c398`, on top of `4bedfd7`): `pilot-actions.jsonl`
+  (seed `20261216`) and `heldout-actions.jsonl` (seed `20261217`), 1,000 items each, sets `corpus-actions` and
+  `sealed-corpus-actions` in `domains.ts`. Outside `packages/transport/corpus/` it only registers the sets (also
+  `corpus` / `sealed-corpus` for the list corpus). Merges into main without conflicts; **not merged yet**.
+- Mix per file: 560 plans, 140 drafts, 70 ask-backs, 220 "not sure" (80 shadow operations, 150 traps …), 10 off topic.
+  0 overlap with every test set and the list corpus. Both files validate. Blind label check: pilot 100/100, held-out
+  99/100 (HA-0096 "Erfasse für B-TM 1201 eine HU": generated "not sure", reader a vehicle absence draft; a rule gap,
+  section 8a does not say how to recognise an inspection request).
+- **Re-scored by the main session.** On `4bedfd7` (the agent's base): as reported, 0 wrong. On main `6fcff26`
+  (step 1): pilot 0 wrong, **held-out 1 wrong** — step 1's "-ern" verbs made "ändere" a wording of the status
+  command.
+- **Opened with the owner's go-ahead:** HA-0597 "ändere den urlaub von fahrer maier" (gold "not sure": changing an
+  absence is a shadow operation) gave "set Maier's status to vacation". Engine fixed: a value word right after a
+  definite article with no preposition before it is the object, a thing that exists ("den Urlaub"), not the value
+  to set; "einen Urlaub eintragen" and "in die Reparatur schicken" still give one. Label was right; no relabel.
+- **After the fix (code engine, uncommitted on `nl-commands` main):** actions pilot 686 + 60 asked of 1,000,
+  0 wrong; actions held-out 505 + 25 asked, 0 wrong; list corpus pilot 1,659 / held-out 1,368, 0 wrong; every other
+  set unchanged, 0 wrong with code and Jev replay; `pnpm check` 628 tests. The actions sets go to the code engine
+  almost entirely, so Jev replay gives the same numbers; live Jev is step 3.
+- **Gaps the corpus shows (for step 4, from the pilot only):** commands that pick a record of the previous list
+  ("die zweite stornieren", 80 follow-ups, all deferred); corrections after a preview ("nein, Fahrzeug P-LG 341",
+  40, deferred or refused: the engine has no pending-preview state); typos and voice in writes; names that fit
+  several drivers. Rule gaps the agent lists: ordinals after a list, corrections after a preview, open spans
+  ("ab morgen") as a missing value, HU/inspection requests.
 
 ### Target design agreed in conversation (2026-12-14)
 
