@@ -1,5 +1,8 @@
 # ROADMAP — natural-language command library
 
+> **The roadmap moved to `tms-root` (`docs/plans/nl-commands-roadmap.md`) on 2026-12-15, together with the library
+> (`packages/nl-commands`).** This file is kept as the log of how it got there and is not updated any more.
+
 Companion to `STATUS.md`. This file is the shared goal and task list. Each step is built in a forked session; this
 (main) session reviews the result and adjusts the list before the next step starts.
 
