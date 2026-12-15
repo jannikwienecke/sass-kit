@@ -688,6 +688,42 @@ the working tree (all sets plus the pilot; 0 failed, no call over 450 ms). 354 n
   several drivers. Rule gaps the agent lists: ordinals after a list, corrections after a preview, open spans
   ("ab morgen") as a missing value, HU/inspection requests.
 
+### Steps 3, 4, 5 and 7 (2026-12-14 night; built by sub-agents, reviewed by the main session; all uncommitted)
+
+- **Where:** `nl-commands` branch `step4-coverage` (on `86d61ac`, uncommitted: steps 4, 5, 7 library parts and the
+  C-1677 fix). `tms-root` worktree `/Users/sirum/Documents/repos/tms-root-nl`, branch `nl/command-library` (on
+  origin/main `9b006794d`, uncommitted: steps 5 and 7).
+- **Step 4 (coverage, tuned on open pilots only):** places in a shown list ("die zweite"), corrections after a
+  preview ("nein, bis Donnerstag"), "stelle … auf …", wish frames ("kannst du …"), slips in writes (asks when two
+  names fit), years on days. New context fields `Turn.shown`, `CommandContext.preview`. Code engine: corpus-actions
+  686 → 910 (+69 asked), sealed-corpus-actions 505 → 885, corpus 1,659 → 1,669, sealed-corpus 1,368 → 1,383; 0 wrong
+  everywhere; p99 under 4 ms.
+- **Step 3 (live Jev, Mainbox, 1,323 calls, 0 failed):** corpus-actions 910, sealed-corpus-actions 887, corpus 1,697,
+  sealed-corpus 1,666; 0 wrong except 1 in sealed-corpus. Opened with the owner's go-ahead: C-1677 "… fakturen, die
+  für spreewald frischkost ausgestellt wurden und die am montag und dienstag angelegt wurden" added `status issued`;
+  an engine fault (the "für X ausgestellt" rule was off when any date was in the request). Fixed; replay of the live
+  answers now 0 wrong. One call took 566 ms (limit 500). Live answers at Mainbox `~/.cache/nlc/step4-live.jsonl`.
+- **Step 5 (wording in the app):** `apps/api/src/<module>/<entity>-command-words.ts` per list, `@AiCommands(...)` on
+  routes, generator `scripts/foundation/generation/generate-command-pack.ts` → `apps/api/src/ai/command-pack/
+  command-pack.generated.json` (staleness spec). The library syncs it (`pnpm tms:sync`); its tuning files and snapshots
+  are gone. Pack identical to before; scores identical. 12 of 19 unworded operations now worded, kept shadow until an
+  open test item reads them (switching them on gave 2 wrong on the pilot); 7 stay unworded on purpose.
+- **Step 7 (Leitstand, proof of concept):** `packages/nl-commands` in tms-root holds the library's browser build
+  (sync script, `SOURCE.json` with the commit). Pack from `GET /ai/assistant/command-pack`; confirm cards from
+  `POST /ai/assistant/command-card`; world (ids, numbers, names) read once per sign-in from the API, refreshed every
+  2 minutes. The command runner asks the library first, else the assistant unchanged. Leitstand decision D-56.
+- **Main session checked in the browser** (Leitstand on Mainbox, tunnel to localhost:5180, workspace Dispo):
+  "offene Touren" → tour list with the status filter, 10 tours, no assistant call; "die zweite stornieren" → card for
+  T-26-3 (second tour shown), reason "bitte angeben", confirm disabled; "melde Fahrer Müller krank" → asks status or
+  absence; "wie viele Fahrzeuge sind in der Werkstatt" → 1; weather → assistant answers; priority of ORD-2026-000020
+  → card, confirmed, saved "Hoch", set back to "Normal" with "ja".
+- **Found in the browser check:** the cancel card was offered for T-26-3, which is "Unterwegs", although the command
+  is "Noch nicht begonnene Tour stornieren". The pack does not carry which record states a command allows, so the
+  library offers writes the app will refuse. Fix: the app states the allowed states next to the wording; the library
+  checks them against the world and answers "not possible" instead of a card.
+- **Not done yet:** generic lists (drivers, vehicles, orders) do not read a filter or report shown ids, so those go
+  to the assistant; once Leitstand turns the dock into a chat window, list follow-ups go to the assistant.
+
 ### Target design agreed in conversation (2026-12-14)
 
 - One interpreter, one executor (see the recommendation above). The owner asked for a short summary and then
